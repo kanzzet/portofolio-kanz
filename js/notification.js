@@ -1,7 +1,7 @@
 // ubah ubah aja wok kalau mau, bebas yak... jangan hapus credit wok
 // instagram: @kanzgt
 
-const notifAudio = new Audio('https://a.top4top.io/m_3909ks6ua0.mp3');
+const notifAudio = new Audio('assets/audio/notification.mp3');
 notifAudio.preload = 'auto';
 const unlockAudio = () => {
     notifAudio.play().then(() => {
@@ -70,17 +70,16 @@ function showWaNotification(textMessage) {
 
     notifBox.innerHTML = `
         <div class="relative shrink-0">
-            <img src="https://a.top4top.io/p_3909nh5kd1.jpg" 
-                 alt="my bini" 
-                 class="w-10 h-10 rounded-full object-cover border border-white/10"
-                 onerror="this.src='https://placehold.co/100x100/333/fff?text=Bini'">
+            <img src="assets/images/profile.webp" 
+                 alt="kanzz" 
+                 class="w-10 h-10 rounded-full object-cover border border-white/10">
             <div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#25D366] rounded-full flex items-center justify-center text-[9px] text-white shadow">
                 <i class="fa-brands fa-whatsapp"></i>
             </div>
         </div>
         <div class="flex-1 min-w-0 pr-1">
             <div class="flex justify-between items-center mb-0.5">
-                <span class="text-xs font-bold text-white tracking-wide truncate">my bini♥️</span>
+                <span class="text-xs font-bold text-white tracking-wide truncate">kanzz</span>
                 <span class="text-[10px] text-gray-400 font-normal">sekarang</span>
             </div>
             <p class="text-[11.5px] text-gray-200 font-normal leading-tight break-words">${textMessage}</p>
@@ -111,9 +110,9 @@ function startNotifSequence() {
     sequenceStarted = true;
 
     const messages = [
-        "sayang?kamu dmna?",
-        "kok chatku gak dibales😡",
-        "kamu mau tidur di luar malam ini? okee kalau gitu🖕"
+        "halooo welcome😸",
+        "terimakasih sudah berkunjung",
+        "ingin website seperti ini? chat Gwehj di instagram"
     ];
 
     setTimeout(() => {

@@ -25,7 +25,7 @@ html, body {
     content: '';
     position: fixed;
     inset: 0;
-    background-image: url('https://d.top4top.io/p_39091zz1p1.jpg');
+    background-image: url('../assets/images/background.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

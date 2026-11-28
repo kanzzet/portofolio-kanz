@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="bg-leaves-container min-h-[100dvh] w-full flex items-center justify-center p-3 sm:p-5 overflow-hidden relative">
 
@@ -220,10 +220,9 @@
             </section>
 
             <section id="tab-game" class="tab-content flex-col text-left">
-                <h2 class="text-center font-black text-base text-gray-900 tracking-widest uppercase mb-1">
+                <h2 class="text-center font-black text-sm text-gray-900 tracking-widest uppercase mb-2">
                     MESIN CAPIT
                 </h2>
-                <p class="text-center text-[10px] font-semibold text-gray-600 mb-2">Capit bola, dapatkan quote!</p>
 
                 <div class="claw-machine">
                     <div class="claw-topbar">
@@ -238,7 +237,7 @@
                         <div class="claw-fence"></div>
                         <div id="claw-unit">
                             <div class="claw-cable"></div>
-                            <div class="claw-assembly">
+                            <div class="claw-assembly" id="claw-assembly">
                                 <div class="claw-hub"></div>
                                 <div class="claw-arm claw-arm-left"></div>
                                 <div class="claw-arm claw-arm-right"></div>
@@ -370,7 +369,7 @@
         </div>
     </div>
 
-    <script src="js/claw-game.js?v=2"></script>
+    <script src="js/claw-game.js?v=3"></script>
     <script src="js/tabs.js?v=2"></script>
     <script src="js/notification.js?v=2"></script>
 </body>

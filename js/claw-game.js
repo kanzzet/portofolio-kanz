@@ -161,6 +161,44 @@
     }
     loopMovement();
 
+    /* Pengaman: semua langkah animasi jalan lewat later(). Kalau satu langkah
+       error (mis. elemen tidak ketemu), mesin dikembalikan ke IDLE supaya
+       tidak nyangkut dalam keadaan BUSY selamanya. */
+    function failSafe() {
+        balls.forEach(function (b) {
+            if (b.grabbed) {
+                $('claw-balls').appendChild(b.el);
+                b.el.style.transition = 'none';
+                b.el.style.left = (b.fx * boxW()) + 'px';
+                b.el.style.bottom = '8px';
+                b.el.style.transform = 'translateX(-50%)';
+                b.grabbed = false;
+                b.bottom = 8;
+            }
+        });
+        var unit = $('claw-unit');
+        if (unit) unit.classList.remove('closed');
+        clawX = boxW() / 2;
+        clawY = CLAW_TOP_Y;
+        if (unit) {
+            unit.style.transition = 'transform 0.6s ease-out';
+            updateClawTransform();
+        }
+        clawState = 'IDLE';
+        $('claw-drop').classList.remove('disabled');
+        showToast('Ups, capitnya nyangkut — coba lagi ya!');
+    }
+
+    function later(fn, ms) {
+        setTimeout(function () {
+            try {
+                fn();
+            } catch (err) {
+                failSafe();
+            }
+        }, ms);
+    }
+
     /* ---------- Urutan capit ---------- */
     function executeDrop() {
         if (clawState !== 'IDLE') return;
@@ -192,7 +230,7 @@
         clawY = dropY;
         updateClawTransform();
 
-        setTimeout(function () {
+        later(function () {
             unit.classList.add('closed');
 
             if (target) {
@@ -204,11 +242,11 @@
                 target.el.style.transform = 'translateX(-50%)';
             }
 
-            setTimeout(function () {
+            later(function () {
                 clawY = CLAW_TOP_Y;
                 updateClawTransform();
 
-                setTimeout(function () {
+                later(function () {
                     if (!target) {
                         unit.classList.remove('closed');
                         showToast('Zonk! Capit tidak pas.');
@@ -223,10 +261,10 @@
                         $('claw-balls').appendChild(target.el);
                         target.el.style.left = (safeFx * boxW()) + 'px';
                         target.el.style.bottom = (h - 95) + 'px';
-                        setTimeout(function () {
+                        later(function () {
                             target.el.style.transition = 'bottom 0.5s cubic-bezier(0.34, 1.4, 0.64, 1)';
                             target.el.style.bottom = '8px';
-                            setTimeout(function () {
+                            later(function () {
                                 target.el.style.transition = 'none';
                                 target.grabbed = false;
                                 target.fx = safeFx;
@@ -242,7 +280,7 @@
                     clawX = 48;
                     updateClawTransform();
 
-                    setTimeout(function () {
+                    later(function () {
                         unit.classList.remove('closed');
                         glass().appendChild(target.el);
                         target.el.style.transition = 'none';
@@ -253,7 +291,7 @@
                         target.el.style.transition = 'bottom 0.55s cubic-bezier(0.55, 0.055, 0.675, 0.19)';
                         target.el.style.bottom = '-60px';
 
-                        setTimeout(function () {
+                        later(function () {
                             target.el.remove();
                             balls = balls.filter(function (b) { return b !== target; });
                             wins++;
@@ -273,7 +311,7 @@
         var unit = $('claw-unit');
         unit.style.transition = 'transform 0.6s ease-out';
         updateClawTransform();
-        setTimeout(function () {
+        later(function () {
             unit.style.transition = 'none';
             clawState = 'IDLE';
             $('claw-drop').classList.remove('disabled');

@@ -55,7 +55,7 @@
     var BALL_COLORS = ['ball-pink', 'ball-sky', 'ball-amber', 'ball-mint', 'ball-violet', 'ball-coral'];
     var CLAW_TOP_Y = 34;
     var CLAW_MIN_X = 118; /* kanan pagar kaca lubang hadiah */
-    var GRAB_DX = 24;
+    var GRAB_DX = 30;
     var SLIP_CHANCE = 0.2;
 
     var initialized = false;
@@ -118,8 +118,8 @@
         /* Piramida 3-2-1. fx 0.44 ke kanan supaya tidak di bawah pagar kaca. */
         var layout = [
             { fx: 0.44, bottom: 8 }, { fx: 0.68, bottom: 8 }, { fx: 0.92, bottom: 8 },
-            { fx: 0.56, bottom: 40 }, { fx: 0.80, bottom: 40 },
-            { fx: 0.68, bottom: 72 }
+            { fx: 0.56, bottom: 36 }, { fx: 0.80, bottom: 36 },
+            { fx: 0.68, bottom: 64 }
         ];
         layout.forEach(function (pos, i) {
             createBall(pos.fx, pos.bottom, i * 45, colors[i]);

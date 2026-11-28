@@ -298,7 +298,7 @@
         t.textContent = msg;
         t.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2000);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2500);
     }
 
     function fallbackCopy(text, done) {

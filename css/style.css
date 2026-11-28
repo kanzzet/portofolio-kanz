@@ -9,6 +9,13 @@ html, body {
     overflow: hidden;
 }
 
+body {
+    background-image: url('../assets/images/background.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 ::-webkit-scrollbar {
     width: 4px;
 }
@@ -22,15 +29,7 @@ html, body {
 }
 
 .bg-leaves-container::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url('../assets/images/background.webp');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -1;
-    transform: translateZ(0);
+    content: none;
 }
 
 .glass-card {

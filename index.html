@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="bg-leaves-container min-h-[100dvh] w-full flex items-center justify-center p-3 sm:p-5 overflow-hidden relative">
 
@@ -219,6 +219,50 @@
                 </div>
             </section>
 
+            <section id="tab-game" class="tab-content flex-col text-left">
+                <h2 class="text-center font-black text-base text-gray-900 tracking-widest uppercase mb-1">
+                    MESIN CAPIT
+                </h2>
+                <p class="text-center text-[10px] font-semibold text-gray-600 mb-3">Capit bola, dapatkan quote!</p>
+
+                <div class="claw-machine">
+                    <div class="claw-topbar">
+                        <div class="claw-leds"><span class="led-pink"></span><span class="led-mint"></span><span class="led-amber"></span></div>
+                        <div class="claw-title"><i class="fa-solid fa-cube"></i> GACHA QUOTES</div>
+                        <button id="claw-refill" class="claw-refill" type="button"><i class="fa-solid fa-rotate"></i> ISI ULANG</button>
+                    </div>
+
+                    <div id="claw-glass">
+                        <div class="claw-rail"></div>
+                        <div class="claw-hole"></div>
+                        <div class="claw-fence"></div>
+                        <div id="claw-unit">
+                            <div class="claw-cable"></div>
+                            <div class="claw-assembly">
+                                <div class="claw-hub"></div>
+                                <div class="claw-arm claw-arm-left"></div>
+                                <div class="claw-arm claw-arm-right"></div>
+                            </div>
+                        </div>
+                        <div id="claw-balls"></div>
+                        <div class="claw-floor"></div>
+                    </div>
+
+                    <div class="claw-controls">
+                        <div class="claw-dpad">
+                            <button id="claw-left" class="claw-arrow" type="button" aria-label="Geser kiri"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button id="claw-right" class="claw-arrow" type="button" aria-label="Geser kanan"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <button id="claw-drop" class="claw-drop" type="button">
+                            <span>CAPIT</span>
+                            <i class="fa-solid fa-hand-fist"></i>
+                        </button>
+                    </div>
+
+                    <div class="claw-status"><span id="claw-count">Bola: 6</span><span id="claw-wins">Menang: 0</span></div>
+                </div>
+            </section>
+
             <section id="tab-contact" class="tab-content flex-col text-left">
                 <div class="space-y-1 text-[11px] font-semibold text-gray-800 uppercase mb-4 tracking-wide pl-0.5">
                     <p><span class="inline-block w-20 font-extrabold">• EMAIL</span>: <a href="mailto:kanzbrok@gmail.com" class="hover:underline text-gray-900 lowercase font-medium">kanzbrok@gmail.com</a></p>
@@ -290,6 +334,14 @@
                     <div class="indicator-line mt-0.5 rounded-full"></div>
                 </button>
                 
+                <button onclick="switchTab('game')" id="btn-game" class="nav-btn flex flex-col items-center group cursor-pointer focus:outline-none">
+                    <div class="icon-circle w-9 h-9 rounded-full border-2 border-slate-900 flex items-center justify-center transition-all duration-300">
+                        <i class="fa-solid fa-gamepad text-xs"></i>
+                    </div>
+                    <span class="text-[9px] font-black uppercase text-gray-900 tracking-wider mt-0.5">GAME</span>
+                    <div class="indicator-line mt-0.5 rounded-full"></div>
+                </button>
+                
                 <button onclick="switchTab('contact')" id="btn-contact" class="nav-btn flex flex-col items-center group cursor-pointer focus:outline-none">
                     <div class="icon-circle w-9 h-9 rounded-full border-2 border-slate-900 flex items-center justify-center transition-all duration-300">
                         <i class="fa-solid fa-phone text-xs"></i>
@@ -303,7 +355,23 @@
 
     </main>
 
-    <script src="js/tabs.js"></script>
+    <div id="claw-toast" role="status"></div>
+
+    <div id="claw-modal">
+        <div class="claw-modal-card">
+            <div class="claw-modal-badge"><i class="fa-solid fa-quote-right"></i> QUOTE</div>
+            <div class="claw-modal-icon"><i class="fa-solid fa-quote-left"></i></div>
+            <p class="claw-modal-text" id="claw-quote-text">"..."</p>
+            <p class="claw-modal-author" id="claw-quote-author">— ...</p>
+            <div class="claw-modal-actions">
+                <button id="claw-copy" class="claw-copy" type="button" title="Salin Quote"><i class="fa-solid fa-copy"></i></button>
+                <button class="claw-again" type="button" onclick="clawCloseModal()">Lanjut Main</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/claw-game.js"></script>
+    <script src="js/tabs.js?v=2"></script>
     <script src="js/notification.js?v=2"></script>
 </body>
 </html>

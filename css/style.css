@@ -201,16 +201,13 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
 #claw-drop:disabled { background: #5d3a32; color: #d9c4bd; box-shadow: 0 5px 0 #3b231d; cursor: default; }
 
 /* ---------- Pilih game ---------- */
-.games { display: grid; gap: 16px; }
-.game { display: block; width: 100%; padding: 0; text-align: left; border-radius: 22px; overflow: hidden; background: var(--moss); transition: transform .12s; }
-.game:active { transform: scale(.98); }
-.game img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 80%; background: var(--line); }
-.info { display: block; padding: 13px 16px 16px; }
-.info b { display: block; font: 400 21px/1.2 var(--title); }
-.info > span { display: block; margin: 5px 0 10px; font-size: 15px; line-height: 1.45; }
-.info small { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--soft); }
-.info i { font-style: normal; }
-.info i:first-child { color: var(--sun); font-weight: 700; }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.game { display: block; width: 100%; padding: 0; text-align: left; border-radius: 20px; overflow: hidden; background: var(--moss); transition: transform .12s; }
+.game:active { transform: scale(.97); }
+.game img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 42% 50%; background: var(--line); }
+.info { display: block; padding: 10px 12px 13px; }
+.info b { display: block; font: 400 16px/1.25 var(--title); }
+.info small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--sun); }
 
 /* ---------- Panggung landscape + Drift Touge ---------- */
 [hidden] { display: none !important; }

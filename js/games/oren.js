@@ -1,7 +1,7 @@
 /* Oren vs Geng Kampung: arena, animasi, kontrol, dan suara. Aturannya ada di oren-sim.js */
 import * as T from '../vendor/three.module.min.js';
 import { merge } from './drift-car.js';
-import { Fight, MOVES, RIVALS, WALL, carry } from './oren-sim.js';
+import { Fight, MOVES, RIVALS, KICK_WAIT, carry } from './oren-sim.js?v=2';
 import { buildCat, sitter, steps } from './oren-cat.js';
 import { leaveStage, goFull } from './stage.js';
 
@@ -10,7 +10,7 @@ const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* mode privat */ } };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-let renderer, scene, camera, oren, rivals = {}, foe, crowd = [], fx = [], shades = [], warn, flags = [];
+let renderer, scene, camera, oren, rivals = {}, foe, crowd = [], fx = [], shades = [], warn, snack, flags = [];
 let fight = null, level = 0, mode = 'menu', raf = 0, last = 0, acc = 0, time = 0, wait = 0;
 let stop = 0, slowT = 0, shake = 0, ratio = 1.5, frames = 0, slow = 0, cheer = 0, W = 800, H = 380;
 const cam = { x: 0, d: 9, y: 0 }, held = new Set(), flash = { me: 0, foe: 0 };
@@ -118,6 +118,15 @@ const texClaw = () => canvas(128, 128, g => { g.lineCap = 'round'; for (const [w
 const texPuff = () => canvas(64, 64, g => { const r = g.createRadialGradient(32, 32, 4, 32, 32, 31); r.addColorStop(0, '#fff'); r.addColorStop(.65, '#ffffffc0'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
 const texMini = () => canvas(64, 64, g => { g.translate(32, 32); g.fillStyle = '#ffe14d'; g.strokeStyle = '#7a3a10'; g.lineWidth = 4; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 12 : 27, a = i / 10 * Math.PI * 2 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); });
 const texWarn = () => canvas(128, 128, g => { g.fillStyle = '#e02a1e'; g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(55, 28, 18, 46, 8); g.fill(); g.beginPath(); g.arc(64, 93, 10, 0, 7); g.fill(); });
+const texSnack = () => canvas(192, 240, g => {
+  g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#1c1210';
+  g.fillStyle = '#7b2fa0'; g.beginPath(); g.moveTo(26, 22); g.lineTo(166, 22); g.lineTo(178, 218); g.lineTo(14, 218); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#9a4cc0'; g.fillRect(28, 27, 136, 20);
+  g.fillStyle = '#fff6e6'; g.font = '400 31px "Dela Gothic One", sans-serif'; g.textAlign = 'center'; g.fillText('Whiskas', 96, 88, 138);
+  g.fillStyle = '#ffd23f'; g.beginPath(); g.ellipse(96, 156, 60, 44, 0, 0, 7); g.fill();   // gambar ikan
+  g.fillStyle = '#f08a24'; g.beginPath(); g.ellipse(88, 156, 36, 20, 0, 0, 7); g.moveTo(116, 156); g.lineTo(146, 136); g.lineTo(146, 176); g.fill();
+  g.fillStyle = '#1c1210'; g.beginPath(); g.arc(68, 151, 4.500, 0, 7); g.fill();
+});
 let tex;
 function spark(kind, x, y, o = {}) {
   let e = fx.find(e => e.t >= e.life);
@@ -147,6 +156,7 @@ function build() {
   const shadow = new T.MeshBasicMaterial({ map: tex.puff, color: '#2a1216', transparent: true, opacity: .55, depthWrite: false });
   shades = [0, 1].map(() => { const m = new T.Mesh(new T.PlaneGeometry(2, 1.1).rotateX(-Math.PI / 2), shadow); m.position.y = .02; scene.add(m); return m; });
   warn = new T.Sprite(new T.SpriteMaterial({ map: texWarn(), depthTest: false })); warn.renderOrder = 6; warn.visible = false; scene.add(warn);
+  snack = new T.Sprite(new T.SpriteMaterial({ map: texSnack() })); snack.scale.set(.72, .9, 1); snack.visible = false; scene.add(snack);
 }
 
 /* ---------- Pose ---------- */
@@ -193,6 +203,9 @@ function show3d(dt) {
   const f = fight.foe, m = f.move && MOVES[f.move], tell = mode === 'play' && f.state === 'serang' && m.heavy && f.t < f.slow + m.start;
   warn.visible = !!tell;
   if (tell) { const s = .62 + Math.sin(time * 26) * .08; warn.scale.set(s, s, 1); warn.position.set(f.x - f.face * .95, 1.75 * foe.size, .6); }
+  const d = fight.drop;
+  snack.visible = !!d && (d.t > 2 || Math.sin(time * 22) > -.3);   // berkedip sebelum hilang
+  if (d) { snack.position.set(d.x, d.y + .5 + (d.y < .02 ? Math.abs(Math.sin(time * 4)) * .12 : 0), .75); snack.material.rotation = Math.sin(time * 3) * .12; }
   cheer = Math.max(0, cheer - dt);
   crowd.forEach(({ c, i }) => { c.position.y = 2.84 + (cheer > 0 ? Math.abs(Math.sin(time * 11 + i * 1.7)) * .32 : Math.max(0, Math.sin(time * 2 + i * 2)) * .04); c.rotation.z = Math.sin(time * 1.6 + i) * .05; });
   flags.forEach((g, i) => { g.position.y = Math.sin(time * 2.3 + i) * .025; });
@@ -222,6 +235,8 @@ function hud() {
   if (seen.b !== b) { seen.b = b; $('oren-foe').style.setProperty('--v', b); }
   const p = me.power.toFixed(2);
   if (seen.p !== p) { seen.p = p; const el = $('oren-jurus'); el.style.background = 'conic-gradient(#ffd23f ' + me.power * 360 + 'deg, #ffffff30 0)'; el.classList.toggle('full', me.power >= 1); }
+  const c = Math.ceil(fight.kick / KICK_WAIT * 40) / 40;
+  if (seen.c !== c) { seen.c = c; const el = $('oren-kick'); el.style.setProperty('--c', c * 360 + 'deg'); el.classList.toggle('wait', c > 0); }
   const on = fight.combo >= 2; $('oren-combo').classList.toggle('on', on);
   if (on) text('oren-hits', fight.combo + ' kena');
 }
@@ -246,6 +261,8 @@ function react(e) {
   else if (e.type === 'sempurna') { pop('Tangkisan sempurna!', 'good'); stop = .13; spark('star', x + f.face * .5, 1.3, { a: .6, b: 2.4, life: .3, tint: '#aee3ff' }); sound.parry(); buzz(30); cheer = 1; }
   else if (e.type === 'jebol') { pop(mine ? 'Tangkisan jebol!' : 'Pertahanan jebol!', mine ? 'bad' : 'good'); shake = .7; sound.punch(true); }
   else if (e.type === 'jurus') { pop(mine ? 'Pusaran Cakar!' : 'Awas, jurus!', mine ? 'good' : 'bad'); stop = .22; sound.power(); for (let i = 0; i < 8; i++) spark('puff', x, .2, { a: .3, b: 1, life: .5, vx: (i - 3.5) * 1.6, vy: .6, tint: '#ffe0b0' }); }
+  else if (e.type === 'jatuh') { pop('Whiskas! Rebut!', 'good'); sound.drop(); }
+  else if (e.type === 'makan') { pop(mine ? 'Nyam! +' + e.add + ' darah' : fight.spec.name + ' dapat Whiskas!', mine ? 'good' : 'bad'); sound.eat(mine); buzz(25); for (let i = 0; i < 7; i++) spark('mini', x + (Math.random() - .5), .7 + Math.random(), { a: .2, b: .36, life: .7, vy: 1.4, vx: Math.random() - .5, spin: 3, tint: mine ? '#b9ff8a' : '#ff9a8a' }); }
   else if (e.type === 'lepas') { spark('puff', x, 1, { a: 1, b: 3, life: .3, tint: '#ff9a4a', op: .7 }); sound.growl(); }
   else if (e.type === 'awas' && e.heavy) sound.warn();
 }
@@ -317,6 +334,7 @@ const sound = (() => {
     swing() { hiss(2600, .09, .16, 2); }, block() { hiss(3200, .06, .3, 4); tone(320, 180, .07, 'square', .12); },
     parry() { tone(1300, 1900, .25, 'triangle', .35); tone(1950, 2500, .3, 'triangle', .2, .04); },
     power() { tone(140, 900, .35, 'sawtooth', .2); meow(1.25, .1); }, growl() { tone(130, 80, .3, 'sawtooth', .22); }, warn() { tone(880, 880, .08, 'square', .14); tone(880, 880, .08, 'square', .14, .12); },
+    drop() { tone(1200, 500, .3, 'triangle', .22); }, eat(mine) { for (const t of [0, .1, .2]) tone(300, 160, .07, 'square', .14, t); meow(mine ? 1.35 : .75, .32); },
     bell() { tone(1050, 1000, .7, 'triangle', .35); tone(2100, 2050, .4, 'sine', .15); }, ko() { tone(420, 50, .8, 'sawtooth', .3); },
     win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .2, 'triangle', .3, i * .1)); meow(1.2, .5); }, lose() { [392, 330, 262].forEach((f, i) => tone(f, f * .97, .28, 'triangle', .3, i * .2)); meow(.6, .7); }
   };
@@ -327,7 +345,7 @@ const ATTACK = { cakar: 1, tendang: 1, jurus: 1 };
 const KEYS = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowDown: 'guard', s: 'guard', l: 'guard', j: 'cakar', k: 'tendang', ' ': 'jurus' };
 function down(k) {
   if (mode !== 'play') return;
-  if (ATTACK[k]) { if (k === 'jurus' && fight.me.power < 1) return; fight.press(k); if (k !== 'jurus') sound.swing(); } else held.add(k);
+  if (ATTACK[k]) { if ((k === 'jurus' && fight.me.power < 1) || (k === 'tendang' && fight.kick > .15)) return; fight.press(k); if (k !== 'jurus') sound.swing(); } else held.add(k);
 }
 function release() { held.clear(); document.querySelectorAll('#box-oren [data-key]').forEach(b => b.classList.remove('down')); }
 function bind() {

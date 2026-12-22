@@ -3,6 +3,8 @@
 import { random } from './drift-sim.js';
 
 export const WALL = 5.6;
+export const KICK_WAIT = 2.5;   // jeda tendangan pemain (detik)
+export const SNACK = { heal: 22, every: 4, chance: .28, low: .5, max: 2, stay: 7 };   // Whiskas jatuh
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* start = ancang-ancang, hit = saat kena, end = pemulihan (detik) */
@@ -46,6 +48,7 @@ export class Fight {
     this.me.hp = hp; this.me.power = power;
     this.foe = new Fighter(2.2, -1, this.spec);
     this.events = []; this.combo = 0; this.comboT = 0; this.best = 0; this.time = 0; this.think = 1; this.plan = 'maju'; this.planT = 0; this.over = null;
+    this.kick = 0; this.drop = null; this.dropT = SNACK.every; this.dropped = 0;
   }
   emit(type, data = {}) { this.events.push({ type, ...data }); }
 
@@ -53,6 +56,7 @@ export class Fight {
   press(name) { this.me.queue = name; this.me.queueT = .22; }
 
   start(f, name) {
+    if (f === this.me && name === 'tendang') { if (this.kick > 0) return false; this.kick = KICK_WAIT; }
     if (name === 'jurus') { if (f.power < 1) return false; f.power = 0; this.emit('jurus', { f }); }
     const slow = f === this.foe ? this.spec.slow * (MOVES[name].heavy ? 1 : .75) : 0;
     f.attack(name, slow);
@@ -63,6 +67,8 @@ export class Fight {
   step(input, dt) {
     const { me, foe } = this;
     this.time += dt;
+    this.kick = Math.max(0, this.kick - dt);
+    this.snack(dt);
     if (this.combo && (this.comboT -= dt) <= 0) this.combo = 0;
     if (!this.over) { this.player(input, dt); this.brain(dt); }
     this.update(me, foe, dt); this.update(foe, me, dt);
@@ -76,6 +82,27 @@ export class Fight {
     for (const f of [me, foe]) f.x = clamp(f.x, -WALL, WALL);
     if (Math.abs(foe.x - me.x) < gap - .01 && !this.over) { if (Math.abs(me.x) >= WALL) foe.x = me.x - Math.sign(me.x) * gap; else if (Math.abs(foe.x) >= WALL) me.x = foe.x - Math.sign(foe.x) * gap; }
     for (const [a, b] of [[me, foe], [foe, me]]) if (a.free) a.face = b.x > a.x ? 1 : -1;
+  }
+
+  /* Whiskas kadang jatuh di kiri, tengah, atau kanan; siapa cepat dia dapat */
+  snack(dt) {
+    const d = this.drop, m = this.me;
+    if (!d) {
+      if (this.over || this.dropped >= SNACK.max || (this.dropT -= dt) > 0) return;
+      this.dropT = SNACK.every;
+      if ((m.hp >= 95 && this.foe.hp >= this.foe.max * .95) || this.rnd() > (m.hp < 40 ? SNACK.low : SNACK.chance)) return;
+      this.drop = { x: (Math.floor(this.rnd() * 3) - 1) * 3.6 + (this.rnd() - .5) * 1.6, y: 5, chase: this.rnd() < .85, vy: 0, t: SNACK.stay };
+      this.dropped++; this.emit('jatuh', { x: this.drop.x });
+      return;
+    }
+    d.vy -= 16 * dt; d.y += d.vy * dt;
+    if (d.y < 0) { d.y = 0; d.vy = d.vy < -2 ? d.vy * -.4 : 0; }
+    d.t -= dt;
+    const near = [m, this.foe].filter(f => Math.abs(d.x - f.x) < .75).sort((a, b) => Math.abs(d.x - a.x) - Math.abs(d.x - b.x));
+    if (!this.over && d.y < 1.6 && near.length) {
+      const f = near[0], add = Math.min(SNACK.heal, f.max - f.hp);
+      f.hp += add; this.drop = null; this.emit('makan', { f, add: Math.round(add) });
+    } else if (d.t <= 0) this.drop = null;
   }
 
   player(input, dt) {
@@ -112,6 +139,12 @@ export class Fight {
     if (this.plan === 'tangkis' && this.planT > 0) { if (f.state !== 'tangkis') { f.set('tangkis'); f.guardAge = .3; } f.walk = 0; return; }
     if (f.state === 'tangkis') f.set('diam');
     const dir = p.x > f.x ? 1 : -1;
+    /* rebutan Whiskas, kecuali jalannya terhalang pemain */
+    const w = this.drop;
+    if (w && w.chase && f.hp < f.max * .95) {
+      const to = Math.sign(w.x - f.x), blocked = to === dir && Math.abs(w.x - f.x) > d;
+      if (!blocked) { f.walk = to; return; }
+    }
     if (this.think <= 0) {
       this.think = s.react * (.6 + r() * .8);
       const q = r();

@@ -294,6 +294,7 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
 #oren-hud .o-pad [data-key] { width: 76px; height: 76px; border-radius: 50%; font-size: 14px; }
 #oren-hud .o-pad .o-claw { width: 92px; height: 92px; font: 400 18px/1 var(--title); background: #d93a20d9; }
 #oren-hud .o-pad .o-kick { background: #b8651bd9; }
+#oren-hud .o-pad .o-kick.wait { background: conic-gradient(#0009 var(--c), #0000 0), #6b4a2ad9; color: #ffffff8c; border-color: #ffffff2e; }
 #oren-hud .o-pad .o-guard { background: #2b5f8fd9; }
 #oren-hud .o-pad .down { background: #ffffff55; }
 #oren-hud #oren-jurus { border: 0; padding: 6px; }

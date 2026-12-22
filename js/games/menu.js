@@ -16,7 +16,7 @@ scores();
 
 const GAMES = {
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
-  oren: { load: () => import('./oren.js?v=1'), msg: 'Mengasah cakar...' }
+  oren: { load: () => import('./oren.js?v=2'), msg: 'Mengasah cakar...' }
 };
 
 async function launch(name) {

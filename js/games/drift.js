@@ -473,28 +473,28 @@ function readInput() {
   input.steer = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0);
   input.drift = held.has('drift'); input.nitro = held.has('nitro');
 }
-function release() { held.clear(); document.querySelectorAll('#stage [data-key]').forEach(b => b.classList.remove('down')); }
+function release() { held.clear(); document.querySelectorAll('#box-drift [data-key]').forEach(b => b.classList.remove('down')); }
 
 function bind() {
-  document.querySelectorAll('#stage [data-key]').forEach(b => {
+  document.querySelectorAll('#box-drift [data-key]').forEach(b => {
     const k = b.dataset.key;
     b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); held.add(k); b.classList.add('down'); });
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => { held.delete(k); b.classList.remove('down'); });
   });
   window.addEventListener('keydown', e => {
-    if ($('stage').hidden) return;
+    if ($('stage').hidden || $('box-drift').hidden) return;
     const k = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (k && (mode === 'play' || mode === 'count')) { e.preventDefault(); held.add(k); }
     else if (e.key === 'p' || e.key === 'Escape') pause();
   });
   window.addEventListener('keyup', e => held.delete(KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); sound.quiet(); } else if (!$('stage').hidden && mode !== 'pause') sound.init(); });
+  document.addEventListener('visibilitychange', () => { if ($('box-drift').hidden) return; if (document.hidden) { pause(); sound.quiet(); } else if (!$('stage').hidden && mode !== 'pause') sound.init(); });
 
   $('drift-start').onclick = play; $('drift-again').onclick = play;
   $('drift-pause').onclick = pause;
   $('drift-resume').onclick = () => { goFull(); sound.init(); show('drift-paused', false); mode = resumeTo; last = performance.now(); };
   $('drift-garage').onclick = menu;
-  document.querySelectorAll('#stage [data-exit]').forEach(b => { b.onclick = leaveStage; });
+  document.querySelectorAll('#box-drift [data-exit]').forEach(b => { b.onclick = leaveStage; });
   $('drift-mute').onclick = () => { sound.toggle(); $('drift-mute').setAttribute('aria-pressed', sound.on); };
   $('drift-mute').setAttribute('aria-pressed', sound.on);
   $('drift-paints').replaceChildren(...Object.entries(PAINTS).map(([k, p]) => {

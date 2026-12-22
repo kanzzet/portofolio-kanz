@@ -1,37 +1,44 @@
-/* Halaman pilih game. Three.js baru diunduh saat Drift Touge dibuka. */
+/* Halaman pilih game. Three.js dan kode tiap game baru diunduh saat gamenya dibuka. */
 import { openStage, leaveStage } from './stage.js';
 
 const $ = id => document.getElementById(id);
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 
 function scores() {
-  const best = get('drift-best', 0), owned = get('claw-owned', []);
+  const best = get('drift-best', 0), owned = get('claw-owned', []), beat = get('oren-best', 0);
   $('score-drift').textContent = best ? 'Rekor ' + best.toLocaleString('id-ID') : 'Belum ada rekor';
   $('score-claw').textContent = (Array.isArray(owned) ? owned.length : 0) + ' dari 24 quotes';
+  $('score-oren').textContent = beat ? beat + ' lawan kalah' : 'Belum ada rekor';
 }
 window.addEventListener('gamescore', scores);
 window.addEventListener('hashchange', scores);
 scores();
 
-$('play-drift').addEventListener('click', async () => {
+const GAMES = {
+  drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
+  oren: { load: () => import('./oren.js?v=1'), msg: 'Mengasah cakar...' }
+};
+
+async function launch(name) {
   const box = $('stage-load'), msg = $('stage-msg');
   let game = null, gone = false;
-  box.hidden = false; box.classList.remove('fail'); msg.textContent = 'Memanaskan mesin...';
+  for (const k in GAMES) $('box-' + k).hidden = k !== name;
+  box.hidden = false; msg.textContent = GAMES[name].msg;
   openStage({
     layout: (w, h) => game && game.handlers.layout(w, h),
     leaveFull: () => game && game.handlers.leaveFull(),
     close: () => { gone = true; if (game) game.handlers.close(); }
   });
   try {
-    const [m] = await Promise.all([import('./drift.js'), document.fonts.load('20px "Dela Gothic One"').catch(() => {})]);
+    const [m] = await Promise.all([GAMES[name].load(), document.fonts.load('20px "Dela Gothic One"').catch(() => {})]);
     if (gone) return;
     m.open(); game = m;
     window.dispatchEvent(new Event('resize'));
     box.hidden = true;
   } catch (err) {
     console.error(err);
-    box.classList.add('fail');
     msg.textContent = 'Game gagal dibuka. Cek koneksi, atau coba browser lain.';
   }
-});
+}
+for (const k in GAMES) $('play-' + k).addEventListener('click', () => launch(k));
 $('stage-back').addEventListener('click', leaveStage);

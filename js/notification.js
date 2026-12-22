@@ -1,134 +1,64 @@
 // ubah ubah aja wok kalau mau, bebas yak... jangan hapus credit wok
 // instagram: @kanzgt
+(function () {
+  'use strict';
+  const MESSAGES = [
+    'halooo welcome😸',
+    'terimakasih sudah berkunjung',
+    'ingin website seperti ini? chat Gwehj di instagram'
+  ];
+  const START = 6000, GAP = 3200, STAY = 6000;
 
-const notifAudio = new Audio('assets/audio/notification.mp3');
-notifAudio.preload = 'auto';
-const unlockAudio = () => {
-    notifAudio.play().then(() => {
-        notifAudio.pause();
-        notifAudio.currentTime = 0;
-    }).catch(() => {});
-    window.removeEventListener('touchstart', unlockAudio);
-    window.removeEventListener('click', unlockAudio);
-};
-window.addEventListener('touchstart', unlockAudio, { once: true });
-window.addEventListener('click', unlockAudio, { once: true });
+  const audio = new Audio('assets/audio/notification.mp3');
+  audio.preload = 'auto';
 
-function playNotifSound() {
-    try {
-        notifAudio.currentTime = 0;
-        const playPromise = notifAudio.play();
-        if (playPromise !== undefined) {
-            playPromise.catch(err => console.log('Audio autoplay blocked:', err));
-        }
-    } catch (e) {}
-}
+  // Browser HP baru mengizinkan suara setelah sentuhan pertama.
+  window.addEventListener('pointerup', () => {
+    audio.muted = true;
+    audio.play().then(() => { audio.pause(); audio.currentTime = 0; }).catch(() => {}).finally(() => { audio.muted = false; });
+  }, { once: true });
 
-function dismissNotif(notifBox) {
-    if (!notifBox || notifBox.dataset.dismissed) return;
-    notifBox.dataset.dismissed = "true";
-    notifBox.style.transform = "translateY(-20px) scale(0.95)";
-    notifBox.style.opacity = "0";
-    setTimeout(() => notifBox.remove(), 400);
-}
+  function dismiss(el, x) {
+    if (!el || el.dataset.gone) return;
+    el.dataset.gone = '1';
+    el.classList.remove('show');
+    if (x) el.style.transform = `translateX(${x > 0 ? 110 : -110}%)`;
+    else el.style.transform = '';
+    setTimeout(() => el.remove(), 400);
+  }
 
-function showWaNotification(textMessage) {
-    const container = document.getElementById('wa-notif-container');
-    const notifBox = document.createElement('div');
-    
-    notifBox.className = "pointer-events-auto bg-[#2b2b2e]/95 backdrop-blur-md text-white rounded-2xl p-2.5 shadow-2xl border border-white/10 flex items-center gap-3 transform -translate-y-10 opacity-0 transition-all duration-500 ease-out cursor-pointer hover:bg-[#38383c] touch-pan-x";
-    
-    let startX = 0;
-    let currentX = 0;
+  function notify(text) {
+    const box = document.getElementById('notifs');
+    [...box.children].forEach(el => dismiss(el));
 
-    notifBox.addEventListener('touchstart', (e) => {
-        startX = e.touches[0].clientX;
-    }, { passive: true });
+    const el = document.createElement('div');
+    el.className = 'notif';
+    el.innerHTML = '<div><img src="assets/images/profile.webp" alt=""><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></div><p><b>kanzz <time>sekarang</time></b><span></span></p>';
+    el.querySelector('span').textContent = text;
+    box.append(el);
 
-    notifBox.addEventListener('touchmove', (e) => {
-        currentX = e.touches[0].clientX;
-        let diffX = currentX - startX;
-        if (Math.abs(diffX) > 10) {
-            notifBox.style.transform = `translateX(${diffX}px)`;
-        }
-    }, { passive: true });
-
-    notifBox.addEventListener('touchend', () => {
-        let diffX = currentX - startX;
-        if (Math.abs(diffX) > 60 && startX !== 0) {
-            dismissNotif(notifBox);
-        } else {
-            notifBox.style.transform = 'translateY(0)';
-        }
-        startX = 0;
-        currentX = 0;
+    // Usap ke samping atau ketuk untuk menutup.
+    let from = null, dx = 0;
+    el.addEventListener('pointerdown', e => { from = e.clientX; dx = 0; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => {
+      if (from === null) return;
+      dx = e.clientX - from;
+      el.style.transform = `translateX(${dx}px)`;
     });
-
-    notifBox.onclick = function() {
-        dismissNotif(this);
-    };
-
-    notifBox.innerHTML = `
-        <div class="relative shrink-0">
-            <img src="assets/images/profile.webp" 
-                 alt="kanzz" 
-                 class="w-10 h-10 rounded-full object-cover border border-white/10">
-            <div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#25D366] rounded-full flex items-center justify-center text-[9px] text-white shadow">
-                <i class="fa-brands fa-whatsapp"></i>
-            </div>
-        </div>
-        <div class="flex-1 min-w-0 pr-1">
-            <div class="flex justify-between items-center mb-0.5">
-                <span class="text-xs font-bold text-white tracking-wide truncate">kanzz</span>
-                <span class="text-[10px] text-gray-400 font-normal">sekarang</span>
-            </div>
-            <p class="text-[11.5px] text-gray-200 font-normal leading-tight break-words">${textMessage}</p>
-        </div>
-    `;
-
-    container.appendChild(notifBox);
-
-    // Bagian notifnya wok
-    playNotifSound();
-
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            notifBox.classList.remove('-translate-y-10', 'opacity-0');
-            notifBox.classList.add('translate-y-0', 'opacity-100');
-        });
+    el.addEventListener('pointerup', () => {
+      from = null;
+      if (Math.abs(dx) > 60) dismiss(el, dx);
+      else if (Math.abs(dx) < 6) dismiss(el);
+      else el.style.transform = '';
     });
+    el.addEventListener('pointercancel', () => { from = null; el.style.transform = ''; });
 
-    setTimeout(() => {
-        dismissNotif(notifBox);
-    }, 8000);
-}
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+    void el.offsetHeight;
+    el.classList.add('show');
+    setTimeout(() => dismiss(el), STAY);
+  }
 
-let sequenceStarted = false;
-
-function startNotifSequence() {
-    if (sequenceStarted) return;
-    sequenceStarted = true;
-
-    const messages = [
-        "halooo welcome😸",
-        "terimakasih sudah berkunjung",
-        "ingin website seperti ini? chat Gwehj di instagram"
-    ];
-
-    setTimeout(() => {
-        showWaNotification(messages[0]);
-        setTimeout(() => {
-            showWaNotification(messages[1]);
-            setTimeout(() => {
-                showWaNotification(messages[2]);
-            }, 2200);
-
-        }, 2200);
-
-    }, 10000);
-}
-
-notifAudio.addEventListener('canplaythrough', startNotifSequence, { once: true });
-window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(startNotifSequence, 3000);
-});
+  MESSAGES.forEach((m, i) => setTimeout(() => notify(m), START + i * GAP));
+})();

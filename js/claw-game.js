@@ -1,404 +1,459 @@
-/* Mesin Capit — Gacha Quotes (tab GAME)
-   Logika ditulis ulang dari games/mesincapit.html repo lama (mfurqon),
-   disesuaikan untuk kotak kaca kecil di dalam tab + event pointer
-   (satu handler untuk mouse & sentuh, tanpa double-fire).
-   State machine IDLE/BUSY menjaga semua animasi tidak bisa ditumpuk. */
+/* Mesin Capit: canvas + fisika bola (Verlet).
+   Lebar dunia selalu 320 unit, tingginya mengikuti kotak kaca di layar.
+   Urutan capit: idle > down > close > up > carry > release > back > idle */
 (function () {
-    'use strict';
+  'use strict';
+  const $ = id => document.getElementById(id);
 
-    var $ = function (id) { return document.getElementById(id); };
+  const QUOTES = [
+    ['Balas dendam terbaik adalah menjadikan dirimu jauh lebih baik.', 'Ali bin Abi Thalib'],
+    ['Kita lebih sering menderita dalam imajinasi daripada dalam kenyataan.', 'Seneca'],
+    ['Imajinasi lebih penting daripada sekadar pengetahuan.', 'Albert Einstein'],
+    ['Hanya dalam kegelapan pekat kamu bisa melihat bintang-bintang bersinar.', 'Martin Luther King Jr.'],
+    ['Pendidikan adalah senjata paling ampuh untuk mengubah dunia.', 'Nelson Mandela'],
+    ['Waktu adalah koin hidupmu. Jangan biarkan orang lain menghabiskannya untukmu.', 'Carl Sandburg'],
+    ['Kemarin saya pintar, maka saya ingin mengubah dunia. Hari ini saya bijak, maka saya mengubah diri saya sendiri.', 'Jalaluddin Rumi'],
+    ['Satu-satunya kebijaksanaan sejati adalah menyadari bahwa kamu tidak mengetahui apa-apa.', 'Socrates'],
+    ['Bukan kemewahan yang membuat kita bahagia, melainkan ketenangan jiwa.', 'Epictetus'],
+    ['Hidup yang tidak pernah diuji adalah hidup yang tidak layak dijalani.', 'Plato'],
+    ['Kesabaran itu pahit pada awalnya, namun sangat manis pada akhirnya.', 'Aristoteles'],
+    ['Sebuah perjalanan ribuan mil selalu diawali dengan satu langkah kecil.', 'Lao Tzu'],
+    ['Jatuh tujuh kali, bangun delapan kali.', 'Pepatah Jepang'],
+    ['Monyet pun bisa jatuh dari pohon.', 'Pepatah Jepang'],
+    ['Setetes demi setetes, air bisa melubangi batu.', 'Pepatah Jepang'],
+    ['Katak di dalam sumur tidak mengenal lautan luas.', 'Pepatah Jepang'],
+    ['Bertanya itu malu sesaat, tidak bertanya itu malu seumur hidup.', 'Pepatah Jepang'],
+    ['Berakit-rakit ke hulu, berenang-renang ke tepian. Bersakit-sakit dahulu, bersenang-senang kemudian.', 'Peribahasa Indonesia'],
+    ['Sedikit demi sedikit, lama-lama menjadi bukit.', 'Peribahasa Indonesia'],
+    ['Di mana ada kemauan, di situ ada jalan.', 'Peribahasa Indonesia'],
+    ['Tak ada gading yang tak retak.', 'Peribahasa Indonesia'],
+    ['Sambil menyelam minum air.', 'Peribahasa Indonesia'],
+    ['Haram manyarah, waja sampai kaputing.', 'Semboyan Banjar'],
+    ['Siapa yang bersungguh-sungguh, dia akan berhasil.', 'Pepatah Arab']
+  ];
+  const COLORS = ['#e0452b', '#f2b51d', '#6fae3a', '#3b9ad0', '#ee7fa5'];
 
-    /* ---------- Data quotes (sama seperti repo lama) ---------- */
-    var QUOTES_URL = 'https://raw.githubusercontent.com/dwyl/quotes/refs/heads/main/quotes.json';
-    var quotesPool = [];
+  const W = 320, R = 18, COUNT = 13, REFILL_AT = 5;
+  const WALL_X = 68, WALL_W = 6, WALL_H = 92, CHUTE_X = 34;
+  const MIN_X = WALL_X + WALL_W + R, MAX_X = W - R;
+  const REST_Y = 62, GRAB = 36;      // jarak badan capit ke titik genggam
+  const REACH = 18, SURE = 8;        // selisih <= SURE pasti kuat, sampai REACH bisa lepas
+  const STEP = 1 / 120;
 
-    var localFallbackQuotes = [
-        { text: "Balas dendam terbaik adalah menjadikan dirimu jauh lebih baik.", author: "Ali bin Abi Thalib" },
-        { text: "Kita lebih sering menderita dalam imajinasi daripada dalam kenyataan.", author: "Seneca" },
-        { text: "Imajinasi lebih penting daripada sekadar pengetahuan.", author: "Albert Einstein" },
-        { text: "Hanya dalam kegelapan pekat kamu bisa melihat bintang-bintang bersinar.", author: "Martin Luther King Jr." },
-        { text: "Pendidikan adalah senjata paling ampuh untuk mengubah dunia.", author: "Nelson Mandela" },
-        { text: "Waktu adalah koin hidupmu. Jangan biarkan orang lain menghabiskannya untukmu.", author: "Carl Sandburg" },
-        { text: "Kemarin saya pintar, maka saya ingin mengubah dunia. Hari ini saya bijak, maka saya mengubah diri saya sendiri.", author: "Jalaluddin Rumi" },
-        { text: "Satu-satunya kebijaksanaan sejati adalah menyadari bahwa kamu tidak mengetahui apa-apa.", author: "Socrates" },
-        { text: "Bukan kemewahan yang membuat kita bahagia, melainkan ketenangan jiwa.", author: "Epictetus" },
-        { text: "Hidup yang tidak pernah diuji adalah hidup yang tidak layak dijalani.", author: "Plato" },
-        { text: "Kesabaran itu pahit pada awalnya, namun sangat manis pada akhirnya.", author: "Aristoteles" },
-        { text: "Sebuah perjalanan ribuan mil selalu diawali dengan satu langkah kecil.", author: "Lao Tzu" }
-    ];
+  const cv = $('claw-canvas'), ctx = cv.getContext('2d');
+  let H = 400, scale = 1, sprites = [], back = null;
+  let balls = [], sparks = [];
+  let claw = { x: 200, y: REST_Y, v: 0, open: 1, ang: 0, spin: 0 };
+  let state = 'idle', clock = 0, held = null, slipAt = Infinity, carried = 0;
+  let dir = 0, dragX = null, running = false, raf = 0, last = 0, spare = 0;
 
-    async function initQuotesData() {
-        try {
-            var res = await fetch(QUOTES_URL);
-            var data = await res.json();
-            if (Array.isArray(data)) {
-                quotesPool = data.filter(function (q) {
-                    if (!q || !q.text) return false;
-                    if (q.author && q.author.toLowerCase().includes('buddha')) return false;
-                    return true;
-                });
-            }
-        } catch (err) {
-            /* gagal fetch (mis. offline): pakai cadangan lokal */
-        }
+  /* ---------- Simpanan ---------- */
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* mode privat */ } };
+  const saved = read('claw-owned', []);
+  let owned = Array.isArray(saved) ? saved.filter(i => QUOTES[i]) : [];
+  let soundOn = read('claw-sound', true) !== false;
+
+  /* ---------- Suara ---------- */
+  let ac = null;
+  function tone(freq, len, at = 0, type = 'triangle', vol = .12) {
+    if (!soundOn) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(.001, t + len);
+      o.connect(g).connect(ac.destination);
+      o.start(t); o.stop(t + len);
+    } catch { /* tanpa suara pun tetap bisa main */ }
+  }
+  const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
+  const say = t => { $('claw-msg').textContent = t; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ---------- Bola ---------- */
+  function addBall(i) {
+    const x = MIN_X + Math.random() * (MAX_X - MIN_X), y = -R - i * (R * 2 + 4);
+    balls.push({ x, y, px: x, py: y, a: Math.random() * 6, c: Math.floor(Math.random() * COLORS.length) });
+  }
+  const fill = () => { for (let i = 0; balls.length < COUNT; i++) addBall(i); };
+
+  function push(b, nx, ny, depth) {
+    b.x += nx * depth; b.y += ny * depth;
+    // gesekan: kurangi kecepatan sejajar permukaan
+    const vx = b.x - b.px, vy = b.y - b.py, t = -vx * ny + vy * nx;
+    b.px += -ny * t * .06; b.py += nx * t * .06;
+  }
+
+  function hitWall(b) {
+    const top = H - WALL_H;
+    const qx = clamp(b.x, WALL_X, WALL_X + WALL_W), qy = Math.max(b.y, top);
+    const dx = b.x - qx, dy = b.y - qy, d = Math.hypot(dx, dy);
+    if (d >= R) return;
+    if (d > .001) push(b, dx / d, dy / d, R - d);
+    else push(b, b.px < WALL_X + WALL_W / 2 ? -1 : 1, 0, R);
+    if (b.y < top && Math.abs(b.x - WALL_X - WALL_W / 2) < 3) b.x += .3;
+  }
+
+  function physics() {
+    for (const b of balls) {
+      if (b === held) continue;
+      let vx = (b.x - b.px) * .998, vy = (b.y - b.py) * .998;
+      if (Math.abs(vx) < .004) vx = 0;
+      b.px = b.x; b.py = b.y;
+      b.x += vx; b.y += Math.min(vy + 1000 * STEP * STEP, 6);
+      b.a += vx / R;
     }
-    initQuotesData();
+    for (let k = 0; k < 6; k++) {
+      for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= 4 * R * R) continue;
+        const d = Math.sqrt(d2) || .01, over = 2 * R - d;
+        dx /= d; dy /= d;
+        if (a === held) push(b, dx, dy, over);
+        else if (b === held) push(a, -dx, -dy, over);
+        else { push(a, -dx, -dy, over / 2); push(b, dx, dy, over / 2); }
+      }
+      for (const b of balls) {
+        if (b === held) continue;
+        if (b.x < R) push(b, 1, 0, R - b.x);
+        if (b.x > W - R) push(b, -1, 0, b.x - W + R);
+        if (b.x > WALL_X && b.y > H - R) push(b, 0, -1, b.y - H + R);
+        if (b.free) hitWall(b);
+        else if (b.x < MIN_X) push(b, 1, 0, MIN_X - b.x);   // hanya kapsul yang pernah dicapit bisa lewat sekat
+      }
+    }
+  }
 
-    function getRandomQuote() {
-        if (quotesPool.length > 0) {
-            return quotesPool[Math.floor(Math.random() * quotesPool.length)];
-        }
-        return localFallbackQuotes[Math.floor(Math.random() * localFallbackQuotes.length)];
+  /* ---------- Capit ---------- */
+  const grip = () => ({ x: claw.x + Math.sin(claw.ang) * GRAB, y: claw.y + Math.cos(claw.ang) * GRAB });
+  function go(s) { state = s; clock = 0; $('claw-drop').disabled = s !== 'idle'; }
+
+  function letGo() {
+    const b = held;
+    held = null;
+    if (b) { b.px = b.x - claw.v * STEP; b.py = b.y; }
+  }
+
+  function moveTo(x, speed) {
+    claw.v += (clamp((x - claw.x) * 7, -speed, speed) - claw.v) * .08;
+    return Math.abs(x - claw.x) < 1.5;
+  }
+
+  function drop() {
+    if (state !== 'idle') return;
+    dir = 0; dragX = null;
+    go('down');
+    say('Turun...');
+    tone(330, .12); buzz(12);
+  }
+
+  function machine() {
+    clock += STEP;
+    if (state === 'idle') {
+      const want = dragX !== null ? clamp((dragX - claw.x) * 9, -260, 260) : dir * 150;
+      claw.v += (want - claw.v) * .12;
+    } else if (state === 'down') {
+      claw.v *= .8;
+      claw.y += 190 * STEP;
+      const y = claw.y + GRAB;
+      const hit = balls.find(b => Math.abs(b.x - claw.x) <= REACH && y >= b.y - 1 && y <= b.y + R);
+      if (hit || y >= H - R) {
+        const off = hit ? Math.abs(hit.x - claw.x) : 0;
+        held = hit || null;
+        if (hit) hit.free = true;
+        slipAt = hit && Math.random() < clamp((off - SURE) / (REACH - SURE), 0, 1) * .85 ? .25 + Math.random() * .9 : Infinity;
+        carried = 0;
+        go('close');
+        tone(hit ? 520 : 200, .1, 0, 'square', .05);
+      }
+    } else if (state === 'close') {
+      claw.open = Math.max(held ? .3 : 0, claw.open - STEP * 3.2);
+      if (clock > .4) { go('up'); if (held) say('Kena! Semoga nggak lepas...'); }
+    } else if (state === 'up') {
+      claw.y = Math.max(REST_Y, claw.y - 170 * STEP);
+      if (claw.y === REST_Y) {
+        if (held) go('carry');
+        else { say(slipAt === -1 ? 'Yah, lepas! Coba lebih ke tengah.' : 'Zonk! Belum kena kapsul.'); tone(170, .3); go('back'); }
+      }
+    } else if (state === 'carry') {
+      if (!held) { say('Yah, lepas! Coba lebih ke tengah.'); go('back'); }
+      else if (moveTo(CHUTE_X, 150) && Math.abs(claw.ang) < .05) { letGo(); go('release'); }
+    } else if (state === 'release') {
+      claw.v *= .8;
+      claw.open = Math.min(1, claw.open + STEP * 5);
+      if (clock > .8) go('back');
+    } else if (state === 'back') {
+      claw.open = Math.min(1, claw.open + STEP * 3);
+      if (moveTo(200, 210)) {
+        if (balls.length <= REFILL_AT) { fill(); say('Kapsul diisi ulang!'); }
+        for (const b of balls) if (b.x >= MIN_X - 1) b.free = false;
+        go('idle'); }
     }
 
-    /* ---------- State ---------- */
-    var BALL_COLORS = ['ball-pink', 'ball-sky', 'ball-amber', 'ball-mint', 'ball-violet', 'ball-coral'];
-    var CLAW_TOP_Y = 34;
-    var CLAW_MIN_X = 118; /* kanan pagar kaca lubang hadiah */
-    var GRAB_DX = 30;
-    var SLIP_CHANCE = 0.2;
-
-    var initialized = false;
-    var balls = []; /* { el, fx (fraksi lebar kotak), bottom, grabbed } */
-    var wins = 0;
-    var clawX = 0;
-    var clawY = CLAW_TOP_Y;
-    var clawState = 'IDLE'; /* IDLE | BUSY */
-    var moveDir = 0;
-
-    function glass() { return $('claw-glass'); }
-    function boxW() { return glass().clientWidth || 280; }
-    function boxH() { return glass().clientHeight || 290; }
-
-    function clampClawX() {
-        clawX = Math.max(CLAW_MIN_X, Math.min(clawX, boxW() - 30));
+    if (held && (state === 'up' || state === 'carry')) {
+      carried += STEP;
+      if (carried > slipAt) { letGo(); slipAt = -1; tone(240, .25, 0, 'sawtooth', .05); buzz(40); }
     }
 
-    function updateClawTransform() {
-        $('claw-unit').style.transform = 'translate3d(' + (clawX - 28) + 'px,' + clawY + 'px,0)';
+    const before = claw.v;
+    claw.x += claw.v * STEP;
+    const x = clamp(claw.x, state === 'idle' ? MIN_X : CHUTE_X, MAX_X);
+    if (x !== claw.x) { claw.x = x; claw.v = 0; }
+    // ayunan kabel
+    claw.spin += (-claw.ang * 70 - claw.spin * 7 - before * .035) * STEP;
+    claw.ang += claw.spin * STEP;
+
+    if (held) {
+      const g = grip();
+      held.x += (g.x - held.x) * .12; held.y += (g.y - held.y) * .12;
+      held.px = held.x; held.py = held.y;
+    }
+  }
+
+  function collect() {
+    for (const b of balls) if (b !== held && b.y > H + R * 1.6) {
+      balls.splice(balls.indexOf(b), 1);
+      win(b);
+      return;
+    }
+  }
+
+  function win(b) {
+    const fresh = QUOTES.map((_, i) => i).filter(i => !owned.includes(i));
+    const pool = fresh.length ? fresh : QUOTES.map((_, i) => i);
+    const id = pool[Math.floor(Math.random() * pool.length)];
+    if (fresh.length) { owned.push(id); write('claw-owned', owned); }
+    count();
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, i * .09));
+    buzz([30, 40, 60]);
+    for (let i = 0; i < 26; i++) sparks.push({ x: CHUTE_X, y: H - 20, vx: (Math.random() - .5) * 190, vy: -170 - Math.random() * 230, t: 1, c: COLORS[i % COLORS.length] });
+    say('Dapat!');
+    $('prize-tag').textContent = !fresh.length ? 'Koleksimu sudah lengkap' : fresh.length === 1 ? 'Quote terakhir, koleksi lengkap!' : 'Quote baru';
+    $('prize-text').textContent = QUOTES[id][0];
+    $('prize-by').textContent = QUOTES[id][1];
+    $('claw-prize').style.setProperty('--cap', COLORS[b.c]);
+    setTimeout(() => {
+      if (!running || $('claw-prize').open) return;
+      $('claw-book').close();
+      $('claw-prize').showModal();
+    }, 450);
+  }
+
+  /* ---------- Gambar ---------- */
+  function shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)).join() + ')';
+  }
+
+  function sprite(color) {
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = c.height = Math.ceil((R * 2 + 4) * scale);
+    g.scale(scale, scale); g.translate(R + 2, R + 2);
+    // tutup bening dengan gulungan kertas di dalamnya
+    g.fillStyle = '#d5ebe3'; g.beginPath(); g.arc(0, 0, R, Math.PI, 0); g.fill();
+    g.fillStyle = '#fbf8ec'; g.fillRect(-9, -9, 18, 9);
+    g.fillStyle = '#d93a20'; g.fillRect(-2, -9, 4, 9);
+    g.fillStyle = '#ffffff55'; g.beginPath(); g.arc(0, 0, R, Math.PI, 0); g.fill();
+    // mangkuk berwarna
+    const f = g.createLinearGradient(0, 0, 0, R);
+    f.addColorStop(0, shade(color, .12)); f.addColorStop(1, shade(color, -.3));
+    g.fillStyle = f; g.beginPath(); g.arc(0, 0, R, 0, Math.PI); g.fill();
+    g.fillStyle = shade(color, -.35); g.fillRect(-R, -1.5, R * 2, 3);
+    g.strokeStyle = '#06151155'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, R - .5, 0, 7); g.stroke();
+    return c;
+  }
+
+  function backdrop() {
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = cv.width; c.height = cv.height; g.scale(scale, scale);
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#0f3b38'); sky.addColorStop(1, '#4f8f78');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#f4f1c9'; g.beginPath(); g.arc(238, H * .36, 34, 0, 7); g.fill();
+    const hill = (col, y, a, b) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, H); g.lineTo(0, y); g.bezierCurveTo(90, y - a, 190, y + b, W, y - a * .6); g.lineTo(W, H); g.fill(); };
+    hill('#3c7a67', H * .58, 60, 40);
+    hill('#28604f', H * .72, 20, -50);
+    hill('#184438', H * .86, 40, 20);
+    // lubang hadiah
+    g.fillStyle = '#071411'; g.fillRect(0, H - WALL_H + 14, WALL_X, WALL_H);
+    g.fillStyle = '#d9f07f'; g.textAlign = 'center'; g.font = '700 13px "Plus Jakarta Sans", sans-serif';
+    g.fillText('Hadiah', WALL_X / 2, H - WALL_H + 36);
+    g.strokeStyle = '#d9f07f'; g.lineWidth = 3; g.lineCap = g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(WALL_X / 2 - 8, H - 34); g.lineTo(WALL_X / 2, H - 26); g.lineTo(WALL_X / 2 + 8, H - 34); g.stroke();
+    return c;
+  }
+
+  function arm(side) {
+    ctx.save();
+    ctx.translate(side * 9, 9);
+    ctx.rotate(side * (.1 - claw.open * .5));
+    ctx.scale(side, 1);
+    const path = () => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(19, 8, 17, 27); ctx.quadraticCurveTo(15, 39, 3, 45); };
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#5b6b68'; ctx.lineWidth = 7; path(); ctx.stroke();
+    ctx.strokeStyle = '#e9f0ed'; ctx.lineWidth = 3.6; path(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(back, 0, 0);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    if (state === 'idle') {   // garis bantu bidikan
+      ctx.strokeStyle = '#ffffff80'; ctx.lineWidth = 2; ctx.setLineDash([3, 8]);
+      ctx.beginPath(); ctx.moveTo(claw.x, REST_Y + GRAB + 18); ctx.lineTo(claw.x, H - 4); ctx.stroke();
+      ctx.setLineDash([]);
     }
 
-    function updateStatus() {
-        $('claw-count').textContent = 'Bola: ' + balls.length;
-        $('claw-wins').textContent = 'Menang: ' + wins;
+    const size = R * 2 + 4;
+    for (const b of balls) {
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+      ctx.drawImage(sprites[b.c], -size / 2, -size / 2, size, size);
+      ctx.restore();
+      ctx.fillStyle = '#ffffffb0';   // kilau tetap dari kiri atas
+      ctx.beginPath(); ctx.ellipse(b.x - 7, b.y - 9, 4.5, 2.6, -.7, 0, 7); ctx.fill();
     }
 
-    /* ---------- Bola ---------- */
-    function shuffledColors() {
-        var arr = BALL_COLORS.slice();
-        for (var i = arr.length - 1; i > 0; i--) {
-            var j = Math.floor(Math.random() * (i + 1));
-            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-        }
-        return arr;
+    // sekat kaca
+    ctx.fillStyle = '#dff3ea40'; ctx.fillRect(0, H - WALL_H, WALL_X, WALL_H);
+    ctx.fillStyle = '#e6f4ee'; ctx.fillRect(WALL_X, H - WALL_H, WALL_W, WALL_H);
+    ctx.fillStyle = '#9dbfb2'; ctx.fillRect(WALL_X + WALL_W - 2, H - WALL_H, 2, WALL_H);
+
+    // rel, kereta, kabel
+    ctx.fillStyle = '#17211f'; ctx.fillRect(0, 12, W, 9);
+    ctx.fillStyle = '#7f918c'; ctx.fillRect(0, 12, W, 2.5);
+    ctx.fillStyle = '#d93a20'; ctx.beginPath(); ctx.roundRect(claw.x - 19, 7, 38, 18, 5); ctx.fill();
+    ctx.fillStyle = '#ffffff40'; ctx.fillRect(claw.x - 14, 10, 28, 3);
+    ctx.strokeStyle = '#17211f'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(claw.x, 25); ctx.lineTo(claw.x, claw.y - 8); ctx.stroke();
+
+    // badan capit
+    ctx.save(); ctx.translate(claw.x, claw.y); ctx.rotate(-claw.ang);
+    arm(-1); arm(1);
+    ctx.fillStyle = '#a82a16'; ctx.beginPath(); ctx.roundRect(-16, -10, 32, 23, 7); ctx.fill();
+    ctx.fillStyle = '#e8482d'; ctx.beginPath(); ctx.roundRect(-16, -10, 32, 16, 7); ctx.fill();
+    ctx.fillStyle = '#fbf8ec'; ctx.beginPath(); ctx.arc(0, 1, 4.500, 0, 7); ctx.fill();
+    ctx.restore();
+
+    for (const s of sparks) { ctx.globalAlpha = clamp(s.t * 1.5, 0, 1); ctx.fillStyle = s.c; ctx.fillRect(s.x - 3, s.y - 3, 6, 6); }
+    ctx.globalAlpha = 1;
+
+    // pantulan kaca
+    ctx.fillStyle = '#ffffff12';
+    ctx.beginPath(); ctx.moveTo(210, 0); ctx.lineTo(262, 0); ctx.lineTo(132, H); ctx.lineTo(80, H); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(276, 0); ctx.lineTo(290, 0); ctx.lineTo(160, H); ctx.lineTo(146, H); ctx.fill();
+  }
+
+  /* ---------- Putaran utama ---------- */
+  function tick(now) {
+    if (!running) return;
+    spare += Math.min((now - last) / 1000, .05);
+    last = now;
+    while (spare >= STEP) {
+      machine(); physics(); collect();
+      for (const s of sparks) { s.vy += 520 * STEP; s.x += s.vx * STEP; s.y += s.vy * STEP; s.t -= STEP; }
+      spare -= STEP;
     }
+    sparks = sparks.filter(s => s.t > 0);
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
 
-    function createBall(fx, bottom, delayMs, colorClass) {
-        var el = document.createElement('div');
-        el.className = 'claw-ball ' + colorClass;
-        el.style.left = (fx * boxW()) + 'px';
-        el.style.bottom = (boxH() + 40) + 'px';
-        el.style.transition = 'none';
-        $('claw-balls').appendChild(el);
+  function resize() {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3), old = H;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    scale = cv.width / W; H = cv.height / scale;
+    for (const b of balls) { b.y += H - old; b.py += H - old; }
+    sprites = COLORS.map(sprite);
+    back = backdrop();
+    if (running) draw();
+  }
 
-        var ball = { el: el, fx: fx, bottom: bottom, grabbed: false };
-        balls.push(ball);
+  function start() {
+    if (running) return;
+    resize();
+    if (!balls.length) fill();
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    running = false; dir = 0; dragX = null;
+    cancelAnimationFrame(raf);
+    document.querySelectorAll('.pad .down').forEach(b => b.classList.remove('down'));
+  }
 
-        setTimeout(function () {
-            el.style.transition = 'bottom 0.65s cubic-bezier(0.34, 1.4, 0.64, 1)';
-            el.style.bottom = bottom + 'px';
-        }, delayMs);
-        return ball;
-    }
-
-    function spawnBalls() {
-        $('claw-balls').innerHTML = '';
-        balls = [];
-        var colors = shuffledColors();
-        /* Piramida 3-2-1. fx 0.44 ke kanan supaya tidak di bawah pagar kaca. */
-        var layout = [
-            { fx: 0.44, bottom: 8 }, { fx: 0.68, bottom: 8 }, { fx: 0.92, bottom: 8 },
-            { fx: 0.56, bottom: 36 }, { fx: 0.80, bottom: 36 },
-            { fx: 0.68, bottom: 64 }
-        ];
-        layout.forEach(function (pos, i) {
-            createBall(pos.fx, pos.bottom, i * 45, colors[i]);
-        });
-    }
-
-    function initBalls() {
-        if (clawState !== 'IDLE') return;
-        clawX = boxW() / 2;
-        clawY = CLAW_TOP_Y;
-        $('claw-unit').style.transition = 'none';
-        updateClawTransform();
-        spawnBalls();
-        updateStatus();
-    }
-
-    /* Posisi X bola disimpan sebagai fraksi lebar kotak, jadi aman saat resize. */
-    function relayoutBalls() {
-        var w = boxW();
-        balls.forEach(function (b) {
-            if (!b.grabbed) b.el.style.left = (b.fx * w) + 'px';
-        });
-        clampClawX();
-        updateClawTransform();
-    }
-
-    window.addEventListener('resize', function () {
-        if (initialized) relayoutBalls();
+  /* ---------- Koleksi ---------- */
+  function count() { $('claw-count').textContent = owned.length + '/' + QUOTES.length; }
+  function album() {
+    const items = owned.slice().reverse().map(i => {
+      const li = document.createElement('li'), by = document.createElement('cite');
+      by.textContent = QUOTES[i][1];
+      li.append(QUOTES[i][0], by);
+      return li;
     });
-
-    /* ---------- Gerak capit (requestAnimationFrame, hanya saat IDLE) ---------- */
-    function loopMovement() {
-        if (moveDir !== 0 && clawState === 'IDLE') {
-            clawX += moveDir * 5;
-            clampClawX();
-            updateClawTransform();
-        }
-        requestAnimationFrame(loopMovement);
+    if (!items.length) {
+      const li = document.createElement('li');
+      li.className = 'none';
+      li.textContent = 'Masih kosong. Capit satu kapsul untuk dapat quote pertamamu.';
+      items.push(li);
     }
-    loopMovement();
+    $('book-list').replaceChildren(...items);
+    $('claw-book').showModal();
+  }
 
-    /* Pengaman: semua langkah animasi jalan lewat later(). Kalau satu langkah
-       error (mis. elemen tidak ketemu), mesin dikembalikan ke IDLE supaya
-       tidak nyangkut dalam keadaan BUSY selamanya. */
-    function failSafe() {
-        balls.forEach(function (b) {
-            if (b.grabbed) {
-                $('claw-balls').appendChild(b.el);
-                b.el.style.transition = 'none';
-                b.el.style.left = (b.fx * boxW()) + 'px';
-                b.el.style.bottom = '8px';
-                b.el.style.transform = 'translateX(-50%)';
-                b.grabbed = false;
-                b.bottom = 8;
-            }
-        });
-        var unit = $('claw-unit');
-        if (unit) unit.classList.remove('closed');
-        clawX = boxW() / 2;
-        clawY = CLAW_TOP_Y;
-        if (unit) {
-            unit.style.transition = 'transform 0.6s ease-out';
-            updateClawTransform();
-        }
-        clawState = 'IDLE';
-        $('claw-drop').classList.remove('disabled');
-        showToast('Ups, capitnya nyangkut — coba lagi ya!');
-    }
+  async function copy() {
+    const text = '“' + $('prize-text').textContent + '” — ' + $('prize-by').textContent;
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch { ok = false; }
+    $('prize-copy').textContent = ok ? 'Tersalin' : 'Gagal';
+    setTimeout(() => { $('prize-copy').textContent = 'Salin'; }, 1500);
+  }
 
-    function later(fn, ms) {
-        setTimeout(function () {
-            try {
-                fn();
-            } catch (err) {
-                failSafe();
-            }
-        }, ms);
-    }
+  /* ---------- Kontrol ---------- */
+  function hold(id, d) {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); dir = d; b.classList.add('down'); buzz(8); });
+    const end = () => { if (dir === d) dir = 0; b.classList.remove('down'); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => b.addEventListener(t, end));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  hold('claw-left', -1);
+  hold('claw-right', 1);
+  $('claw-drop').addEventListener('click', drop);
 
-    /* ---------- Urutan capit ---------- */
-    function executeDrop() {
-        if (clawState !== 'IDLE') return;
-        if (balls.length === 0) {
-            showToast('Bola habis! Klik tombol ISI ULANG.');
-            return;
-        }
-        clawState = 'BUSY';
-        moveDir = 0;
-        $('claw-drop').classList.add('disabled');
+  const worldX = e => clamp((e.clientX - cv.getBoundingClientRect().left) / cv.clientWidth * W, MIN_X, MAX_X);
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); dragX = worldX(e); });
+  cv.addEventListener('pointermove', e => { if (dragX !== null) dragX = worldX(e); });
+  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { dragX = null; }));
 
-        var h = boxH();
-        var target = null;
-        var highestBottom = -1;
-        balls.forEach(function (b) {
-            if (b.grabbed) return;
-            var bx = b.fx * boxW();
-            if (Math.abs(bx - clawX) < GRAB_DX && b.bottom > highestBottom) {
-                highestBottom = b.bottom;
-                target = b;
-            }
-        });
+  window.addEventListener('keydown', e => {
+    if (!running || document.querySelector('dialog[open]')) return;
+    if (e.key === 'ArrowLeft') dir = -1;
+    else if (e.key === 'ArrowRight') dir = 1;
+    else if (e.key === 'ArrowDown') { e.preventDefault(); drop(); }
+  });
+  window.addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') dir = 0; });
 
-        var dropY = h - 62;
-        if (target) dropY = h - highestBottom - 58;
+  const mark = () => $('claw-sound').setAttribute('aria-pressed', soundOn);
+  $('claw-sound').addEventListener('click', () => { soundOn = !soundOn; write('claw-sound', soundOn); mark(); tone(600, .1); });
+  $('claw-album').addEventListener('click', album);
+  $('book-close').addEventListener('click', () => $('claw-book').close());
+  $('prize-close').addEventListener('click', () => $('claw-prize').close());
+  $('prize-copy').addEventListener('click', copy);
+  $('claw-prize').addEventListener('close', () => say('Lanjut! Bidik kapsul berikutnya.'));
 
-        var unit = $('claw-unit');
-        unit.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
-        clawY = dropY;
-        updateClawTransform();
+  new ResizeObserver(() => { if (running) resize(); }).observe(cv);
+  document.addEventListener('visibilitychange', () => { last = performance.now(); });
 
-        later(function () {
-            unit.classList.add('closed');
-
-            if (target) {
-                target.grabbed = true;
-                $('claw-assembly').appendChild(target.el);
-                target.el.style.transition = 'none';
-                target.el.style.left = '50%';
-                target.el.style.bottom = '-16px';
-                target.el.style.transform = 'translateX(-50%)';
-            }
-
-            later(function () {
-                clawY = CLAW_TOP_Y;
-                updateClawTransform();
-
-                later(function () {
-                    if (!target) {
-                        unit.classList.remove('closed');
-                        showToast('Zonk! Capit tidak pas.');
-                        resetMachine();
-                        return;
-                    }
-
-                    if (Math.random() < SLIP_CHANCE) {
-                        /* Bola tergelincir: jatuh kembali ke tumpukan. */
-                        unit.classList.remove('closed');
-                        var safeFx = Math.max(clawX, CLAW_MIN_X + 8) / boxW();
-                        $('claw-balls').appendChild(target.el);
-                        target.el.style.left = (safeFx * boxW()) + 'px';
-                        target.el.style.bottom = (h - 95) + 'px';
-                        later(function () {
-                            target.el.style.transition = 'bottom 0.5s cubic-bezier(0.34, 1.4, 0.64, 1)';
-                            target.el.style.bottom = '8px';
-                            later(function () {
-                                target.el.style.transition = 'none';
-                                target.grabbed = false;
-                                target.fx = safeFx;
-                                target.bottom = 8;
-                                showToast('Yah, bolanya tergelincir!');
-                                resetMachine();
-                            }, 500);
-                        }, 40);
-                        return;
-                    }
-
-                    /* Bawa ke lubang hadiah, buka capit, bola jatuh. */
-                    clawX = 48;
-                    updateClawTransform();
-
-                    later(function () {
-                        unit.classList.remove('closed');
-                        glass().appendChild(target.el);
-                        target.el.style.transition = 'none';
-                        target.el.style.left = '48px';
-                        target.el.style.transform = 'translateX(-50%)';
-                        target.el.style.bottom = (h - clawY - 52) + 'px';
-                        void target.el.offsetHeight; /* paksa reflow supaya animasi jatuh jalan */
-                        target.el.style.transition = 'bottom 0.55s cubic-bezier(0.55, 0.055, 0.675, 0.19)';
-                        target.el.style.bottom = '-60px';
-
-                        later(function () {
-                            target.el.remove();
-                            balls = balls.filter(function (b) { return b !== target; });
-                            wins++;
-                            updateStatus();
-                            openQuoteModal();
-                            resetMachine();
-                        }, 550);
-                    }, 800);
-                }, 800);
-            }, 400);
-        }, 800);
-    }
-
-    function resetMachine() {
-        clawX = boxW() / 2;
-        clawY = CLAW_TOP_Y;
-        var unit = $('claw-unit');
-        unit.style.transition = 'transform 0.6s ease-out';
-        updateClawTransform();
-        later(function () {
-            unit.style.transition = 'none';
-            clawState = 'IDLE';
-            $('claw-drop').classList.remove('disabled');
-        }, 600);
-    }
-
-    /* ---------- Modal quote & toast ---------- */
-    function openQuoteModal() {
-        var q = getRandomQuote();
-        $('claw-quote-text').textContent = '"' + q.text + '"';
-        $('claw-quote-author').textContent = '— ' + (q.author || 'Anonim');
-        $('claw-modal').style.display = 'flex';
-    }
-
-    window.clawCloseModal = function () {
-        $('claw-modal').style.display = 'none';
-    };
-
-    var toastTimer = null;
-    function showToast(msg) {
-        var t = $('claw-toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2500);
-    }
-
-    function fallbackCopy(text, done) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* diam */ }
-        document.body.removeChild(ta);
-    }
-
-    function onCopyQuote() {
-        var text = $('claw-quote-text').textContent + ' ' + $('claw-quote-author').textContent;
-        var done = function () { showToast('Quote berhasil disalin!'); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
-        } else {
-            fallbackCopy(text, done);
-        }
-    }
-
-    /* ---------- Kontrol (pointer events: satu handler utk mouse & sentuh) ---------- */
-    function bindControls() {
-        var left = $('claw-left');
-        var right = $('claw-right');
-
-        var stop = function () { moveDir = 0; };
-        left.addEventListener('pointerdown', function (e) { e.preventDefault(); moveDir = -1; });
-        right.addEventListener('pointerdown', function (e) { e.preventDefault(); moveDir = 1; });
-        [left, right].forEach(function (btn) {
-            btn.addEventListener('pointerup', stop);
-            btn.addEventListener('pointercancel', stop);
-            btn.addEventListener('pointerleave', stop);
-            btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-        });
-
-        $('claw-drop').addEventListener('pointerdown', function (e) {
-            e.preventDefault();
-            executeDrop();
-        });
-
-        $('claw-refill').addEventListener('click', function () {
-            if (clawState !== 'IDLE') return;
-            initBalls();
-            showToast('Bola berhasil diisi ulang!');
-        });
-
-        $('claw-copy').addEventListener('click', onCopyQuote);
-        document.querySelector('.claw-machine').addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    }
-    bindControls();
-
-    /* ---------- Init malas: baru jalan saat tab GAME pertama kali dibuka,
-       karena lebar kotak kaca = 0 selama tab masih display:none. ---------- */
-    window.clawGameInit = function () {
-        if (!initialized) {
-            initialized = true;
-            initBalls();
-        } else {
-            relayoutBalls();
-        }
-    };
+  mark(); count();
+  window.clawGame = { start, stop, debug: () => ({ state, x: claw.x, H, held: !!held, balls: balls.map(b => ({ x: b.x, y: b.y })) }) };
 })();

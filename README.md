@@ -8,38 +8,31 @@ PREVIEW: [portofolio-kanz.netlify.app](https://portofolio-kanz.netlify.app)
 
 ## ✨ Fitur Utama
 
-- **Glassmorphic UI Design**: Tampilan visual modern berbasis transparansi dan efek blur (`backdrop-filter`) di atas latar belakang kustom.
-- **Dynamic Header Morphing**: Animasi header profil yang bertransisi secara mulus—mengecil dan berpindah posisi—saat navigasi berpindah dari tab **Home** ke tab lain (**About**, **Love**, **Contact**).
-- **WhatsApp Notification Simulator**: Simulasi notifikasi pesan melayang yang dilengkapi dengan:
-  - Efek suara notifikasi otomatis (*audio preloader*).
-  - Animasi *slide-down* saat pesan muncul.
-  - Dukungan gesture *swipe-to-dismiss* (dapat diusap ke samping pada layar sentuh) maupun tap/klik untuk menutup pesan.
-- **Mobile-Optimized Layout**: Pengaturan tata letak khusus (`100dvh`) yang mencegah *scroll bounce* serta masalah *glitch zoom* pada browser ponsel.
+- **Fokus HP**: layar penuh (`100dvh`), navigasi di bawah, aman untuk HP berponi, dan tombol Back berpindah tab.
+- **Lima tab**: Home, About, Waifu, Game, dan Contact.
+- **Mesin Capit**: game canvas dengan fisika bola. Geser capit lewat tombol atau langsung di kacanya, lalu kumpulkan 24 quotes. Koleksi tersimpan di browser.
+- **Simulasi notifikasi WhatsApp**: muncul dengan suara, bisa diusap atau diketuk untuk ditutup.
 
 ---
 
 ## 📂 Struktur Folder Proyek
 
 ```text
-portfolio-furqon/
-├── index.html              # File HTML utama (struktur elemen & konten)
-├── README.md               # Dokumentasi proyek
-├── css/
-│   └── style.css           # Custom CSS, efek glassmorphism, & animasi header
-└── js/
-    ├── tabs.js             # Buat perpindahan tab & animasi morphing header
-    └── notification.js     # Buat notifikasi WhatsApp, kontrol audio, & gesture swipe
+portofolio-kanz/
+├── index.html              # Struktur & konten
+├── css/style.css           # Semua gaya tampilan
+├── js/
+│   ├── tabs.js             # Perpindahan tab lewat hash (#about, #game, ...)
+│   ├── claw-game.js        # Mesin Capit (daftar quotes ada di bagian atas)
+│   └── notification.js     # Notifikasi WhatsApp, suara & gesture usap
+└── assets/                 # Gambar & audio
 ```
 
 ---
 
 ## 🛠️ Teknologi yang Digunakan
 
-- **HTML5**: Struktur utama dokumen web.
-- **Tailwind CSS (CDN)**: Framework CSS utilitas untuk styling dan tata letak responsif.
-- **FontAwesome 6.5.1**: Icon set untuk navigasi dan media sosial.
-- **Google Fonts (Poppins)**: Typography utama halaman.
-- **Vanilla JavaScript**: Manipulasi DOM untuk sistem tab, notifikasi, dan kontrol audio.
+HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa proses build. Font dari Google Fonts (Dela Gothic One dan Plus Jakarta Sans), ikon brand dari Simple Icons.
 
 ---
 
@@ -80,4 +73,4 @@ Proyek ini adalah *static website* (HTML/CSS/JS murni), sehingga sangat mudah da
    ```
 3. Buka file `index.html` langsung menggunakan browser favoritmu (atau gunakan ekstensi *Live Server* di VS Code).
 
-> **Catatan**: Pastikan koneksi internet aktif agar CDN Tailwind, FontAwesome, Google Fonts, serta aset media internal dapat termuat dengan sempurna.
+> **Catatan**: Koneksi internet hanya diperlukan untuk memuat Google Fonts.

@@ -1,30 +1,23 @@
-function switchTab(tabName) {
-    const tabs = ['home', 'about', 'love', 'game', 'contact'];
-    const profileHeader = document.getElementById('profile-header');
+/* Pindah tab lewat hash (#about, #game, ...) supaya tombol Back di HP ikut jalan. */
+(function () {
+  'use strict';
+  const TABS = ['home', 'about', 'love', 'game', 'contact'];
+  const app = document.querySelector('.app');
 
-    if (tabName === 'home') {
-        profileHeader.classList.remove('header-mini');
-        profileHeader.classList.add('header-home');
-    } else {
-        profileHeader.classList.remove('header-home');
-        profileHeader.classList.add('header-mini');
-    }
-    tabs.forEach(t => {
-        const section = document.getElementById('tab-' + t);
-        const button = document.getElementById('btn-' + t);
-
-        if (t === tabName) {
-            section.classList.add('active');
-            button.classList.add('active');
-        } else {
-            section.classList.remove('active');
-            button.classList.remove('active');
-        }
+  function show() {
+    const hash = location.hash.slice(1);
+    const tab = TABS.includes(hash) ? hash : 'home';
+    app.dataset.tab = tab;
+    TABS.forEach(t => document.getElementById('tab-' + t).classList.toggle('active', t === tab));
+    document.querySelectorAll('nav a').forEach(a => {
+      if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
+    document.getElementById('tab-' + tab).scrollTop = 0;
+    if (tab === 'game') window.clawGame.start();
+    else window.clawGame.stop();
+  }
 
-    /* Mesin capit baru di-init saat tab GAME pertama kali dibuka,
-       karena lebar kotak kaca = 0 selama tab masih tersembunyi. */
-    if (tabName === 'game' && typeof window.clawGameInit === 'function') {
-        window.clawGameInit();
-    }
-}
+  window.addEventListener('hashchange', show);
+  show();
+})();

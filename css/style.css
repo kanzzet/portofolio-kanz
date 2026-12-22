@@ -178,10 +178,10 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
 .links li:first-child :is(small, .ic) { color: #fff; }
 
 /* ---------- Mesin capit ---------- */
-#tab-game { padding-inline: 14px; padding-bottom: calc(var(--nav) + 14px); }
-#tab-game.active { display: flex; flex-direction: column; }
+#tab-capit { padding-inline: 14px; padding-bottom: calc(var(--nav) + 14px); }
+#tab-capit.active { display: flex; flex-direction: column; }
 .gamebar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.gamebar h2 { font-size: 24px; margin: 0 auto 0 2px; white-space: nowrap; }
+.gamebar h2 { font-size: 21px; margin: 0 auto 0 2px; white-space: nowrap; }
 .pill { min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--moss); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .pill b { color: var(--sun); }
 #claw-sound[aria-pressed=true] .ic:last-child, #claw-sound[aria-pressed=false] .ic:first-child { display: none; }
@@ -199,6 +199,80 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
 #claw-drop { background: var(--torii); color: #fff; font: 400 21px/1 var(--title); box-shadow: 0 5px 0 var(--torii-deep); }
 .pad button:active, .pad button.down { transform: translateY(4px); box-shadow: 0 1px 0 #0008; }
 #claw-drop:disabled { background: #5d3a32; color: #d9c4bd; box-shadow: 0 5px 0 #3b231d; cursor: default; }
+
+/* ---------- Pilih game ---------- */
+.games { display: grid; gap: 16px; }
+.game { display: block; width: 100%; padding: 0; text-align: left; border-radius: 22px; overflow: hidden; background: var(--moss); transition: transform .12s; }
+.game:active { transform: scale(.98); }
+.game img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 80%; background: var(--line); }
+.info { display: block; padding: 13px 16px 16px; }
+.info b { display: block; font: 400 21px/1.2 var(--title); }
+.info > span { display: block; margin: 5px 0 10px; font-size: 15px; line-height: 1.45; }
+.info small { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--soft); }
+.info i { font-style: normal; }
+.info i:first-child { color: var(--sun); font-weight: 700; }
+
+/* ---------- Panggung landscape + Drift Touge ---------- */
+[hidden] { display: none !important; }
+#stage { position: fixed; inset: 0; z-index: 50; background: var(--pine); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#stage-inner {
+  position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden;
+  --l: max(18px, env(safe-area-inset-left, 0px)); --r: max(18px, env(safe-area-inset-right, 0px)); --t: 12px; --b: max(16px, env(safe-area-inset-bottom, 0px));
+}
+.turned #stage-inner { --l: max(18px, env(safe-area-inset-top, 0px)); --r: max(18px, env(safe-area-inset-bottom, 0px)); --b: 16px; }
+#drift-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#drift-lines { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 45%, #fff0 0 4deg, #ffffff2e 4.300deg 4.700deg, #fff0 5deg 9deg); -webkit-mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); }
+
+#drift-hud { position: absolute; inset: 0; text-shadow: 0 2px 6px #04100dcc; pointer-events: none; }
+#drift-hud button { pointer-events: auto; text-shadow: none; }
+.d-score { position: absolute; top: var(--t); left: var(--l); line-height: 1.15; }
+.d-score small { display: block; font-size: 13px; }
+.d-score b { font: 400 25px/1.2 var(--title); font-variant-numeric: tabular-nums; }
+.d-time { position: absolute; top: var(--t); left: 50%; translate: -50% 0; }
+.d-time b { display: block; min-width: 92px; padding: 5px 16px 7px; border-radius: 14px; text-align: center; font: 400 31px/1.1 var(--title); background: #0b1f1ad9; text-shadow: none; }
+.d-time .low { background: var(--torii); animation: beat .5s infinite alternate; }
+@keyframes beat { to { transform: scale(1.1); } }
+#drift-pause { position: absolute; top: var(--t); right: var(--r); background: #0b1f1ad9; }
+#drift-chain { position: absolute; top: 21%; left: 50%; translate: -50% 0; text-align: center; opacity: 0; transition: opacity .2s; }
+#drift-chain.on { opacity: 1; }
+#drift-chain b { display: block; font: 400 38px/1 var(--title); color: var(--sun); }
+#drift-chain span { font-size: 16px; font-weight: 800; white-space: pre; }
+#drift-pop { position: absolute; top: 39%; left: 0; right: 0; text-align: center; font: 400 28px/1.1 var(--title); opacity: 0; }
+#drift-pop.go { animation: pop 1.3s both; }
+#drift-pop.good { color: var(--sun); }
+#drift-pop.bad { color: #ff9c86; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6); } 12% { opacity: 1; transform: scale(1.12); } 20%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-22px); } }
+#drift-count { position: absolute; inset: 0; display: grid; place-items: center; font: 400 110px/1 var(--title); }
+.d-speed { position: absolute; bottom: var(--b); left: 50%; translate: -50% 0; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.d-speed b { font: 400 34px/1 var(--title); }
+.d-left, .d-right { position: absolute; bottom: var(--b); display: flex; align-items: flex-end; gap: 14px; }
+.d-left { left: var(--l); }
+.d-right { right: var(--r); }
+#drift-hud [data-key] { width: 80px; height: 80px; padding: 0; border-radius: 26px; display: grid; place-items: center; background: #0b1f1aa6; border: 2px solid #ffffff59; color: #fff; font-weight: 800; touch-action: none; transition: transform .06s; }
+#drift-hud [data-key] .ic { width: 36px; height: 36px; stroke-width: 2.8; pointer-events: none; }
+#drift-hud [data-key].down { transform: scale(.92); border-color: #fff; background: #2c5447e6; }
+#drift-hud .d-drift { width: 100px; height: 100px; border-radius: 50%; font: 400 20px/1 var(--title); background: #d93a20d9; }
+#drift-hud .d-drift.down { background: #ff5a3c; }
+#drift-hud #drift-nitro { width: 74px; height: 74px; border-radius: 50%; border: 0; padding: 6px; }
+#drift-nitro span { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 50%; background: #0b1f1ae6; font-size: 14px; pointer-events: none; }
+#drift-nitro.down span { background: #2f6f8f; }
+
+.d-panel { position: absolute; inset: 0 auto 0 0; width: min(46%, 400px); min-width: 300px; padding: 14px 30px 14px var(--l); display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, #0b1f1af2 60%, #0b1f1a00); }
+.d-panel h2 { font-size: 34px; margin-bottom: 4px; }
+.d-panel p { color: var(--soft); }
+.d-panel p b { color: var(--sun); }
+.d-help { margin: 6px 0 12px; font-size: 14px; line-height: 1.5; }
+#drift-paints { display: flex; gap: 12px; margin-bottom: 16px; }
+#drift-paints button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 3px solid var(--line); background: linear-gradient(135deg, var(--c) 58%, var(--l) 58%); }
+#drift-paints [aria-pressed=true] { border-color: var(--sun); }
+.d-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.d-row .btn { min-height: 48px; }
+#drift-start { padding-inline: 32px; font: 400 18px/1 var(--title); }
+#drift-mute[aria-pressed=true] .ic:last-child, #drift-mute[aria-pressed=false] .ic:first-child { display: none; }
+.d-center { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: #0b1f1ad4; }
+.d-center h2 { margin: 0; }
+#drift-final { font: 400 54px/1 var(--title); color: var(--sun); }
+#stage-load { background: var(--pine); }
 
 /* ---------- Dialog ---------- */
 dialog { margin: auto; border: 0; padding: 0; color: var(--ink); background: none; width: min(340px, calc(100vw - 40px)); }
@@ -238,7 +312,7 @@ dialog::backdrop { background: #04100ddb; }
 @media (max-height: 640px) {
   .print { width: 116px; margin-bottom: 14px; padding: 7px 7px 20px; }
   .pad button { height: 50px; }
-  #tab-game { padding-top: 14px; }
+  #tab-capit { padding-top: 14px; }
 }
 @media (min-width: 700px) {
   body::before { content: ''; position: fixed; inset: 0; background: #0b1f1a8c; }

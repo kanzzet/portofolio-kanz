@@ -10,7 +10,9 @@ PREVIEW: [portofolio-kanz.netlify.app](https://portofolio-kanz.netlify.app)
 
 - **Fokus HP**: layar penuh (`100dvh`), navigasi di bawah, aman untuk HP berponi, dan tombol Back berpindah tab.
 - **Lima tab**: Home, About, Waifu, Game, dan Contact.
-- **Mesin Capit**: game canvas dengan fisika bola. Geser capit lewat tombol atau langsung di kacanya, lalu kumpulkan 24 quotes. Koleksi tersimpan di browser.
+- **Pilih game**: tab Game berisi beberapa game.
+  - **Drift Touge**: balap drift 3D (Three.js) layar penuh dan landscape. Tahan Drift sambil belok, kumpulkan kombo, isi nitro, dan lewati torii untuk tambah waktu. Keyboard: panah, spasi (drift), Shift (nitro), P (jeda).
+  - **Mesin Capit**: game canvas dengan fisika bola. Geser capit lewat tombol atau langsung di kacanya, lalu kumpulkan 24 quotes. Koleksi tersimpan di browser.
 - **Simulasi notifikasi WhatsApp**: muncul dengan suara, bisa diusap atau diketuk untuk ditutup.
 
 ---
@@ -24,6 +26,13 @@ portofolio-kanz/
 ├── js/
 │   ├── tabs.js             # Perpindahan tab lewat hash (#about, #game, ...)
 │   ├── claw-game.js        # Mesin Capit (daftar quotes ada di bagian atas)
+│   ├── games/
+│   │   ├── menu.js         # Halaman pilih game
+│   │   ├── stage.js        # Layar penuh + landscape (bisa dipakai game lain)
+│   │   ├── drift.js        # Drift Touge: tampilan 3D, kontrol, suara
+│   │   ├── drift-sim.js    # Drift Touge: jalan, fisika, aturan main
+│   │   └── drift-car.js    # Drift Touge: bentuk mobil
+│   ├── vendor/             # Three.js r170 (MIT), hanya dimuat saat main game 3D
 │   └── notification.js     # Notifikasi WhatsApp, suara & gesture usap
 └── assets/                 # Gambar & audio
 ```
@@ -32,7 +41,7 @@ portofolio-kanz/
 
 ## 🛠️ Teknologi yang Digunakan
 
-HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa proses build. Font dari Google Fonts (Dela Gothic One dan Plus Jakarta Sans), ikon brand dari Simple Icons.
+HTML, CSS, dan JavaScript biasa, tanpa proses build. Game 3D memakai Three.js. Font dari Google Fonts (Dela Gothic One dan Plus Jakarta Sans), ikon brand dari Simple Icons.
 
 ---
 

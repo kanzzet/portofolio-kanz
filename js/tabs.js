@@ -1,7 +1,7 @@
 /* Pindah tab lewat hash (#about, #game, ...) supaya tombol Back di HP ikut jalan. */
 (function () {
   'use strict';
-  const TABS = ['home', 'about', 'love', 'game', 'contact'];
+  const TABS = ['home', 'about', 'love', 'game', 'capit', 'contact'];
   const app = document.querySelector('.app');
 
   function show() {
@@ -10,11 +10,11 @@
     app.dataset.tab = tab;
     TABS.forEach(t => document.getElementById('tab-' + t).classList.toggle('active', t === tab));
     document.querySelectorAll('nav a').forEach(a => {
-      if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
+      if (a.dataset.tab === (tab === 'capit' ? 'game' : tab)) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     document.getElementById('tab-' + tab).scrollTop = 0;
-    if (tab === 'game') window.clawGame.start();
+    if (tab === 'capit') window.clawGame.start();
     else window.clawGame.stop();
   }
 

@@ -4,7 +4,7 @@
   const TABS = ['home', 'about', 'love', 'game', 'capit', 'contact'];
   const app = document.querySelector('.app');
 
-  function show() {
+  function show(e) {
     const hash = location.hash.slice(1);
     const tab = TABS.includes(hash) ? hash : 'home';
     app.dataset.tab = tab;
@@ -13,7 +13,7 @@
       if (a.dataset.tab === (tab === 'capit' ? 'game' : tab)) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    document.getElementById('tab-' + tab).scrollTop = 0;
+    if (e) window.scrollTo(0, 0); // saat dimuat ulang, posisi baca dibiarkan
     if (tab === 'capit') window.clawGame.start();
     else window.clawGame.stop();
   }

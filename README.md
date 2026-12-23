@@ -54,7 +54,8 @@ portofolio-kanz/
 │   │   ├── kurir-map.js    # Kurir Paket: pembuat peta dan pencari rute
 │   │   └── kurir-model.js  # Kurir Paket: bentuk bangunan, pohon, motor
 │   ├── vendor/             # Three.js r170 (MIT), hanya dimuat saat main game 3D
-│   └── notification.js     # Notifikasi WhatsApp, suara & gesture usap
+│   ├── notification.js     # Notifikasi WhatsApp, suara & gesture usap
+│   └── update.js           # Pengunjung lama otomatis pindah ke versi terbaru
 └── assets/                 # Gambar & audio
 ```
 

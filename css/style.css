@@ -217,7 +217,7 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
   --l: max(18px, env(safe-area-inset-left, 0px)); --r: max(18px, env(safe-area-inset-right, 0px)); --t: 12px; --b: max(16px, env(safe-area-inset-bottom, 0px));
 }
 .turned #stage-inner { --l: max(18px, env(safe-area-inset-top, 0px)); --r: max(18px, env(safe-area-inset-bottom, 0px)); --b: 16px; }
-#drift-canvas, #oren-canvas, #kurir-canvas, #pos-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#drift-canvas, #oren-canvas, #kurir-canvas, #pos-canvas, #nasgor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #drift-lines, #oren-lines { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 45%, #fff0 0 4deg, #ffffff2e 4.300deg 4.700deg, #fff0 5deg 9deg); -webkit-mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); }
 
 #drift-hud, #oren-hud, #kurir-hud { position: absolute; inset: 0; text-shadow: 0 2px 6px #04100dcc; pointer-events: none; }
@@ -471,13 +471,83 @@ dialog::backdrop { background: #04100ddb; }
 #pos-note p, #pos-end p { max-width: 540px; font-size: 17px; line-height: 1.55; }
 #pos-end #pos-stats { font-size: 14px; color: var(--soft); }
 #pos-how { background: #050807f0; gap: 10px; }
-#pos-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 640px); margin: 0; padding: 0; list-style: none; counter-reset: s; text-align: left; }
-#pos-steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; padding: 9px 13px; border-radius: 12px; background: #17231f; font-size: 13px; line-height: 1.35; }
-#pos-steps li::before { content: counter(s); grid-row: 1 / 3; font: 400 25px/1.1 var(--title); color: #ffd23f; }
-#pos-steps b { font-size: 15px; }
-#pos-steps span { color: #d5ddd4; }
+#pos-steps, .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 640px); margin: 0; padding: 0; list-style: none; counter-reset: s; text-align: left; }
+#pos-steps li, .steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; padding: 9px 13px; border-radius: 12px; background: #17231f; font-size: 13px; line-height: 1.35; }
+#pos-steps li::before, .steps li::before { content: counter(s); grid-row: 1 / 3; font: 400 25px/1.1 var(--title); color: #ffd23f; }
+#pos-steps b, .steps b { font-size: 15px; }
+#pos-steps span, .steps span { color: #d5ddd4; }
 #pos-book { background: #050807eb; gap: 8px; }
 #pos-people { display: grid; grid-template-columns: repeat(2, minmax(220px, 260px)); gap: 7px 12px; margin: 0; padding: 0; list-style: none; text-align: left; }
 #pos-people li { display: flex; align-items: center; gap: 11px; padding: 7px 12px; border-radius: 12px; background: #e9e2cb; color: #2a2116; font-size: 13px; }
 #pos-people i { width: 28px; height: 28px; border-radius: 8px; flex: none; border: 2px solid #0003; }
 #pos-people b { display: block; font-size: 15px; white-space: pre; }
+
+/* Nasi Goreng Tengah Malam */
+#nasgor-canvas { background: #070c12; touch-action: none; }
+#nasgor-hud { position: absolute; inset: 0; pointer-events: none; text-shadow: 0 1px 4px #000; --takut: 0; }
+#nasgor-hud::before { content: ''; position: absolute; inset: 0; opacity: var(--takut); background: radial-gradient(ellipse at center, #0000 42%, #240404e6 100%); }
+#nasgor-hud button { pointer-events: auto; text-shadow: none; touch-action: none; }
+#nasgor-top { position: absolute; top: calc(var(--t) + 4px); left: var(--l); display: flex; align-items: center; gap: 14px; }
+#nasgor-clock { font: 400 23px/1.3 var(--title); font-variant-numeric: tabular-nums; }
+#nasgor-money { font-size: 15px; font-variant-numeric: tabular-nums; }
+#nasgor-money.ok { color: #bfeaa8; }
+#nasgor-nyali { display: flex; gap: 5px; }
+#nasgor-nyali i { width: 13px; height: 18px; border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 72%, #fff3b8 12%, #ffb43a 45%, #e8601f); box-shadow: 0 0 9px #ff9d3a99; }
+#nasgor-nyali .mati { background: #4a4f55; box-shadow: none; }
+#nasgor-pause { position: absolute; top: var(--t); right: var(--r); background: #10161ccc; }
+.bar { display: block; height: 7px; border-radius: 4px; background: linear-gradient(#ffcf5c, #ffcf5c) 0 / var(--v, 0%) 100% no-repeat #0008; }
+.bar.habis, .bar.gosong { background-image: linear-gradient(#ff6a4a, #ff6a4a); }
+#nasgor-order { position: absolute; top: calc(var(--t) + 46px); left: var(--l); width: min(31%, 270px); padding: 9px 13px 11px; border-radius: 14px; background: #10161ce6; text-shadow: none; }
+#nasgor-name { color: #ffcf5c; font-size: 14px; }
+#nasgor-text { font-size: 14px; line-height: 1.35; }
+#nasgor-want { display: flex; gap: 12px; margin: 6px 0 8px; padding: 0; list-style: none; font-weight: 800; font-size: 17px; }
+#nasgor-want li { display: flex; align-items: center; gap: 4px; }
+.food { width: 27px; height: 27px; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#nasgor-finder { position: absolute; border: 2px solid #c9fff0d0; border-radius: 12px; box-shadow: 0 0 0 5px #11181b, 0 0 0 7px #39464a, 0 12px 34px #000a; }
+#nasgor-finder::after { content: ''; position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; border: 1.5px solid #c9fff099; border-radius: 50%; }
+#nasgor-lens { position: absolute; top: 7px; left: 11px; font-size: 12px; font-weight: 800; color: #d8fff4; }
+#nasgor-finder.awas { border-color: #ff6a4a; }
+#nasgor-finder.awas #nasgor-lens { color: #ff9a82; animation: beat .3s infinite alternate; }
+#nasgor-pop { position: absolute; top: 19%; left: 30%; right: 0; padding: 0 16px; text-align: center; font: 400 21px/1.2 var(--title); opacity: 0; }
+.bidik #nasgor-pop { visibility: hidden; }
+#nasgor-pop.go { animation: pop 2s both; }
+#nasgor-pop.good { color: #bfeaa8; }
+#nasgor-pop.bad { color: #ffb09c; }
+#nasgor-sub { position: absolute; left: 50%; bottom: calc(var(--b) + 74px); translate: -50% 0; max-width: 62%; padding: 6px 15px; border-radius: 12px; background: #0a0e12d9; font-size: 16px; line-height: 1.35; text-align: center; }
+#nasgor-bahan { position: absolute; left: var(--l); bottom: var(--b); display: flex; align-items: flex-end; gap: 7px; }
+#nasgor-bahan button { position: relative; width: 58px; height: 62px; padding: 5px 0 4px; border-radius: 14px; background: #10161ce0; border: 1px solid #ffffff3d; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+#nasgor-bahan .ada { border-color: #ffcf5c; }
+#nasgor-bahan b { position: absolute; top: -7px; right: -5px; min-width: 22px; height: 22px; border-radius: 11px; background: #ffcf5c; color: #2a1c06; font-size: 13px; line-height: 22px; text-align: center; }
+#nasgor-bahan b:empty { display: none; }
+#nasgor-bahan #nasgor-dump { order: 9; height: 44px; width: 54px; opacity: 0; pointer-events: none; }
+#nasgor-hud:has(#nasgor-cook:not([hidden])) #nasgor-dump { opacity: 1; pointer-events: auto; }
+#nasgor-cook { position: absolute; left: 63%; bottom: var(--b); translate: -50% 0; width: min(20%, 200px); display: grid; gap: 6px; text-align: center; font-size: 13px; font-weight: 700; }
+#nasgor-serve { min-height: 50px; border-radius: 15px; background: #ffcf5c; color: #2a1c06; font-size: 18px; font-weight: 800; }
+#nasgor-serve:disabled { opacity: .5; }
+#nasgor-right { position: absolute; right: var(--r); bottom: var(--b); display: grid; gap: 9px; justify-items: stretch; width: 112px; }
+#nasgor-right button, #nasgor-seat button { min-height: 56px; padding: 8px 12px; border-radius: 16px; font-size: 16px; font-weight: 800; color: #fff; background: #10161ce6; border: 1px solid #ffffff4d; }
+#nasgor-cam { display: grid; gap: 6px; align-content: center; }
+#nasgor-right #nasgor-cam { background: #1d5a4e; border-color: #8fe8cf; }
+#nasgor-right #nasgor-cam.on { background: #d8fff4; color: #0e2f28; }
+#nasgor-cam.on .bar { background-color: #0003; background-image: linear-gradient(#1d7a66, #1d7a66); }
+#nasgor-seat { position: absolute; left: var(--l); right: var(--r); bottom: var(--b); display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+#nasgor-tip { font-weight: 700; text-align: center; }
+#nasgor-seat #nasgor-duck { min-width: 156px; min-height: 74px; background: #7a1f16; border-color: #ffb09c; }
+#nasgor-seat #nasgor-duck.on { background: #ffb09c; color: #3a0d07; }
+#nasgor-why { pointer-events: none; position: absolute; inset: 0; background: #05070ae0; animation: fadein .5s both; display: grid; place-items: center; padding: 20px; text-align: center; font: 400 26px/1.3 var(--title); }
+#nasgor-why[hidden] { display: none; }
+#nasgor-menu { width: min(62%, 460px); background: linear-gradient(90deg, #0a0f15f5 56%, #0a0f1500); }
+#nasgor-menu h2 { font-size: 26px; line-height: 1.15; max-width: 330px; }
+#nasgor-menu .btn { padding-inline: 17px; }
+#nasgor-nights { display: flex; gap: 6px; margin: 4px 0 6px; }
+#nasgor-nights button { width: 44px; height: 44px; padding: 0; border-radius: 12px; background: #2a3138; color: #fff; font-weight: 800; }
+#nasgor-nights [aria-pressed=true] { background: #ffcf5c; color: #2a1c06; }
+#nasgor-nights button:disabled { opacity: .35; }
+#nasgor-pick { margin-bottom: 11px; font-size: 14px; }
+#nasgor-credit { margin-top: 9px; font-size: 12px; color: var(--soft); }
+#nasgor-note, #nasgor-end, #nasgor-how { background: #06090df0; gap: 10px; }
+#nasgor-how { gap: 7px; padding-block: 8px; }
+#nasgor-note p, #nasgor-end p { max-width: 560px; font-size: 17px; line-height: 1.55; }
+#nasgor-end #nasgor-stats { font-size: 14px; color: var(--soft); }
+@keyframes fadein { from { opacity: 0; } }

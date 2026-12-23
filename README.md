@@ -13,6 +13,7 @@ PREVIEW: [portofolio-kanz.netlify.app](https://portofolio-kanz.netlify.app)
 - **Pilih game**: tab Game berisi beberapa game.
   - **Drift Touge**: balap drift 3D (Three.js) layar penuh dan landscape. Tahan Drift sambil belok, kumpulkan kombo, isi nitro, dan lewati torii untuk tambah waktu. Keyboard: panah, spasi (drift), Shift (nitro), P (jeda).
   - **Oren vs Geng Kampung**: berantem 1 lawan 1 (Three.js) layar penuh dan landscape. Lima lawan dengan gaya berbeda, kombo cakar, tangkisan sempurna, jurus, dan Whiskas yang kadang jatuh dan jadi rebutan untuk mengisi darah. Tiap menang dapat point untuk membeli outfit dan jurus Oren. Outfit eksklusif Pendekar Kawah bisa berubah jadi Macan Kawah saat darah tinggal setengah. Semua outfit dan jurus juga bisa dibuka lewat kode dari pemilik website (yang disimpan di repo cuma hash SHA-256-nya, `CODE` di `oren.js`). Keyboard: panah, J (cakar), K (tendang), L (tangkis), spasi (jurus), P (jeda).
+  - **Nasi Goreng Tengah Malam**: horor jualan (Three.js). Cek tiap pembeli lewat kamera paranormal, masak pesanan orang biasa, dan duduk pura-pura tidak tahu kalau dia hantu. Lima malam bercerita plus mode tanpa akhir, suara karakter dari ElevenLabs, kejutannya bisa dimatikan. Keyboard: 1 sampai 4 (bahan), spasi (aduk), S (sajikan), K (kamera), D (duduk/berdiri), T (tahan untuk tunduk), P (jeda).
   - **Pos Satpam 03**: horor CCTV (Three.js). Pantau delapan kamera rusun tua, laporkan yang berubah, dan cocokkan orang dengan buku tamu. Lima malam bercerita plus mode tanpa akhir, kejutannya bisa dimatikan. Keyboard: 1 sampai 8 atau panah (kamera), B (buku tamu), P (jeda).
   - **Kurir Paket Kampung**: antar paket naik motor (Three.js) di kampung sekitar 780 x 780 meter dengan 25 daerah plus pantai. Lima jenis paket, lima motor, mode Keliling tanpa waktu, dan sepuluh Oren yang ngumpet. Keyboard: panah atau WASD, spasi (klakson), M (peta), P (jeda).
   - **Mesin Capit**: game canvas dengan fisika bola. Geser capit lewat tombol atau langsung di kacanya, lalu kumpulkan 24 quotes. Koleksi tersimpan di browser.
@@ -39,6 +40,12 @@ portofolio-kanz/
 │   │   ├── oren-sim.js     # Oren vs Geng: jurus dan harganya, lawan, aturan bertarung
 │   │   ├── oren-cat.js     # Oren vs Geng: bentuk kucing
 │   │   ├── oren-outfit.js  # Oren vs Geng: daftar outfit dan harganya
+│   │   ├── nasgor.js       # Nasi Goreng Tengah Malam: tampilan, kamera, suara, alur
+│   │   ├── nasgor-sim.js   # Nasi Goreng Tengah Malam: aturan, pesanan, hantu, cerita
+│   │   ├── nasgor-room.js  # Nasi Goreng Tengah Malam: gerobak, jalan, wajan
+│   │   ├── nasgor-cast.js  # Nasi Goreng Tengah Malam: pembeli dan hantu
+│   │   ├── nasgor-clay.js  # pemahat bentuk halus untuk karakter
+│   │   ├── nasgor-worker.js # memahat karakter di latar belakang
 │   │   ├── pos.js          # Pos Satpam 03: kamera CCTV, laporan, interkom, suara
 │   │   ├── pos-sim.js      # Pos Satpam 03: jam jaga, anomali, tamu, cerita
 │   │   ├── pos-room.js     # Pos Satpam 03: ruangan, perabot, sosok

@@ -18,8 +18,8 @@ export const LOOKS = {
   garong: { fur: '#4a4a50', dark: '#23232a', belly: '#e9e5dc', eye: '#ff5a36', size: 1.24, fat: 1.14, patch: true, chain: true }
 };
 
-export function buildCat(key) {
-  const L = LOOKS[key], fat = L.fat || L.slim || 1;
+export function buildCat(key, outfit) {
+  const O = outfit ? outfit.make() : {}, L = { ...LOOKS[key], ...(outfit && { band: null, patch: O.patch }), ...O.look }, fat = L.fat || L.slim || 1;
   const mat = new T.MeshToonMaterial({ vertexColors: true, gradientMap: steps });
   const root = new T.Group(), tilt = new T.Group();
   root.add(tilt); root.scale.setScalar(L.size);
@@ -35,7 +35,7 @@ export function buildCat(key) {
     { ...ball(bw, .47, bz), color: L.fur, at: [0, .4, 0] },
     { ...ball(bw * .8, .37, bz * .82), color: L.belly, at: [bw * .27, .36, 0] }
   ];
-  if (key !== 'item' && key !== 'gembul') for (const y of [.22, .4, .58]) torso.push(arc(bz * (1.03 - Math.abs(y - .4) * .5), .032, Math.PI * .9, L.dark, [-.02, y, 0], [Math.PI / 2, 0, Math.PI * .55], [bw / bz, 1, 1]));
+  if (key !== 'item' && key !== 'gembul' && !O.body) for (const y of [.22, .4, .58]) torso.push(arc(bz * (1.03 - Math.abs(y - .4) * .5), .032, Math.PI * .9, L.dark, [-.02, y, 0], [Math.PI / 2, 0, Math.PI * .55], [bw / bz, 1, 1]));
   if (L.vest) torso.push({ ...ball(bw * 1.06, .36, bz * 1.07), color: L.vest, at: [-.06, .46, 0] });
   if (L.sarung) {
     torso.push({ g: new T.CylinderGeometry(bw * .98, bw * 1.04, .34, 22), color: '#2f6f63', at: [0, .13, 0], scale: [1, 1, bz / bw] });
@@ -43,6 +43,8 @@ export function buildCat(key) {
   }
   if (L.scarf) torso.push({ g: new T.TorusGeometry(.24, .085, 8, 20), color: L.scarf, at: [.02, .82, 0], rot: [Math.PI / 2, 0, 0] }, { ...ball(.08, .22, .1), color: L.scarf, at: [-.3, .68, .1], rot: [0, 0, -.5] });
   if (L.chain) torso.push({ g: new T.TorusGeometry(.33, .04, 8, 22), color: '#f2c230', at: [.1, .72, 0], rot: [Math.PI / 2, -.45, 0] }, { ...ball(.09, .09, .05), color: '#ffe07a', at: [.44, .53, 0] });
+  if (O.body) torso.splice(1, 1, ...O.body);   // baju menggantikan warna perut
+  if (O.leg) torso.push({ ...ball(bw * 1.03, .24, bz * 1.03), color: O.leg, at: [0, .13, 0] });
   const body = piece(tilt, torso, [0, .5, 0]);
 
   /* kepala */
@@ -80,17 +82,18 @@ export function buildCat(key) {
     hd.push({ g: new T.TorusGeometry(.455, .018, 5, 30), color: '#15110f', at: [0, .08, 0], rot: [Math.PI / 2 - .25, 0, 0] });
     hd.push({ g: new T.BoxGeometry(.03, .26, .03), color: '#e79a90', at: [.41, .07, -.31], rot: [.35, 0, 0] });
   }
+  if (O.head) hd.push(...O.head);
   const head = piece(body, hd, [.05, 1.08, 0]);
 
   /* tangan dan kaki, menggantung ke bawah dari sendinya */
   const arm = z => piece(body, [
-    { g: new T.CapsuleGeometry(.1 * Math.sqrt(fat), .3, 5, 12), color: L.vest || L.fur, at: [0, -.17, 0] },
-    { ...ball(.155, .15, .145), color: key === 'item' ? L.fur : L.belly, at: [0, -.45, 0] },
+    { g: new T.CapsuleGeometry(.1 * Math.sqrt(fat), .3, 5, 12), color: O.arm || L.vest || L.fur, at: [0, -.17, 0] },
+    { ...ball(.155, .15, .145), color: O.paw ? O.paw : key === 'item' ? L.fur : L.belly, at: [0, -.45, 0] },
     ...[-.07, 0, .07].map(k => ({ g: new T.ConeGeometry(.024, .11, 6), color: '#fffdf4', at: [.06, -.59, k], rot: [Math.PI, 0, 0] }))
   ], [.05, .66, z * (bz + .02)]);
   const leg = z => piece(tilt, [
-    { g: new T.CapsuleGeometry(.125 * Math.sqrt(fat), .22, 5, 12), color: L.fur, at: [0, -.18, 0] },
-    { ...ball(.21, .11, .14), color: key === 'item' ? L.fur : L.belly, at: [.07, -.41, 0] }
+    { g: new T.CapsuleGeometry(.125 * Math.sqrt(fat), .22, 5, 12), color: O.leg || L.fur, at: [0, -.18, 0] },
+    { ...ball(.21, .11, .14), color: O.foot ? O.foot : key === 'item' ? L.fur : L.belly, at: [.07, -.41, 0] }
   ], [0, .52, z * bz * .55]);
   const arms = [arm(-1), arm(1)], legs = [leg(-1), leg(1)];
 

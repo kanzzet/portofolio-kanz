@@ -218,7 +218,7 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
 }
 .turned #stage-inner { --l: max(18px, env(safe-area-inset-top, 0px)); --r: max(18px, env(safe-area-inset-bottom, 0px)); --b: 16px; }
 #drift-canvas, #oren-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#drift-lines { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 45%, #fff0 0 4deg, #ffffff2e 4.300deg 4.700deg, #fff0 5deg 9deg); -webkit-mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); }
+#drift-lines, #oren-lines { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 45%, #fff0 0 4deg, #ffffff2e 4.300deg 4.700deg, #fff0 5deg 9deg); -webkit-mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); }
 
 #drift-hud, #oren-hud { position: absolute; inset: 0; text-shadow: 0 2px 6px #04100dcc; pointer-events: none; }
 #drift-hud button, #oren-hud button { pointer-events: auto; text-shadow: none; }
@@ -301,6 +301,31 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
 #oren-jurus span { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 50%; background: #2a1216e6; pointer-events: none; }
 #oren-jurus.full span { background: #ffd23f; color: #2a1216; }
 #oren-jurus.full { animation: beat .5s infinite alternate; }
+#oren-hud #oren-ubah { position: absolute; left: 50%; bottom: var(--b); translate: -50% 0; width: 148px; height: 56px; border-radius: 28px; font: 400 18px/1 var(--title); color: #fff; background: #d6301a; border-color: #fff; animation: beat .5s infinite alternate; }
+#oren-hud #oren-ubah[hidden] { display: none; }
+#outfit-code { position: absolute; top: var(--t); right: var(--r); min-height: 44px; padding: 0 20px; border-radius: 22px; background: #0b1f1ae6; border: 2px solid #ffffff59; color: #fff; font-weight: 700; white-space: nowrap; }
+#outfit-code[hidden] { display: none; }
+#code-form { display: flex; gap: 6px; width: min(400px, 90%); margin: 12px auto 0; padding: 5px; border: 2px solid #ffffff59; border-radius: 18px; background: #0b1f1a; }
+#code-form:focus-within { border-color: #ffd23f; }
+#code-form .btn { flex: none; min-height: 46px; border-radius: 12px; }
+#code-input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border: 0; background: none; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; user-select: text; -webkit-user-select: text; }
+#code-input:focus { outline: 0; }
+#code-msg { min-height: 1.5em; margin: 8px 0; color: #ffd23f; font-weight: 700; }
+#oren-gain { color: #ffd23f; font-size: 19px; }
+#oren-shop-open { background: #b8651b; }
+#oren-shop h2 { font-size: 27px; margin: 10px 0 4px; }
+#outfit-note { min-height: 3.2em; }
+#oren-shop .btn { padding-left: 16px; padding-right: 16px; }
+#oren-shop .d-row { flex-wrap: nowrap; }
+#oren-shop .round { flex: none; }
+#oren-shop .btn { white-space: nowrap; }
+.o-tabs { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.o-tabs button { min-height: 44px; padding: 0 15px; border-radius: 22px; background: var(--moss); font-weight: 700; }
+.o-tabs [aria-pressed=true] { background: #ffd23f; color: #2a1216; }
+.o-tabs p { margin-left: 4px; }
+#outfit-no { min-width: 62px; white-space: nowrap; text-align: center; font-weight: 700; }
+#oren-shop .d-row + .d-row { margin-top: 14px; }
+#outfit-get:disabled { background: #44524c; color: #c4cfc8; cursor: default; }
 #oren-info { max-width: 520px; }
 #oren-menu h2 { font-size: 27px; }
 

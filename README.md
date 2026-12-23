@@ -12,7 +12,7 @@ PREVIEW: [portofolio-kanz.netlify.app](https://portofolio-kanz.netlify.app)
 - **Lima tab**: Home, About, Waifu, Game, dan Contact.
 - **Pilih game**: tab Game berisi beberapa game.
   - **Drift Touge**: balap drift 3D (Three.js) layar penuh dan landscape. Tahan Drift sambil belok, kumpulkan kombo, isi nitro, dan lewati torii untuk tambah waktu. Keyboard: panah, spasi (drift), Shift (nitro), P (jeda).
-  - **Oren vs Geng Kampung**: berantem 1 lawan 1 (Three.js) layar penuh dan landscape. Lima lawan dengan gaya berbeda, kombo cakar, tangkisan sempurna, jurus, dan Whiskas yang kadang jatuh dan jadi rebutan untuk mengisi darah. Keyboard: panah, J (cakar), K (tendang), L (tangkis), spasi (jurus), P (jeda).
+  - **Oren vs Geng Kampung**: berantem 1 lawan 1 (Three.js) layar penuh dan landscape. Lima lawan dengan gaya berbeda, kombo cakar, tangkisan sempurna, jurus, dan Whiskas yang kadang jatuh dan jadi rebutan untuk mengisi darah. Tiap menang dapat point untuk membeli outfit dan jurus Oren. Outfit eksklusif Pendekar Kawah bisa berubah jadi Macan Kawah saat darah tinggal setengah. Semua outfit dan jurus juga bisa dibuka lewat kode dari pemilik website (yang disimpan di repo cuma hash SHA-256-nya, `CODE` di `oren.js`). Keyboard: panah, J (cakar), K (tendang), L (tangkis), spasi (jurus), P (jeda).
   - **Mesin Capit**: game canvas dengan fisika bola. Geser capit lewat tombol atau langsung di kacanya, lalu kumpulkan 24 quotes. Koleksi tersimpan di browser.
 - **Simulasi notifikasi WhatsApp**: muncul dengan suara, bisa diusap atau diketuk untuk ditutup.
 
@@ -34,8 +34,9 @@ portofolio-kanz/
 │   │   ├── drift-sim.js    # Drift Touge: jalan, fisika, aturan main
 │   │   ├── drift-car.js    # Drift Touge: bentuk mobil
 │   │   ├── oren.js         # Oren vs Geng: arena, animasi, kontrol, suara
-│   │   ├── oren-sim.js     # Oren vs Geng: jurus, lawan, aturan bertarung
-│   │   └── oren-cat.js     # Oren vs Geng: bentuk kucing
+│   │   ├── oren-sim.js     # Oren vs Geng: jurus dan harganya, lawan, aturan bertarung
+│   │   ├── oren-cat.js     # Oren vs Geng: bentuk kucing
+│   │   └── oren-outfit.js  # Oren vs Geng: daftar outfit dan harganya
 │   ├── vendor/             # Three.js r170 (MIT), hanya dimuat saat main game 3D
 │   └── notification.js     # Notifikasi WhatsApp, suara & gesture usap
 └── assets/                 # Gambar & audio

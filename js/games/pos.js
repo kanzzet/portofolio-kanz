@@ -80,9 +80,10 @@ function areas(a) { if (a.type !== 'sosok') return boxes(rooms[view], a).map(spo
 function tap(x, y) {   // x, y = 0..1 di layar
   if (mode !== 'play' || dead() || sim.check) return;
   const px = .035 * H / W, py = .035; near = sim.active.filter(a => a.room === view && areas(a).some(([a0, b0, a1, b1]) => x > a0 - px && x < a1 + px && y > b0 - py && y < b1 + py));
-  mark = [x, y]; const m = $('pos-mark'); m.style.left = x * 100 + '%'; m.style.top = y * 100 + '%'; show('pos-mark', true); show('pos-types', true); sound.tick();
+  mark = [x, y]; const m = $('pos-mark'); m.style.left = x * 100 + '%'; m.style.top = y * 100 + '%'; show('pos-mark', true); $('pos-types').classList.toggle('up', y > .5); show('pos-types', true); opened = performance.now(); sound.tick();
 }
-function send(type) { if (!mark || !sim.report(view, near, type)) return; show('pos-types', false); $('pos-mark').classList.add('scan'); }
+let opened = 0;
+function send(type) { if (performance.now() - opened < 250 || !mark || !sim.report(view, near, type)) return; show('pos-types', false); $('pos-mark').classList.add('scan'); }
 
 /* ---------- HUD ---------- */
 const show = (id, on) => { if ($(id).hidden === on) $(id).hidden = !on; }, seen = {};
@@ -194,9 +195,11 @@ function resume() { if (mode !== 'pause' && mode !== 'book') return; if (mode ==
 function bind() {
   ROOMS.forEach((r, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', 'Kamera ' + (i + 1) + ', ' + r.name); b.onclick = () => look(i); $('pos-cams').append(b); });
   TYPES.forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.type = k; b.textContent = n; b.onclick = () => send(k); $('pos-types').append(b); });
+  const no = document.createElement('button'); no.type = 'button'; no.dataset.batal = ''; no.textContent = 'Batal'; no.onclick = cancel; $('pos-types').append(no);
   for (let i = 0; i < 6; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = i < 5 ? i + 1 : '∞'; b.setAttribute('aria-label', i < 5 ? 'Malam ' + (i + 1) : 'Tanpa akhir'); b.onclick = () => choose(i); $('pos-nights').append(b); }
   PEOPLE.forEach(p => { const li = document.createElement('li'), i = document.createElement('i'), s = document.createElement('span'), n = document.createElement('b'); i.style.background = SHIRT[p.shirt]; n.textContent = `${p.unit}  ${p.name}`; s.append(n, `baju ${p.shirt}, ${TRAIT[p.trait]}`); li.append(i, s); $('pos-people').append(li); });
-  $('pos-canvas').addEventListener('pointerdown', e => { if (!e.isPrimary) return; const c = $('pos-canvas'); tap(e.offsetX / c.clientWidth, e.offsetY / c.clientHeight); });
+  /* pakai click (jari sudah diangkat), supaya tombol yang baru muncul tidak ikut terpencet */
+  $('pos-canvas').addEventListener('click', e => { const c = $('pos-canvas'); tap(e.offsetX / c.clientWidth, e.offsetY / c.clientHeight); });
   $('pos-prev').onclick = () => look(view - 1); $('pos-nextcam').onclick = () => look(view + 1); $('pos-ring').onclick = answer; $('pos-book-open').onclick = book; $('pos-book-close').onclick = $('pos-resume').onclick = resume; $('pos-pause').onclick = pause;
   $('pos-start').onclick = () => read('pos-tahu', false) ? note() : how(note); $('pos-how-open').onclick = () => how(menu); $('pos-how-ok').onclick = () => { write('pos-tahu', true); after(); }; $('pos-go').onclick = begin; $('pos-menu-back').onclick = $('pos-quit').onclick = menu; $('pos-kaget').onclick = () => { write('pos-kaget', !read('pos-kaget', true)); $('pos-kaget').setAttribute('aria-pressed', read('pos-kaget', true)); $('pos-kaget').textContent = 'Kejutan: ' + (read('pos-kaget', true) ? 'nyala' : 'mati'); };
   const m = $('pos-mute'); m.setAttribute('aria-pressed', sound.on); m.onclick = () => { sound.toggle(); if (mode === 'menu') sound.stop(); m.setAttribute('aria-pressed', sound.on); }; document.querySelectorAll('#box-pos [data-exit]').forEach(b => { b.onclick = () => history.back(); });

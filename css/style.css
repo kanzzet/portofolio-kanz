@@ -444,6 +444,9 @@ dialog::backdrop { background: #04100ddb; }
 @keyframes scan { to { transform: scale(.72); border-color: #fff; } }
 #pos-types { position: absolute; left: 0; right: 0; bottom: calc(var(--b) + 58px); display: flex; justify-content: center; gap: 7px; }
 #pos-types button { min-height: 46px; padding: 0 15px; border-radius: 12px; background: #ffd23f; color: #221a08; font-weight: 800; white-space: nowrap; }
+#pos-types.up { bottom: auto; top: calc(var(--t) + 50px); }
+#pos-hud:has(#pos-types.up:not([hidden])) :is(#pos-danger, #pos-ring) { top: calc(var(--t) + 104px); }
+#pos-types [data-batal] { background: #0b1210e6; color: #fff; border: 1px solid #ffffff40; }
 #pos-types [data-type=sosok] { background: #d6301a; color: #fff; }
 #pos-pop { position: absolute; top: 20%; left: 0; right: 0; padding: 0 16px; text-align: center; font: 400 23px/1.2 var(--title); opacity: 0; }
 #pos-pop.go { animation: pop 2s both; }

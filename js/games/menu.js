@@ -18,7 +18,7 @@ scores();
 
 const GAMES = {
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
-  pos: { load: () => import('./pos.js?v=1'), msg: 'Menyalakan kamera...' },
+  pos: { load: () => import('./pos.js?v=2'), msg: 'Menyalakan kamera...' },
   kurir: { load: () => import('./kurir.js?v=1'), msg: 'Membangun kampung...' },
   oren: { load: () => import('./oren.js?v=3'), msg: 'Mengasah cakar...' }
 };

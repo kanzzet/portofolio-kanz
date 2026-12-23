@@ -13,6 +13,7 @@ PREVIEW: [portofolio-kanz.netlify.app](https://portofolio-kanz.netlify.app)
 - **Pilih game**: tab Game berisi beberapa game.
   - **Drift Touge**: balap drift 3D (Three.js) layar penuh dan landscape. Tahan Drift sambil belok, kumpulkan kombo, isi nitro, dan lewati torii untuk tambah waktu. Keyboard: panah, spasi (drift), Shift (nitro), P (jeda).
   - **Oren vs Geng Kampung**: berantem 1 lawan 1 (Three.js) layar penuh dan landscape. Lima lawan dengan gaya berbeda, kombo cakar, tangkisan sempurna, jurus, dan Whiskas yang kadang jatuh dan jadi rebutan untuk mengisi darah. Tiap menang dapat point untuk membeli outfit dan jurus Oren. Outfit eksklusif Pendekar Kawah bisa berubah jadi Macan Kawah saat darah tinggal setengah. Semua outfit dan jurus juga bisa dibuka lewat kode dari pemilik website (yang disimpan di repo cuma hash SHA-256-nya, `CODE` di `oren.js`). Keyboard: panah, J (cakar), K (tendang), L (tangkis), spasi (jurus), P (jeda).
+  - **Kurir Paket Kampung**: antar paket naik motor (Three.js) di kampung sekitar 780 x 780 meter dengan 25 daerah plus pantai. Lima jenis paket, lima motor, mode Keliling tanpa waktu, dan sepuluh Oren yang ngumpet. Keyboard: panah atau WASD, spasi (klakson), M (peta), P (jeda).
   - **Mesin Capit**: game canvas dengan fisika bola. Geser capit lewat tombol atau langsung di kacanya, lalu kumpulkan 24 quotes. Koleksi tersimpan di browser.
 - **Simulasi notifikasi WhatsApp**: muncul dengan suara, bisa diusap atau diketuk untuk ditutup.
 
@@ -36,7 +37,11 @@ portofolio-kanz/
 │   │   ├── oren.js         # Oren vs Geng: arena, animasi, kontrol, suara
 │   │   ├── oren-sim.js     # Oren vs Geng: jurus dan harganya, lawan, aturan bertarung
 │   │   ├── oren-cat.js     # Oren vs Geng: bentuk kucing
-│   │   └── oren-outfit.js  # Oren vs Geng: daftar outfit dan harganya
+│   │   ├── oren-outfit.js  # Oren vs Geng: daftar outfit dan harganya
+│   │   ├── kurir.js        # Kurir Paket: tampilan 3D, kamera, peta, garasi, suara
+│   │   ├── kurir-sim.js    # Kurir Paket: motor, jenis paket, lalu lintas, aturan main
+│   │   ├── kurir-map.js    # Kurir Paket: pembuat peta dan pencari rute
+│   │   └── kurir-model.js  # Kurir Paket: bentuk bangunan, pohon, motor
 │   ├── vendor/             # Three.js r170 (MIT), hanya dimuat saat main game 3D
 │   └── notification.js     # Notifikasi WhatsApp, suara & gesture usap
 └── assets/                 # Gambar & audio

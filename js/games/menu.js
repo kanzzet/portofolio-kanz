@@ -5,9 +5,10 @@ const $ = id => document.getElementById(id);
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 
 function scores() {
-  const best = get('drift-best', 0), owned = get('claw-owned', []), beat = get('oren-best', 0);
+  const best = get('drift-best', 0), owned = get('claw-owned', []), beat = get('oren-best', 0), pay = get('kurir-best', 0);
   $('score-drift').textContent = best ? 'Rekor ' + best.toLocaleString('id-ID') : 'Belum ada rekor';
   $('score-claw').textContent = (Array.isArray(owned) ? owned.length : 0) + ' dari 24 quotes';
+  $('score-kurir').textContent = pay ? 'Rekor Rp' + pay.toLocaleString('id-ID') : 'Belum ada rekor';
   $('score-oren').textContent = beat ? beat + ' lawan kalah' : 'Belum ada rekor';
 }
 window.addEventListener('gamescore', scores);
@@ -16,6 +17,7 @@ scores();
 
 const GAMES = {
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
+  kurir: { load: () => import('./kurir.js?v=1'), msg: 'Membangun kampung...' },
   oren: { load: () => import('./oren.js?v=3'), msg: 'Mengasah cakar...' }
 };
 

@@ -21,7 +21,7 @@ window.addEventListener('hashchange', scores);
 scores();
 
 const GAMES = {
-  debat: { load: () => import('./debat.js?v=2'), msg: 'Menyiapkan podium...' },
+  debat: { load: () => import('./debat.js?v=3'), msg: 'Menyiapkan podium...' },
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
   pos: { load: () => import('./pos.js?v=2'), msg: 'Menyalakan kamera...' },
   sarung: { load: () => import('./sarung.js?v=2'), msg: 'Mengikat sarung...' },

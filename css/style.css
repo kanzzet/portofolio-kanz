@@ -236,7 +236,7 @@ figcaption span { font-size: 13px; color: var(--soft); display: -webkit-box; -we
   --l: max(18px, env(safe-area-inset-left, 0px)); --r: max(18px, env(safe-area-inset-right, 0px)); --t: 12px; --b: max(16px, env(safe-area-inset-bottom, 0px));
 }
 .turned #stage-inner { --l: max(18px, env(safe-area-inset-top, 0px)); --r: max(18px, env(safe-area-inset-bottom, 0px)); --b: 16px; }
-#drift-canvas, #oren-canvas, #kurir-canvas, #pos-canvas, #nasgor-canvas, #warnet-canvas, #sarung-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#drift-canvas, #oren-canvas, #kurir-canvas, #pos-canvas, #nasgor-canvas, #warnet-canvas, #sarung-canvas, #debat-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #drift-lines, #oren-lines { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 45%, #fff0 0 4deg, #ffffff2e 4.300deg 4.700deg, #fff0 5deg 9deg); -webkit-mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); mask: radial-gradient(circle at 50% 45%, #0000 38%, #000 75%); }
 
 #drift-hud, #oren-hud, #kurir-hud { position: absolute; inset: 0; text-shadow: 0 2px 6px #04100dcc; pointer-events: none; }
@@ -731,8 +731,8 @@ dialog::backdrop { background: #04100ddb; }
 #sarung-peta.sibuk #sarung-lahan, #sarung-peta.sibuk .btn { opacity: .45; }
 #sarung-how { gap: 7px; padding-block: 8px; }
 /* huruf keyboard, hanya tampil saat dimainkan di laptop */
-#box-sarung kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-right: 3px; padding: 0 6px; border-radius: 6px; border: 1px solid #ffffff70; border-bottom-width: 3px; background: #0b1030; color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1; text-shadow: none; }
-#box-sarung:not(.laptop) .di-laptop, #box-sarung.laptop .di-hp, #box-sarung:not(.laptop) #sarung-hud kbd { display: none; }
+#box-sarung kbd, #box-debat kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-right: 3px; padding: 0 6px; border-radius: 6px; border: 1px solid #ffffff70; border-bottom-width: 3px; background: #0b1030; color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1; text-shadow: none; }
+#box-sarung:not(.laptop) .di-laptop, #box-sarung.laptop .di-hp, #box-sarung:not(.laptop) #sarung-hud kbd, #box-debat:not(.laptop) .di-laptop, #box-debat.laptop .di-hp, #box-debat:not(.laptop) #debat-hud kbd { display: none; }
 #sarung-pad kbd { position: absolute; left: 50%; top: -9px; margin: 0; translate: -50% 0; }
 #sarung-stik kbd { position: absolute; left: 50%; top: 50%; margin: -12px; width: 24px; padding: 0; }
 #sarung-stik kbd:nth-of-type(1) { translate: 0 -44px; } #sarung-stik kbd:nth-of-type(2) { translate: -44px 0; } #sarung-stik kbd:nth-of-type(3) { translate: 0 44px; } #sarung-stik kbd:nth-of-type(4) { translate: 44px 0; }
@@ -744,3 +744,75 @@ dialog::backdrop { background: #04100ddb; }
 #sarung-hasil b { color: #ffe27a; font-variant-numeric: tabular-nums; }
 @media (max-height: 340px) { .sf-kiri h2 { font-size: 28px; } #sarung-end { gap: 6px; padding-block: 6px; } #sarung-end h2 { font-size: 25px; } #sarung-end p { font-size: 14px; line-height: 1.35; } #sarung-hasil span { padding: 3px 11px; } #sarung-kata { display: none; } #sarung-poin { position: absolute; top: 0; right: 100%; margin-right: 8px; white-space: nowrap; font-size: 14px; } #sarung-khas { margin-bottom: 7px; font-size: 12px; line-height: 1.25; } #sarung-stat { margin-top: 5px; gap: 3px 10px; margin-bottom: 6px; } #sarung-peta { gap: 7px; } #sarung-lahan b { margin-top: 4px; font-size: 14px; } #sarung-lahan small { font-size: 12px; } #sarung-lahan button { padding-bottom: 6px; } #sarung-deret button { height: 50px; } .sf-kiri { padding-bottom: 72px; } }
 @media (prefers-reduced-motion: reduce) { #sarung-jurus.siap { animation: none; } }
+
+/* Debat Jalanan */
+#box-debat { touch-action: none; user-select: none; -webkit-user-select: none; }
+#debat-canvas { background: #10142e; }
+#debat-hud { isolation: isolate; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#debat-hud button, #debat-arah { pointer-events: auto; touch-action: none; }
+.dj-bar { position: absolute; top: var(--t); left: var(--l); width: calc(50% - 86px); max-width: 420px; text-shadow: 0 1px 4px #000; }
+.dj-bar p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 3px; font-size: 14px; line-height: 1.2; }
+.dj-bar b { font: 400 17px/1.2 var(--title); }
+.dj-bar span { color: #ffd84a; letter-spacing: 2px; }
+.dj-bar i, .dj-bar u { display: block; border-radius: 6px; background: linear-gradient(#ffd23f, #f0592a) 0 / calc(var(--v, 1) * 100%) 100% no-repeat #0b1030c0; }
+.dj-bar i { height: 17px; border: 2px solid #fff; transition: background-size .12s; }
+.dj-bar u { width: 46%; height: 6px; margin-top: 4px; background-image: linear-gradient(#8fd0ff, #8fd0ff); }
+.dj-bar.kanan { left: auto; right: calc(var(--r) + 54px); width: calc(50% - 140px); }
+.dj-bar.kanan p { flex-direction: row-reverse; }
+.dj-bar.kanan i, .dj-bar.kanan u { background-position: 100% 0; }
+.dj-bar.kanan u { margin-left: auto; }
+#debat-waktu { position: absolute; top: calc(var(--t) - 2px); left: calc(50% - 26px + (var(--l) - var(--r)) / 2 - 27px); width: 106px; text-align: center; font: 400 32px/1.2 var(--title); font-variant-numeric: tabular-nums; text-shadow: 0 2px 6px #000; }
+#debat-pause { position: absolute; top: var(--t); right: var(--r); background: #10142ed0; }
+.dj-balon { position: absolute; left: 0; top: 0; max-width: 220px; padding: 7px 13px; border-radius: 15px; border: 2px solid #15121a; background: #fff; color: #15121a; font-size: 15px; font-weight: 800; line-height: 1.25; text-align: center; }
+#debat-pop { position: absolute; top: 25%; left: 10%; right: 10%; text-align: center; font: 400 36px/1.2 var(--title); text-shadow: 0 3px 0 #0009; opacity: 0; }
+#debat-pop.go { animation: pop 1.3s both; }
+#debat-pop.good { color: #ffe27a; }
+#debat-pop.bad { color: #ffb09c; }
+#debat-arah { position: absolute; left: var(--l); bottom: var(--b); display: flex; gap: 8px; }
+#debat-arah span { position: relative; width: 78px; height: 78px; display: grid; place-items: center; border-radius: 22px; border: 2px solid #ffffff60; background: #10142e9c; font-size: 26px; font-family: sans-serif; }
+#debat-arah .down { background: #ffffff50; }
+#debat-pad { position: absolute; right: var(--r); bottom: var(--b); width: 262px; height: 172px; }
+#debat-pad button { position: absolute; padding: 0; border-radius: 50%; border: 3px solid #ffffff70; color: #fff; font-size: 14px; font-weight: 800; display: grid; place-items: center; text-shadow: 0 1px 3px #000b; }
+#debat-pad [data-down] { transform: scale(.92); }
+#debat-pukul { right: 0; bottom: 0; width: 94px; height: 94px; background: #c8202a; font-size: 18px !important; }
+#debat-lompat { right: 102px; bottom: 0; width: 72px; height: 72px; background: #2473c4; }
+#debat-tangkis { right: 182px; bottom: 0; width: 72px; height: 72px; background: #46527e; }
+#debat-s1, #debat-s2, #debat-s3 { top: 0; width: 68px; height: 68px; background: conic-gradient(#d98a14 var(--v, 100%), #2c2a45 0); }
+#debat-s1 { right: 162px; } #debat-s2 { right: 84px; } #debat-s3 { right: 6px; }
+#debat-pad .siap { border-color: #ffe27a; }
+#debat-pad .cd span { opacity: .45; }
+#debat-pad em { position: absolute; inset: 0; display: grid; place-items: center; font: 400 25px var(--title); }
+#debat-hud kbd { position: absolute; left: 50%; top: -10px; margin: 0; translate: -50% 0; }
+#debat-menu, #debat-end { position: absolute; left: 0; top: 0; bottom: 0; width: 56%; min-width: 340px; padding: 14px 60px 14px var(--l); display: flex; flex-direction: column; justify-content: center; gap: 12px; background: linear-gradient(90deg, #10142ef0 45%, #10142e00); }
+#debat-menu[hidden], #debat-end[hidden], #debat-pilih[hidden] { display: none; }
+#debat-menu h2, #debat-end h2 { margin: 0; font-size: 38px; line-height: 1.1; }
+#debat-menu small { max-width: 330px; font-size: 13px; line-height: 1.45; color: #cdd4f0; }
+#debat-pilih { position: absolute; inset: 0; pointer-events: none; }
+#debat-pilih button { pointer-events: auto; }
+#debat-sisi, #debat-tingkat { position: absolute; top: var(--t); display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: #10142ee0; }
+#debat-sisi { left: var(--l); } #debat-tingkat { right: var(--r); }
+#debat-sisi button, #debat-tingkat button { min-height: 44px; padding: 0 15px; border-radius: 12px; background: none; color: #fff; font-size: 15px; font-weight: 800; }
+#debat-sisi [aria-pressed=true], #debat-tingkat [aria-pressed=true] { background: #ffd23f; color: #1a1410; }
+#debat-kartu { position: absolute; left: 50%; top: calc(var(--t) + 58px); width: 262px; translate: -50% 0; padding: 9px 14px 11px; border-radius: 16px; background: #10142ee0; }
+#debat-kartu h3 { margin: 0 0 4px; font: 400 19px/1.25 var(--title); text-align: center; }
+#debat-jurus { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; line-height: 1.32; color: #d5dbf2; }
+#debat-jurus b { color: #ffe27a; }
+.dj-bawah { position: absolute; left: var(--l); right: var(--r); bottom: calc(var(--b) - 4px); display: flex; align-items: end; justify-content: space-between; gap: 10px; }
+.dj-bawah .btn { flex: none; min-height: 48px; padding-inline: 17px; white-space: nowrap; }
+#debat-deret { display: flex; gap: 7px; justify-content: center; min-width: 0; }
+#debat-deret button { flex: 0 1 78px; min-width: 64px; padding: 0 0 4px; border-radius: 15px; border: 3px solid #ffffff40; background: #10142ee0; color: #fff; overflow: hidden; font-size: 13px; font-weight: 800; line-height: 1.3; }
+#debat-deret button[hidden] { display: none; }
+#debat-deret img, #debat-deret i { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+#debat-deret i { display: grid; place-items: center; font: 400 34px var(--title); }
+#debat-deret [aria-pressed=true] { border-color: #ffd23f; background: #6b1a28; }
+#debat-arena, #debat-how, #debat-paused { background: #10142eec; }
+#debat-how { gap: 7px; padding-block: 8px; }
+#debat-lahan { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); gap: 10px; width: 100%; justify-content: center; }
+#debat-lahan button { display: grid; align-content: start; padding: 0 0 9px; border-radius: 16px; border: 2px solid #ffffff38; background: #262b58; color: #fff; overflow: hidden; text-align: center; }
+#debat-lahan button:active { border-color: #ffd23f; }
+#debat-lahan img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+#debat-lahan b { margin-top: 7px; font-size: 15px; line-height: 1.25; }
+#debat-lahan small { padding-inline: 6px; font-size: 13px; line-height: 1.3; color: #cdd4f0; }
+#debat-arena.sibuk #debat-lahan, #debat-arena.sibuk .btn { opacity: .45; }
+@media (max-height: 340px) { #debat-menu h2, #debat-end h2 { font-size: 28px; } #debat-menu, #debat-end { gap: 7px; } #debat-pop { font-size: 28px; } #debat-deret button { flex-basis: 62px; } #debat-kartu { top: calc(var(--t) + 52px); padding: 6px 12px 8px; } #debat-jurus { font-size: 12.5px; gap: 1px; } #debat-lahan small { display: none; } #debat-arena { gap: 7px; } #debat-pad { scale: .9; transform-origin: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { #debat-pop.go { animation-duration: 1.3s; } }

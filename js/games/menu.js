@@ -22,7 +22,7 @@ scores();
 const GAMES = {
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
   pos: { load: () => import('./pos.js?v=2'), msg: 'Menyalakan kamera...' },
-  sarung: { load: () => import('./sarung.js?v=1'), msg: 'Mengikat sarung...' },
+  sarung: { load: () => import('./sarung.js?v=2'), msg: 'Mengikat sarung...' },
   warnet: { load: () => import('./warnet.js?v=1'), msg: 'Menyambungkan modem...' },
   nasgor: { load: () => import('./nasgor.js?v=1'), msg: 'Menyalakan kompor...' },
   kurir: { load: () => import('./kurir.js?v=1'), msg: 'Membangun kampung...' },

@@ -5,11 +5,12 @@ const $ = id => document.getElementById(id);
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 
 function scores() {
-  const best = get('drift-best', 0), owned = get('claw-owned', []), beat = get('oren-best', 0), pay = get('kurir-best', 0), nights = get('pos-malam', 0), carts = get('nasgor-malam', 0);
+  const best = get('drift-best', 0), owned = get('claw-owned', []), beat = get('oren-best', 0), pay = get('kurir-best', 0), nights = get('pos-malam', 0), carts = get('nasgor-malam', 0), days = get('warnet-hari', 0);
   $('score-drift').textContent = best ? 'Rekor ' + best.toLocaleString('id-ID') : 'Belum ada rekor';
   $('score-claw').textContent = (Array.isArray(owned) ? owned.length : 0) + ' dari 24 quotes';
   $('score-pos').textContent = nights ? Math.min(5, nights) + ' dari 5 malam' : 'Horor CCTV';
   $('score-nasgor').textContent = carts ? Math.min(5, carts) + ' dari 5 malam' : 'Horor jualan';
+  $('score-warnet').textContent = days ? Math.min(7, days) + ' dari 7 hari' : 'Jaga warnet';
   $('score-kurir').textContent = pay ? 'Rekor Rp' + pay.toLocaleString('id-ID') : 'Belum ada rekor';
   $('score-oren').textContent = beat ? beat + ' lawan kalah' : 'Belum ada rekor';
 }
@@ -20,6 +21,7 @@ scores();
 const GAMES = {
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
   pos: { load: () => import('./pos.js?v=2'), msg: 'Menyalakan kamera...' },
+  warnet: { load: () => import('./warnet.js?v=1'), msg: 'Menyambungkan modem...' },
   nasgor: { load: () => import('./nasgor.js?v=1'), msg: 'Menyalakan kompor...' },
   kurir: { load: () => import('./kurir.js?v=1'), msg: 'Membangun kampung...' },
   oren: { load: () => import('./oren.js?v=3'), msg: 'Mengasah cakar...' }

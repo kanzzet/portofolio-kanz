@@ -22,7 +22,7 @@ window.addEventListener('hashchange', scores);
 scores();
 
 const GAMES = {
-  sepeda: { load: () => import('./sepeda.js?v=1'), msg: 'Memompa ban...' },
+  sepeda: { load: () => import('./sepeda.js?v=2'), msg: 'Memompa ban...' },
   debat: { load: () => import('./debat.js?v=3'), msg: 'Menyiapkan podium...' },
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
   pos: { load: () => import('./pos.js?v=2'), msg: 'Menyalakan kamera...' },

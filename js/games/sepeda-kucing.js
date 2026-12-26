@@ -1,11 +1,11 @@
 /* Kucing-kucing Sepedaan Sore: bentuk dari assets/sepeda/*.bin, corak bulunya digambar di shader. */
 import * as T from '../vendor/three.module.min.js';
 import { MeshoptDecoder as MD } from '../vendor/meshopt_decoder.module.js';
-import { bahan, di, tinggi, S, S_REL, REL, LAMPU, PANJANG } from './sepeda-dunia.js?v=1';
+import { bahan, di, tinggi, S, S_REL, REL, LAMPU, PANJANG } from './sepeda-dunia.js?v=2';
 
 const { min, max, abs, sin, cos, atan2, hypot, sqrt, random, PI } = Math, cl = (v, a, b) => max(a, min(b, v)), simpan = new Map();
 export async function ambil(n) {
-  if (simpan.has(n)) return simpan.get(n); await MD.ready; const res = await fetch('assets/sepeda/' + n + '.bin?v=1'); if (!res.ok) throw new Error('gagal memuat ' + n);
+  if (simpan.has(n)) return simpan.get(n); await MD.ready; const res = await fetch('assets/sepeda/' + n + '.bin?v=2'); if (!res.ok) throw new Error('gagal memuat ' + n);
   const b = await res.arrayBuffer(), L = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, L))), d = new Uint8Array(b, 4 + L), nv = h.isi.v[1], V = new Uint8Array(nv * 16), I = new Uint8Array(h.isi.i[1] * 2), dv = new DataView(V.buffer), g = new T.BufferGeometry();
   MD.decodeGltfBuffer(V, nv, 16, d.subarray(0, h.isi.v[4]), 'ATTRIBUTES', 'NONE'); MD.decodeGltfBuffer(I, h.isi.i[1], 2, d.subarray(h.isi.i[3], h.isi.i[3] + h.isi.i[4]), 'TRIANGLES', 'NONE');
   const P = new Float32Array(nv * 3), N = new Int8Array(nv * 4), W = new Uint8Array(nv * 4), B = new Float32Array(nv); for (let i = 0; i < nv; i++) { const o = i * 16; for (let k = 0; k < 3; k++) { P[i * 3 + k] = dv.getInt16(o + k * 2, true) / 32768; N[i * 4 + k] = dv.getInt8(o + 8 + k); } B[i] = dv.getInt16(o + 6, true); W.set(V.subarray(o + 12, o + 16), i * 4); }
@@ -27,7 +27,7 @@ const cahaya = (x, y, z, v) => { v.set(.09, .09, .12); for (const l of LAMPU) { 
 const ORENJI = { a: '#e08a3c', b: '#b8591d', mata: '#c9a227' };
 export const KUCING = [
   { id: 'mochi', nama: 'Mochi', ket: 'Penjaga tembok laut', di: () => [S.pantai + 34, -3.75, .84, -.5], pose: 'duduk', bulu: { ...ORENJI, pola: [.8, 0, 1, 0] } },
-  { id: 'kuro', nama: 'Kuro', ket: 'Hitam, suka nongkrong di depan kafe', di: () => [S.toko + 24.7, -4.4, .56, .3], pose: 'duduk', bulu: { a: '#26242a', b: '#1a191e', mata: '#e0c02c' } },
+  { id: 'kuro', nama: 'Kuro', ket: 'Hitam, suka nongkrong di depan kafe', di: () => [S.toko + 24.2, -4.4, .56, .3], pose: 'duduk', bulu: { a: '#26242a', b: '#1a191e', mata: '#e0c02c' } },
   { id: 'tora', nama: 'Tora', ket: 'Loreng, tukang patroli toko', di: () => [S.toko + 62, 4.3, .06, 0], pose: 'jalan', keliling: 13, bulu: { a: '#9a8a74', b: '#3d342b', pola: [1, 0, .75, .3], mata: '#a6b83a' } },
   { id: 'yuki', nama: 'Yuki', ket: 'Putih bersih, matanya biru', di: () => [S.kuil - 6, -4.3, .05, .2], pose: 'duduk', bulu: { a: '#efeae2', b: '#e2dbd0', mata: '#4aa3dc' } },
   { id: 'mike', nama: 'Mike', ket: 'Tiga warna, pembawa rezeki', di: () => [S.kuilAkhir - 6, 4.4, .05, -.3], pose: 'roti', bulu: { a: '#efe8dc', b: '#d98436', c: '#2c2725', pola: [0, 1, .8, 0], mata: '#b3a23a', benih: .32 } },

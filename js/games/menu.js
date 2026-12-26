@@ -12,6 +12,7 @@ function scores() {
   $('score-nasgor').textContent = carts ? Math.min(5, carts) + ' dari 5 malam' : 'Horor jualan';
   const pagi = get('sarung-malam', 0); $('score-sarung').textContent = pagi ? Math.min(30, pagi) + ' dari 30 malam' : 'Perang sarung';
   const debat = get('debat-menang', 0); $('score-debat').textContent = debat ? 'Menang ' + debat + ' kali' : 'Parodi politik';
+  const kc = get('sepeda-kucing', []); $('score-sepeda').textContent = Array.isArray(kc) && kc.length ? kc.length + ' dari 15 kucing' : 'Santai sambil motret';
   $('score-warnet').textContent = days ? Math.min(7, days) + ' dari 7 hari' : 'Jaga warnet';
   $('score-kurir').textContent = pay ? 'Rekor Rp' + pay.toLocaleString('id-ID') : 'Belum ada rekor';
   $('score-oren').textContent = beat ? beat + ' lawan kalah' : 'Belum ada rekor';
@@ -21,6 +22,7 @@ window.addEventListener('hashchange', scores);
 scores();
 
 const GAMES = {
+  sepeda: { load: () => import('./sepeda.js?v=1'), msg: 'Memompa ban...' },
   debat: { load: () => import('./debat.js?v=3'), msg: 'Menyiapkan podium...' },
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },
   pos: { load: () => import('./pos.js?v=2'), msg: 'Menyalakan kamera...' },

@@ -6,16 +6,16 @@ const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
 
 function scores() {
   const best = get('drift-best', 0), owned = get('claw-owned', []), beat = get('oren-best', 0), pay = get('kurir-best', 0), nights = get('pos-malam', 0), carts = get('nasgor-malam', 0), days = get('warnet-hari', 0);
-  $('score-drift').textContent = best ? 'Rekor ' + best.toLocaleString('id-ID') : 'Belum ada rekor';
-  $('score-claw').textContent = (Array.isArray(owned) ? owned.length : 0) + ' dari 24 quotes';
-  $('score-pos').textContent = nights ? Math.min(5, nights) + ' dari 5 malam' : 'Horor CCTV';
-  $('score-nasgor').textContent = carts ? Math.min(5, carts) + ' dari 5 malam' : 'Horor jualan';
-  const pagi = get('sarung-malam', 0); $('score-sarung').textContent = pagi ? Math.min(30, pagi) + ' dari 30 malam' : 'Perang sarung';
-  const debat = get('debat-menang', 0); $('score-debat').textContent = debat ? 'Menang ' + debat + ' kali' : 'Parodi politik';
-  const kc = get('sepeda-kucing', []); $('score-sepeda').textContent = Array.isArray(kc) && kc.length ? kc.length + ' dari 15 kucing' : 'Santai sambil motret';
-  $('score-warnet').textContent = days ? Math.min(7, days) + ' dari 7 hari' : 'Jaga warnet';
-  $('score-kurir').textContent = pay ? 'Rekor Rp' + pay.toLocaleString('id-ID') : 'Belum ada rekor';
-  $('score-oren').textContent = beat ? beat + ' lawan kalah' : 'Belum ada rekor';
+  $('score-drift').textContent = best ? 'Rekor ' + best.toLocaleString('id-ID') : '';
+  $('score-claw').textContent = Array.isArray(owned) && owned.length ? owned.length + ' dari 24 quotes' : '';
+  $('score-pos').textContent = nights ? Math.min(5, nights) + ' dari 5 malam' : '';
+  $('score-nasgor').textContent = carts ? Math.min(5, carts) + ' dari 5 malam' : '';
+  const pagi = get('sarung-malam', 0); $('score-sarung').textContent = pagi ? Math.min(30, pagi) + ' dari 30 malam' : '';
+  const debat = get('debat-menang', 0); $('score-debat').textContent = debat ? 'Menang ' + debat + ' kali' : '';
+  const kc = get('sepeda-kucing', []); $('score-sepeda').textContent = Array.isArray(kc) && kc.length ? kc.length + ' dari 15 kucing' : '';
+  $('score-warnet').textContent = days ? Math.min(7, days) + ' dari 7 hari' : '';
+  $('score-kurir').textContent = pay ? 'Rekor Rp' + pay.toLocaleString('id-ID') : '';
+  $('score-oren').textContent = beat ? beat + ' lawan kalah' : '';
 }
 window.addEventListener('gamescore', scores);
 window.addEventListener('hashchange', scores);

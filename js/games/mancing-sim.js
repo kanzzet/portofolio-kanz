@@ -1,5 +1,5 @@
 /* Otak Mancing Nusantara tanpa gambar: isi alam, ikan yang berenang, tarik-tarikan, harga, dan pesanan. */
-import { IKAN, PER_ID, ZONA } from './mancing-data.js?v=1';
+import { IKAN, PER_ID, ZONA } from './mancing-data.js?v=2';
 const { min, max, abs, sin, cos, hypot, atan2, sqrt, PI } = Math;
 export const cl = (v, a, b) => max(a, min(b, v));
 export const bagianHari = j => j >= 5 && j < 10 ? 'p' : j >= 10 && j < 15 ? 's' : j >= 15 && j < 19 ? 'o' : 'm';

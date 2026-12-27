@@ -1,5 +1,5 @@
 /* Kegiatan warga: siang keliling sesuai kebiasaan masing-masing, malam pulang ke rumah. */
-import { X0, Z0, LX, LZ, lantai } from './mancing-peta.js?v=1';
+import { X0, Z0, LX, LZ, lantai } from './mancing-peta.js?v=2';
 const { hypot, atan2, abs, max, min, random, floor, round, ceil } = Math;
 /* singgah: [x, z, arah, pose, detik]. Yang pertama = tempat biasanya */
 export const KEBIASAAN = {

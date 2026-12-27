@@ -50,7 +50,7 @@ export const OBROL = {
   ucup: ['Kak, Moka boleh aku pinjem nggak?', 'Tadi aku lihat bayangan gede banget di laut!', 'Kak {n}, di kota beneran nggak ada kunang-kunang?']
 };
 
-const gbr = isi => `<svg viewBox="0 0 80 50" aria-hidden="true">${isi}</svg>`, gelas = (w, atas = '') => gbr(`<path d="M29 9h22l-3 35H32z" fill="#dff1f5"/><path d="M30 17h20l-2.400 27H32.400z" fill="${w}"/>${atas}<path d="M29 9h22l-3 35H32z" fill="none" stroke="#3b2f2a" stroke-width="2.500" stroke-linejoin="round"/>`);
+export const gbr = isi => `<svg viewBox="0 0 80 50" aria-hidden="true">${isi}</svg>`, gelas = (w, atas = '') => gbr(`<path d="M29 9h22l-3 35H32z" fill="#dff1f5"/><path d="M30 17h20l-2.400 27H32.400z" fill="${w}"/>${atas}<path d="M29 9h22l-3 35H32z" fill="none" stroke="#3b2f2a" stroke-width="2.500" stroke-linejoin="round"/>`);
 export const MAKANAN = {
   gorengan: { nama: 'Gorengan', harga: 2000, lapar: 18, haus: 0, g: gbr('<ellipse cx="40" cy="38" rx="27" ry="6" fill="#e6dcc8"/><g stroke="#3b2f2a" stroke-width="2.500" stroke-linejoin="round"><path d="M17 34q3-14 17-13 10 2 9 13z" fill="#e0a040"/><path d="M37 34q1-15 15-14 12 2 11 14z" fill="#f0b858"/><path d="M27 25q5-14 17-11 9 4 6 13-11 5-23-2z" fill="#eaac4a"/></g>') },
   nasi: { nama: 'Nasi bungkus', harga: 6000, lapar: 50, haus: 0, g: gbr('<path d="M12 40 40 6l28 34q-28 9-56 0z" fill="#b98350" stroke="#3b2f2a" stroke-width="2.500" stroke-linejoin="round"/><path d="M40 6 30 42M40 6l12 36" stroke="#8a5a36" stroke-width="2.500"/><path d="M19 32q21 7 42 0" fill="none" stroke="#e0563b" stroke-width="3"/>') },

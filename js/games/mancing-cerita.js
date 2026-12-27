@@ -1,8 +1,8 @@
 /* Cerita pembuka Mancing Nusantara: kantor, kenangan kakek, resign, naik kapal, sampai di pulau.
    Kantornya panggung 3D kecil sendiri. Adegan pulau memakai dunia yang sudah ada. */
 import * as T from '../vendor/three.module.min.js';
-import { Orang, Oren, Perahu, satu, bahan } from './mancing-orang.js?v=1';
-import { lantai } from './mancing-peta.js?v=1';
+import { Orang, Oren, Perahu, satu, bahan } from './mancing-orang.js?v=2';
+import { lantai } from './mancing-peta.js?v=2';
 const { sin, cos, min, max, PI, atan2, random } = Math, lerp = (a, b, k) => a + (b - a) * k, halus = k => { k = max(0, min(1, k)); return k * k * (3 - 2 * k); };
 export const BAJU = { gaya: 'belah', rambut: '#2a2328', baju: '#fffaf2', baju2: '#fffaf2', kemeja: '#d6352f', celana: '#2b2d38', panjang: 1, sepatu: '#25262e', sol: '#ffffff', utama: 1 };
 const KAKEK = { gaya: 'kakek', rambut: '#eceaea', janggut: '#f6f4f2', baju: '#a8623a', baju2: '#f2d9a8', celana: '#4a4f5f', topi: 'caping' };

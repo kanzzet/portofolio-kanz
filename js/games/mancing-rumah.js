@@ -1,7 +1,7 @@
 /* Bagian dalam rumah di Pulau Bakumpai. Tiap rumah satu ruangan dengan isi sendiri, dibuat baru saat dimasuki.
    Ruangan: x -3.5..3.5, z -2.7..2.7, pintu keluar di tengah bawah. */
 import * as T from '../vendor/three.module.min.js';
-import { satu, bahan } from './mancing-orang.js?v=1';
+import { satu, bahan } from './mancing-orang.js?v=2';
 const { sin, cos, abs, PI } = Math, HP = PI / 2;
 export const LEBAR = 3.5, DALAM = 2.7;
 /* pintu: titik berdiri di luar. isi: [perabot, x, z, putar, pilihan]. lihat: [x, z, tulisan] */

@@ -13,6 +13,7 @@ function scores() {
   const pagi = get('sarung-malam', 0); $('score-sarung').textContent = pagi ? Math.min(30, pagi) + ' dari 30 malam' : '';
   const debat = get('debat-menang', 0); $('score-debat').textContent = debat ? 'Menang ' + debat + ' kali' : '';
   const kc = get('sepeda-kucing', []); $('score-sepeda').textContent = Array.isArray(kc) && kc.length ? kc.length + ' dari 15 kucing' : '';
+  const ik = get('mancing-buku', 0); $('score-mancing').textContent = ik ? ik + ' dari 25 ikan' : '';
   $('score-warnet').textContent = days ? Math.min(7, days) + ' dari 7 hari' : '';
   $('score-kurir').textContent = pay ? 'Rekor Rp' + pay.toLocaleString('id-ID') : '';
   $('score-oren').textContent = beat ? beat + ' lawan kalah' : '';
@@ -22,6 +23,7 @@ window.addEventListener('hashchange', scores);
 scores();
 
 const GAMES = {
+  mancing: { load: () => import('./mancing.js?v=1'), msg: 'Menyiapkan umpan...' },
   sepeda: { load: () => import('./sepeda.js?v=2'), msg: 'Memompa ban...' },
   debat: { load: () => import('./debat.js?v=3'), msg: 'Menyiapkan podium...' },
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },

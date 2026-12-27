@@ -20,6 +20,8 @@ export async function goFull() {
     const f = box.requestFullscreen || box.webkitRequestFullscreen;
     if (f && !document.fullscreenElement) await f.call(box, { navigationUI: 'hide' });
   } catch { /* tidak diizinkan: tetap jalan tanpa layar penuh */ }
+  /* keburu ditutup sebelum layar penuhnya nyala */
+  if (box.hidden) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); return; }
   try { await screen.orientation.lock('landscape'); } catch { /* pakai putaran CSS */ }
   try { wake = wake || await navigator.wakeLock.request('screen'); } catch { /* opsional */ }
   layout();

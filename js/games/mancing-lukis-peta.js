@@ -95,7 +95,7 @@ export function lukisPeta(kanvas, w, h, dpr, kiri0, o) {
   if (o.tuju) { const x = X(o.tuju[0]), y = Y(o.tuju[1]); bulat(g, '#1c2c3660', x, y, 5, 2.4); g.lineWidth = 2.6; g.strokeStyle = GARIS; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 21); g.stroke(); bidang(g, '#e8402c', [[x + 1, y - 21], [x + 15, y - 16.5], [x + 1, y - 12]], 1.4); T.halang(x + 6, y - 11, 10, 12); }
   /* tempat dulu, lalu nama warga, supaya tulisannya menempel ke gambar yang benar */
   const f = cl(s / 2.9, 1, 1.4), u = 12 * f, dekat = 2.4 * s, kuning = { u, warna: '#ffe58a' }, kakek = o.rumah.find(r => r.id === 'sendiri');
-  T.tulis('Warung', X(WARUNG[0]), Y(WARUNG[1]), { u, jarak: dekat, wajib: 0 }); T.tulis('Rumah kamu', X(kakek.x), Y(kakek.z), { u, jarak: dekat, wajib: 0 }); T.tulis('Mercusuar', X(MERCUSUAR[0]), Y(MERCUSUAR[1]) - 3.6 * s, { u, jarak: 4.8 * s });
+  T.tulis(o.tutup ? 'Warung tutup' : 'Warung', X(WARUNG[0]), Y(WARUNG[1]), { u, jarak: dekat, wajib: 0 }); T.tulis('Rumah kamu', X(kakek.x), Y(kakek.z), { u, jarak: dekat, wajib: 0 }); T.tulis('Mercusuar', X(MERCUSUAR[0]), Y(MERCUSUAR[1]) - 3.6 * s, { u, jarak: 4.8 * s });
   for (const n of o.warga) T.tulis(n.nama, X(n.x), Y(n.z), kuning); if (o.rame) T.tulis('Ikan rame', X(o.rame[0]), Y(o.rame[1]), kuning); if (o.kapal) T.tulis('Perahu', X(o.kapal[0]), Y(o.kapal[1]) - 3, { u });
   for (const [t, x, z, b] of [['Danau', DANAU[0], DANAU[1], 14], ['Bakau', -47, 17, 15], ['Karang', KARANG[0], KARANG[1] + 1, 15], ['Laut dalam', -6, 66, 17]]) T.tulis(t, X(x), Y(z), { u: b * f, diam: 1 });
   T.tulis('Sungai', X(SUNGAI[2][0]), Y(SUNGAI[2][1]), { u, jarak: 6, wajib: 0 }); T.tulis('Sawah', X(21.5), Y(-19.5), { u, diam: 1, wajib: 0 });

@@ -1,6 +1,6 @@
 /* Isi tas pemain: dikelompokkan per tab, tiap barang satu kotak. Hanya data, tampilannya di mancing.js */
 import { UMPAN, BARANG, PER_ID, ZONA } from './mancing-data.js?v=2';
-import { MAKANAN, KOREK, gbr } from './mancing-warga.js?v=2';
+import { MAKANAN, KOREK, gbr } from './mancing-warga.js?v=3';
 const G = 'stroke="#3b2f2a" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"';
 const joran = (a, b) => gbr(`<path d="M12 45 70 6" stroke="#3b2f2a" stroke-width="6" stroke-linecap="round"/><path d="M12 45 70 6" stroke="${a}" stroke-width="3" stroke-linecap="round"/><path d="M12 45 26 35.500" stroke="#5a3a28" stroke-width="6" stroke-linecap="round"/><path d="M70 6q5 14 0 26" fill="none" stroke="#7a8794" stroke-width="1.500"/><path d="M70 32q0 7-5 5" fill="none" stroke="#3b2f2a" stroke-width="2"/><circle cx="34" cy="37" r="6.500" fill="${b}" ${G}/><circle cx="34" cy="37" r="2" fill="#3b2f2a"/>`);
 const senar = w => gbr(`<path d="M24 8h32v6H24zM24 36h32v6H24z" fill="#a8744a" ${G}/><path d="M28 14h24v22H28z" fill="${w}" ${G}/><path d="M28 19l24-3M28 25l24-3M28 31l24-3" stroke="#3b2f2a60" stroke-width="1.500"/><path d="M52 33q12 1 14 12" fill="none" stroke="${w}" stroke-width="2.500"/>`);
@@ -22,7 +22,7 @@ export const KOSONG = ['Belum ada makanan. Beli di warung, atau bakar ikan di de
 export function isiTas(S, tab, b) {
   const o = [];
   if (tab === 0) {
-    for (const [id, m] of Object.entries(MAKANAN)) if (S.bekal[id]) o.push({ kunci: id, nama: m.nama, g: m.g, n: S.bekal[id], ket: [m.lapar && `Kenyang +${m.lapar}`, m.haus && `Minum +${m.haus}`].filter(Boolean), aksi: ['Gunakan', 'makan', id] });
+    for (const [id, m] of Object.entries(MAKANAN)) if (S.bekal[id]) o.push({ kunci: id, nama: m.nama, g: m.g, n: S.bekal[id], ket: [m.lapar && `Kenyang +${m.lapar}`, m.haus && `Minum +${m.haus}`, m.segar && 'Nahan kantuk, tapi makin sering makin nggak ngefek'].filter(Boolean), aksi: ['Gunakan', 'makan', id] });
     const kel = new Map(); S.bakar.forEach(([id, kg, gosong], i) => { const k = id + (gosong ? '-gosong' : '-bakar'); if (!kel.has(k)) kel.set(k, { id, gosong, isi: [] }); kel.get(k).isi.push([kg, i]); });
     for (const [k, q] of kel) { q.isi.sort((x, y) => x[0] - y[0]); const [kg, i] = q.isi[0], h = b.kenyang(kg); o.push({ kunci: k, nama: `${PER_ID[q.id].nama} bakar`, ikan: q.id, kelas: q.gosong ? 'gosong' : 'matang', n: q.isi.length, ket: [`Kenyang +${q.gosong ? Math.round(h / 2) : h}`, ...(q.gosong ? ['Gosong, tapi masih bisa dimakan'] : [])], aksi: ['Gunakan', 'bakar', i] }); }
   } else if (tab === 1) {

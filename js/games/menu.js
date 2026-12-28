@@ -23,7 +23,7 @@ window.addEventListener('hashchange', scores);
 scores();
 
 const GAMES = {
-  mancing: { load: () => import('./mancing.js?v=3'), msg: 'Menyiapkan umpan...' },
+  mancing: { load: () => import('./mancing.js?v=4'), msg: 'Menyiapkan umpan...' },
   sepeda: { load: () => import('./sepeda.js?v=2'), msg: 'Memompa ban...' },
   debat: { load: () => import('./debat.js?v=3'), msg: 'Menyiapkan podium...' },
   drift: { load: () => import('./drift.js?v=2'), msg: 'Memanaskan mesin...' },

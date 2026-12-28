@@ -1086,6 +1086,7 @@ dialog::backdrop { background: #04100ddb; }
 .mc-baris { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px 8px 14px; border-radius: 17px; background: #fffaf0; }
 .mc-baris img { width: 80px; height: 50px; object-fit: contain; flex: none; } .mc-teks { flex: 1; min-width: 0; display: grid; gap: 2px; } .mc-teks b { font-size: 16px; line-height: 1.25; } .mc-teks span { font-size: 13.5px; line-height: 1.35; color: #6a5748; }
 .mc-beli { flex: none; min-height: 46px; padding: 0 17px; border-radius: 23px; background: #ead2a0; color: var(--tinta); font-size: 15px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; } .mc-beli.utama { background: #2f8a5c; color: #fff; } .mc-beli:disabled { opacity: .5; }
+.mc-baris img.mc-skin, .mc-slot img.mc-skin, #mancing-rinci > img.mc-skin { object-fit: cover; border-radius: 11px; }
 .mc-ikon { display: flex; gap: 3px; width: 64px; flex: none; } .mc-ikon i { flex: 1; height: 26px; border-radius: 5px; background: #e4d3ab; } .mc-ikon .on { background: #ff8a3c; }
 .mc-kosong { margin: 24px 0; text-align: center; font-size: 16px; }
 #mancing-buku-zona { margin: 0; font-size: 14px; font-weight: 600; } .mc-rak { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }

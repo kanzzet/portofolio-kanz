@@ -1,5 +1,6 @@
 /* Isi tas pemain: dikelompokkan per tab, tiap barang satu kotak. Hanya data, tampilannya di mancing.js */
 import { UMPAN, BARANG, PER_ID, ZONA } from './mancing-data.js?v=2';
+import { SKIN } from './mancing-skin.js?v=1';
 import { MAKANAN, KOREK, gbr } from './mancing-warga.js?v=3';
 const G = 'stroke="#3b2f2a" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"';
 const joran = (a, b) => gbr(`<path d="M12 45 70 6" stroke="#3b2f2a" stroke-width="6" stroke-linecap="round"/><path d="M12 45 70 6" stroke="${a}" stroke-width="3" stroke-linecap="round"/><path d="M12 45 26 35.500" stroke="#5a3a28" stroke-width="6" stroke-linecap="round"/><path d="M70 6q5 14 0 26" fill="none" stroke="#7a8794" stroke-width="1.500"/><path d="M70 32q0 7-5 5" fill="none" stroke="#3b2f2a" stroke-width="2"/><circle cx="34" cy="37" r="6.500" fill="${b}" ${G}/><circle cx="34" cy="37" r="2" fill="#3b2f2a"/>`);
@@ -31,6 +32,7 @@ export function isiTas(S, tab, b) {
   } else if (tab === 2) UMPAN.forEach((u, i) => o.push({ kunci: 'u' + i, nama: u.nama, g: UMPAN_G[i], n: i ? S.umpan[i] : '∞', kosong: i && !S.umpan[i], tanda: S.pakaiUmpan === i, ket: [u.info, ...(i && !S.umpan[i] ? [`Habis. Di warung ${b.rp(u.harga * 5)} dapat 5`] : [])], aksi: S.pakaiUmpan === i ? ['Lagi dipakai', '', i] : i && !S.umpan[i] ? null : ['Gunakan', 'umpan', i] }));
   else {
     for (const [k, a] of Object.entries(BARANG)) { const punya = k === 'joran' ? S.bab >= 3 : k === 'perahu' ? S.perahu > 0 : true, lv = S[k], geser = k === 'perahu' ? 0 : 1, lanjut = a.isi[lv + 1]; o.push({ kunci: k, nama: punya ? `${a.nama} ${k === 'ember' ? `muat ${a.isi[lv]}` : a.isi[lv]}` : a.nama, g: gambarAlat(k, lv), kosong: !punya, lv: [punya ? lv + geser : 0, a.isi.length - 1 + geser], ket: [punya ? a.info : k === 'joran' ? 'Belum punya. Temui Pak Burhan dulu' : 'Belum punya', lanjut && (punya || k === 'perahu') ? `Berikutnya ${lanjut}, ${b.rp(a.harga[lv + 1])} di warung` : punya ? 'Udah yang paling bagus' : ''].filter(Boolean) }); }
+    for (const s of SKIN) if (S.skins.includes(s.id)) o.push({ kunci: 'skin-' + s.id, nama: s.nama, skin: s.id, tanda: S.skin === s.id, ket: ['Skin joran', s.info], aksi: [S.skin === s.id ? 'Lepas' : 'Pakai', 'skin', s.id] });
     o.push({ kunci: 'korek', nama: 'Korek api', g: KOREK.g, n: S.korek, kosong: !S.korek, ket: ['Buat bakar ikan di depan rumah', S.korek ? `Bisa dipakai ${S.korek} kali lagi` : `Habis. Di warung ${b.rp(KOREK.harga)}`] }); if (S.kenal.rt) o.push({ kunci: 'kunci', nama: 'Kunci rumah', g: KUNCI, ket: ['Kunci rumah Kakek, dari Pak RT'] });
   }
   return o;

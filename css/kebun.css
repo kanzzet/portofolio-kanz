@@ -19,6 +19,7 @@
 .kb-kiri { position: absolute; left: var(--l); top: var(--t); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 46%; }
 .kb-baris1 { display: flex; gap: 5px; align-items: stretch; }
 #kb-hari { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 3px 12px 3px 8px; border-radius: 14px; background: var(--kertas); text-align: left; }
+.kb-hari span { display: block; }
 #kb-hari b { display: block; font-size: 15px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
 #kb-hari small { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.2; }
 #kb-cuaca { width: 24px; height: 24px; border-radius: 50%; background: #ffc83d; flex: none; }
@@ -75,7 +76,7 @@
 .sibuk #kb-hot, .sibuk .kb-kanan, .sibuk #kb-umpan, .sibuk #kb-sapa { display: none; }
 
 /* kabar, balon, obrolan */
-#kb-kabar { position: absolute; left: 50%; top: calc(var(--t) + 46px); max-width: min(440px, 52%); padding: 8px 17px; border-radius: 19px; background: #3b2f2aeb; color: #fff6e0; font-size: 14px; font-weight: 600; text-align: center; opacity: 0; transform: translate(-50%, -10px); transition: opacity .2s, transform .2s; pointer-events: none; }
+#kb-kabar { position: absolute; left: 50%; bottom: calc(var(--b) + 64px); max-width: min(440px, 52%); padding: 8px 17px; border-radius: 19px; background: #3b2f2aeb; color: #fff6e0; font-size: 14px; font-weight: 600; text-align: center; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s, transform .2s; pointer-events: none; }
 #kb-kabar.on { opacity: 1; transform: translate(-50%, 0); }
 #kb-balon { position: absolute; left: 0; top: 0; max-width: 250px; padding: 9px 14px; border-radius: 17px; background: var(--kertas); font-size: 14px; font-weight: 600; pointer-events: none; }
 #kb-balon::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-top-color: var(--kertas); border-bottom: 0; }

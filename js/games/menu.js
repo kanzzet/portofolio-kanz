@@ -14,6 +14,7 @@ function scores() {
   const debat = get('debat-menang', 0); $('score-debat').textContent = debat ? 'Menang ' + debat + ' kali' : '';
   const kc = get('sepeda-kucing', []); $('score-sepeda').textContent = Array.isArray(kc) && kc.length ? kc.length + ' dari 15 kucing' : '';
   const ik = get('mancing-buku', 0); $('score-mancing').textContent = ik ? ik + ' dari 25 ikan' : '';
+  const hk = get('kebun-hari', 0); $('score-kebun').textContent = hk ? 'Hari ke-' + hk : '';
   $('score-warnet').textContent = days ? Math.min(7, days) + ' dari 7 hari' : '';
   $('score-kurir').textContent = pay ? 'Rekor Rp' + pay.toLocaleString('id-ID') : '';
   $('score-oren').textContent = beat ? beat + ' lawan kalah' : '';
@@ -23,6 +24,7 @@ window.addEventListener('hashchange', scores);
 scores();
 
 const GAMES = {
+  kebun: { load: () => import('./kebun.js?v=1'), msg: 'Nyiram bibit dulu...' },
   mancing: { load: () => import('./mancing.js?v=5'), msg: 'Menyiapkan umpan...' },
   sepeda: { load: () => import('./sepeda.js?v=2'), msg: 'Memompa ban...' },
   debat: { load: () => import('./debat.js?v=3'), msg: 'Menyiapkan podium...' },

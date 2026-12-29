@@ -86,3 +86,5 @@ export function lukisTanah(W, H) {
     o[k] = r * 255; o[k + 1] = g * 255; o[k + 2] = b * 255; o[k + 3] = 255;
   } return o;
 }
+/* titik tengah petak kebun nomor i */
+export const pusatPetak = i => [KX + i % KOLOM + .5, KZ + floor(i / KOLOM) + .5];

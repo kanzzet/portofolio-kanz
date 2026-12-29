@@ -98,7 +98,7 @@ const SEMUA = [
     kenal: ['Kakimu bau tanah basah. Bagus. Artinya kamu kerja.', 'Orang manggil aku Nyai Rampi. Hasil hutan kubeli, ramuan kujual.'],
     obrol: ['Hutan ngasih yang beda tiap musim. Perhatiin.', 'Candi itu bukan angker. Cuma kesepian.', 'Jangan takut ular. Dia lebih takut sama kamu, sampai kamu injak.', 'Musim bunga, madunya paling manis.'],
     hati: { 2: { teks: ['Minum ini kalau badanmu udah di ujung.'], barang: { jamu: 3, madu: 3 } }, 4: { teks: ['Penunggu danau itu merah keemasan. Keluar siang bolong waktu langit cerah.', 'Dia suka yang berkilau. Nih.'], barang: { kilau: 6 } } } },
-  { id: 'surya', nama: 'Pak Surya', kerja: 'Peneliti candi', suka: ['koin', 'prasasti', 'esteh'], ultah: [0, 13], jadwal: [[6, 'rumah'], [16, [-67.6, -51], 2.6], [18.5, 'rumah']],
+  { id: 'surya', nama: 'Pak Surya', kerja: 'Peneliti candi', suka: ['koin', 'prasasti', 'esteh'], ultah: [0, 13], jadwal: [[6, 'rumah'], [16, [-69, -49.6], 2.9], [18.5, 'rumah']],
     kenal: ['Kamu dari kebun itu? Saya Surya. Saya meneliti candi di utara danau.', 'Kalau gali di sekitar candi, pakai cangkul, pelan-pelan. Temuanmu saya beli buat koleksi.'],
     obrol: ['Candinya kira-kira seribu tahun. Lumutnya baru dua ratus.', 'Ada tiga gundukan yang bisa digali. Tiap tiga hari tanahnya geser lagi.', 'Prasasti itu paling langka. Saya baru punya setengah.', 'Wulan lebih jago gambar relief daripada saya motret.'],
     hati: { 2: { teks: ['Ini hadiah dari museum kota buat penemu. Kamu berhak.'], uang: 80000 }, 4: { teks: ['Tulisan di prasasti itu udah kebaca. Isinya resep pupuk. Seribu tahun lalu!', 'Kampung ini dari dulu kampung petani.'], barang: { pupuk: 25 }, uang: 60000 } } },

@@ -24,12 +24,12 @@ export const RUMAH = [
     isi: [['jorandinding', -2.2, -2.64], ['jorandinding', -.9, -2.64], ['mejakerja', -1.6, -2.1], ['kasur', 2.6, -1.55, 0, '#3f8f6a'], ['peti', .7, -2.2], ['ikanpajang', .9, -2.62], ['ember', -3, -.4], ['ember', -3, .3], ['perahumainan', -2.7, 1.6, .3], ['mejakecil', .5, .1], ['kursi', 1.35, .1, -HP], ['pot', 3.1, 2.25]], lihat: [-1.6, -1.2, 'Joran-joran buatan Pak Burhan. Satu ada ukiran nama kakekmu.'] }
 ].map(r => ({ ...r, pintu: [r.x, r.z + r.d / 2 + .8] }));
 
-const kotak = new T.BoxGeometry(1, 1, 1).toNonIndexed(), tabung = new T.CylinderGeometry(1, 1, 1, 14).toNonIndexed(), bola = new T.SphereGeometry(1, 14, 10).toNonIndexed(), cincin = new T.TorusGeometry(1, .12, 6, 18).toNonIndexed();
-const K = (w, x, y, z, a, b, c, r) => ({ g: kotak, w, p: [x, y, z], s: [a, b, c], r }), C = (w, x, y, z, r, h, rot, r2 = r) => ({ g: tabung, w, p: [x, y, z], s: [r, h, r2], r: rot }), B = (w, x, y, z, a, b = a, c = a, r) => ({ g: bola, w, p: [x, y, z], s: [a, b, c], r }), O = (w, x, y, z, r, rot) => ({ g: cincin, w, p: [x, y, z], s: [r, r, r], r: rot });
+export const kotak = new T.BoxGeometry(1, 1, 1).toNonIndexed(), tabung = new T.CylinderGeometry(1, 1, 1, 14).toNonIndexed(), bola = new T.SphereGeometry(1, 14, 10).toNonIndexed(), cincin = new T.TorusGeometry(1, .12, 6, 18).toNonIndexed();
+export const K = (w, x, y, z, a, b, c, r) => ({ g: kotak, w, p: [x, y, z], s: [a, b, c], r }), C = (w, x, y, z, r, h, rot, r2 = r) => ({ g: tabung, w, p: [x, y, z], s: [r, h, r2], r: rot }), B = (w, x, y, z, a, b = a, c = a, r) => ({ g: bola, w, p: [x, y, z], s: [a, b, c], r }), O = (w, x, y, z, r, rot) => ({ g: cincin, w, p: [x, y, z], s: [r, r, r], r: rot });
 const kaki = (w, a, b, h, t = .07) => [-1, 1].flatMap(x => [-1, 1].map(z => K(w, x * a, h / 2, z * b, t, h, t))), KY = '#8a5a36', KT = '#6b4429', PTH = '#fff8ec';
 const joran = (x, w, m) => [C(w, x, 1.55, .04, .022, 1.7, [0, 0, m]), C(KT, x - sin(-m) * -.7, .85, .05, .035, .3, [0, 0, m]), C('#e0563b', x, 1.02, .1, .06, .06, [HP, 0, 0])];
 /* tiap perabot: [bagian, lebar padat, dalam padat]. lebar 0 = bisa dilewati */
-const PERABOT = {
+export const PERABOT = {
   kasur: w => [[K(KY, 0, .2, 0, 1.4, .24, 2.1), K(KY, 0, .55, -1.02, 1.4, .8, .1), K(KY, 0, .32, 1.02, 1.4, .4, .08), K(PTH, 0, .4, 0, 1.28, .2, 1.95), B('#ffffff', -.28, .57, -.68, .29, .1, .2), B('#ffffff', .28, .57, -.68, .29, .1, .2), K(w, 0, .46, .28, 1.34, .16, 1.36), K('#ffffff', 0, .47, -.34, 1.35, .155, .2)], 1.4, 2.1],
   kasurlantai: w => [[K(PTH, 0, .08, 0, 1.1, .16, 1.6), B('#ffffff', 0, .22, -.55, .3, .09, .18), K(w, 0, .13, .22, 1.14, .14, 1.1)], 1.1, 1.6],
   nakas: () => [[K(KY, 0, .28, 0, .5, .56, .42), K('#a8744a', 0, .3, .2, .4, .2, .04), B('#ffd54a', 0, .3, .23, .03), C('#e0563b', 0, .6, 0, .1, .05), C('#5a3a28', 0, .7, 0, .02, .2), C('#ffe9b0', 0, .86, 0, .15, .2)], .5, .42],

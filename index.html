@@ -110,6 +110,7 @@
         <div class="games">
           <h3>Santai</h3>
           <button id="play-sepeda" class="game" type="button"><img src="assets/images/games/sepeda.webp?v=2" alt="" width="450" height="450"><span class="info"><b>Sepedaan Sore</b><span>Keliling kota pantai sambil motret</span><small id="score-sepeda"></small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+          <button id="play-kebun" class="game" type="button"><img src="assets/images/games/kebun.webp" alt="" width="450" height="450"><span class="info"><b>Kebun Diary</b><span>Berkebun, mancing, dan berburu di kampung</span><small id="score-kebun"></small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
           <button id="play-mancing" class="game" type="button"><img src="assets/images/games/mancing.webp" alt="" width="450" height="450"><span class="info"><b>Mancing Nusantara</b><span>Pindah ke pulau, hidup tenang</span><small id="score-mancing"></small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
           <button id="play-warnet" class="game" type="button"><img src="assets/images/games/warnet.webp" alt="" width="450" height="450"><span class="info"><b>Warnet 24 Jam</b><span>Jaga warnet zaman 2000-an</span><small id="score-warnet"></small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
           <a href="#capit" class="game"><img src="assets/images/games/capit.webp" alt="" width="800" height="450"><span class="info"><b>Mesin Capit</b><span>Capit kapsul, kumpulin quotes</span><small id="score-claw"></small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
@@ -209,6 +210,7 @@
 
       </div>
 
+      <div id="box-kebun" hidden><div id="kebun-box"></div></div>
       <div id="box-mancing" hidden><div id="mancing-box">
       <canvas id="mancing-canvas"></canvas>
       <div id="mancing-hud" hidden>
@@ -511,7 +513,7 @@
 
   <script src="js/claw-game.js?v=4"></script>
   <script src="js/tabs.js?v=5"></script>
-  <script type="module" src="js/games/menu.js?v=22"></script>
+  <script type="module" src="js/games/menu.js?v=23"></script>
   <script src="js/notification.js?v=3"></script>
   <script src="js/update.js?v=1"></script>
 </body>

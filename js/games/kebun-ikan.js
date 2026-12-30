@@ -12,5 +12,7 @@ export const IKAN = [
   ambil('wader', 'sungai'), ambil('nila', 'sungai'), ambil('belut', 'sungai'), baru('patin', 'Patin', 'sungai', [.8, 7], 15000, 4, 3, 10, 'om', [0, 2], 'Keluar sore sampai malam di sungai yang dalam.', { t: 'ikan', r: .3, a: '#4f6272', b: '#eef1ec', sirip: '#7d8890', kumis: 1, ekor: 'cabang' }), baru('baung', 'Baung', 'sungai', [.4, 4], 12000, 3, 3, 9, 'm', [0, 2], 'Cuma mau makan kalau udah gelap.', { t: 'lele', r: .25, a: '#a08a4a', b: '#f6ebc0', sirip: '#7d6a35', kumis: 1, totol: 8, tc: '#6d5a2c' }, { hujan: 1 }), ambil('mbahkumis', 'sungai'),
   ambil('kembung', 'laut'), ambil('bandeng', 'laut'), ambil('cumi', 'laut'), ambil('kepiting', 'laut'), ambil('pari', 'laut'), ambil('kerapu', 'laut'), ambil('tongkol', 'laut'), ambil('paribulan', 'laut')
 ];
+/* ikan itu lauk: dijual laku sedikit, yang bikin untung tetap kebun */
+for (const i of IKAN) i.harga = Math.max(500, Math.round(i.harga * (i.legenda ? .28 : .2) / 100) * 100);
 export const PER_ID = Object.fromEntries(IKAN.map(i => [i.id, i]));
 export const ZONA = { danau: { nama: 'Danau hutan' }, sungai: { nama: 'Sungai' }, laut: { nama: 'Laut' } };

@@ -1,5 +1,5 @@
 /* Mancing di Kebun Diary: aturan yang sama dengan mancing-sim.js, tapi pakai daftar ikan Kebun Diary. */
-import { IKAN, PER_ID } from './kebun-ikan.js?v=1';
+import { IKAN, PER_ID } from './kebun-ikan.js?v=2';
 const { min, max, abs, sin, cos, hypot, atan2, sqrt, PI } = Math;
 export const cl = (v, a, b) => max(a, min(b, v));
 export const bagianHari = j => j >= 5 && j < 10 ? 'p' : j >= 10 && j < 15 ? 's' : j >= 15 && j < 19 ? 'o' : 'm';
@@ -115,12 +115,12 @@ export class Lawan {
     if (this.t <= 0) { const a = this.acak;
       if (this.fase === 'lari') { this.fase = 'capek'; this.t = .9 + a() * 1.1 + (1 - this.napas) * .9; }
       else if (this.i.lompat && a() < .4 && this.jarak > 2.2) { this.fase = 'lompat'; this.t = .95; this.lompat++; }
-      else { this.fase = 'lari'; this.t = .7 + a() * .9 + g * .05; this.arah = a() < .68 ? -this.arah : this.arah; } }
-    const lari = this.fase === 'lari', udara = this.fase === 'lompat', lawan = lari && setir * this.arah < -.35 ? 1 : lari && setir * this.arah > .35 ? -1 : 0;
-    const beban = (lari ? .3 + g * .17 : udara ? .8 + g * .16 : .12 + g * .035) * lemas / this.s * (1 + this.lebih * .55) * (lawan > 0 ? .62 : lawan < 0 ? 1.3 : 1);
+      else { this.fase = 'lari'; this.t = 1.5 + a() * .9 + g * .06; this.arah = a() < .68 ? -this.arah : this.arah; } }
+    const lari = this.fase === 'lari', udara = this.fase === 'lompat', lawan = lari && setir * this.arah < -.3 ? 1 : lari && setir * this.arah > .3 ? -1 : 0; this.lawan = lawan;
+    const beban = (lari ? .3 + g * .17 : udara ? .8 + g * .16 : .12 + g * .035) * lemas / this.s * (1 + this.lebih * .55) * (lawan > 0 ? .55 : lawan < 0 ? 1.3 : 1);
     if (tarik) this.tegang += dt * (beban + .1 - max(0, this.tegang - .55) * (lari || udara ? 0 : .5)); else this.tegang -= dt * (lari ? .5 : .62);
     this.tegang = cl(this.tegang, 0, 1.05); const pas = this.tegang > .4 && this.tegang < .88; this.pas = pas;
-    const kuras = (.028 + .03 * this.r) / (.6 + g * .2) * (tarik ? pas ? 2.1 : 1 : .35) * (lawan > 0 ? 1.5 : 1) / (1 + this.lebih * .5); this.napas = max(0, this.napas - dt * kuras * (1.75 - g * .1));
+    const kuras = (.028 + .03 * this.r) / (.6 + g * .2) * (tarik ? pas ? 2.1 : 1 : .35) * (lawan > 0 ? 1.9 : 1) / (1 + this.lebih * .5); this.napas = max(0, this.napas - dt * kuras * (1.75 - g * .1));
     if (tarik && !udara) this.jarak -= dt * this.r * (lari ? max(.12, .55 - g * .045 * lemas) : .95) * (pas ? 1.1 : .85) * (1.15 - .035 * g * this.napas); else if (lari && !tarik) this.jarak += dt * (.35 + g * .09) * lemas;
     /* ikan kuat belum bisa didaratkan sebelum capek */
     if (g > 2.5) this.jarak = max(this.jarak, this.tepi - .05 + max(0, this.napas - .12) * g * .55); this.jarak = min(this.jarak, this.awal + 6);

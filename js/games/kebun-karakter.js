@@ -1,8 +1,8 @@
 /* Karakter Kebun Diary: tokoh chibi dari mancing-orang.js ditambah pakaian dan perlengkapan khas tiap orang. */
 import * as T from '../vendor/three.module.min.js';
 import { Orang } from './mancing-orang.js?v=2';
-import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=1';
-import { WARGA, NENEK } from './kebun-warga.js?v=1';
+import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=2';
+import { WARGA, NENEK } from './kebun-warga.js?v=2';
 const { PI } = Math;
 const putar = (w, p, y, z = 0, r = [0, 0, 0], s = [1, 1, 1]) => ({ g: new T.LatheGeometry(p.map(q => new T.Vector2(...q)), 28).toNonIndexed(), w, p: [0, y, z], s, r });
 const cincin = (w, R, r, x, y, z, rot, s = [1, 1, 1], busur = PI * 2) => ({ g: new T.TorusGeometry(R, r, 8, 26, busur).toNonIndexed(), w, p: [x, y, z], r: rot, s });

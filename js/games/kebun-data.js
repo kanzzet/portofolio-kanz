@@ -1,6 +1,6 @@
 /* Isi Kebun Diary: musim, tanaman, barang, alat, resep, toko, dan harga. Tanpa Three.js dan tanpa tampilan.
    Kunci barang: 'padi' hasil panen, 'padi+' kualitas bagus, 'bibit:padi', 'ikan:nila', 'bakar:nila'. */
-import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=2';
+import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=3';
 export const KOLOM = 16, BARIS = 10; /* petak kebun */
 export const PANJANG = 14; /* hari per musim */
 export const MUSIM = [
@@ -97,7 +97,7 @@ export const BURU = {
 /* gua tambang: isi tiap lantai [batu, tembaga, emas], makin dalam makin bagus */
 export const GUA = [[7, 2, 0], [6, 4, 0], [5, 5, 0], [5, 5, 1], [4, 5, 3], [3, 4, 5]];
 /* pohon yang berbuah: [barang, jumlah sekali petik, hari sampai berbuah lagi] */
-export const BUAH = { pisang: ['pisang', 3, 4], kelapa: ['kelapa', 2, 4], pohon: ['kayu', 2, 3] };
+export const BUAH = { pisang: ['pisang', 3, 4], kelapa: ['kelapa', 2, 4], pohon: ['kayu', 3, 3] };
 export const KUNO = [['koin', 30], ['guci', 18], ['arca', 16], ['topeng', 11], ['keris', 7], ['prasasti', 4]];
 
 /* toko: jual = yang dijual ke pemain, beli = jenis barang yang dibeli dari pemain */

@@ -1,13 +1,13 @@
 /* Film pembuka Kebun Diary: kebun Nenek dulu, kebun yang ditinggal, pikap dari kota, dan sampai di rumah.
    Semuanya pakai dunia yang sama dengan permainannya, jadi nggak ada yang perlu diunduh lagi. */
 import * as T from '../vendor/three.module.min.js';
-import { lantai, tinggi } from './kebun-peta.js?v=2';
+import { lantai, tinggi } from './kebun-peta.js?v=3';
 const { min, max, sin, cos, abs, atan2, hypot, PI } = Math, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => max(a, min(b, v)), halus = k => (k = cl(k)) * k * (3 - 2 * k);
 const RUTE = [[27, 0], [12, 0], [0, 0], [-12, -1], [-18.6, -4.4]], PANJANG = RUTE.slice(1).map((p, i) => hypot(p[0] - RUTE[i][0], p[1] - RUTE[i][1])), TOTAL = PANJANG.reduce((a, b) => a + b);
 const diRute = s => { s = cl(s, 0, TOTAL); for (let i = 0; i < PANJANG.length; i++) { if (s <= PANJANG[i] || i === PANJANG.length - 1) { const k = s / PANJANG[i], a = RUTE[i], b = RUTE[i + 1]; return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; } s -= PANJANG[i]; } };
 /* adegan: lama, jam, hujan, tulisan */
 const ADEGAN = [
-  { lama: 6, jam: 16.6, hujan: 0, teks: 'Dulu, kebun Nenek Darmi yang paling subur di Kali Bening.', lampau: 1 },
+  { lama: 6, jam: 16.6, hujan: 0, teks: 'Dulu, kebun Nenek Darmi yang paling subur di Bakumpai.', lampau: 1 },
   { lama: 5, jam: 18.2, hujan: 1, teks: 'Terus Nenek sakit, dan kebunnya nggak ada yang ngurus.' },
   { lama: 7.2, jam: 6.7, hujan: 0, teks: 'Sampai suatu pagi, ada pikap datang dari kota.' },
   { lama: 6.6, jam: 7, hujan: 0, teks: '' }

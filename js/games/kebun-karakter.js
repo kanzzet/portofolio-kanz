@@ -1,8 +1,9 @@
 /* Karakter Kebun Diary: tokoh chibi dari mancing-orang.js ditambah pakaian dan perlengkapan khas tiap orang. */
 import * as T from '../vendor/three.module.min.js';
 import { Orang } from './mancing-orang.js?v=2';
-import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=2';
-import { WARGA, NENEK } from './kebun-warga.js?v=2';
+import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=3';
+import { rapatkan } from './kebun-bentuk.js?v=3';
+import { WARGA, NENEK } from './kebun-warga.js?v=3';
 const { PI } = Math;
 const putar = (w, p, y, z = 0, r = [0, 0, 0], s = [1, 1, 1]) => ({ g: new T.LatheGeometry(p.map(q => new T.Vector2(...q)), 28).toNonIndexed(), w, p: [0, y, z], s, r });
 const cincin = (w, R, r, x, y, z, rot, s = [1, 1, 1], busur = PI * 2) => ({ g: new T.TorusGeometry(R, r, 8, 26, busur).toNonIndexed(), w, p: [x, y, z], r: rot, s });
@@ -67,6 +68,15 @@ const BARU = {
 for (const [id, w] of Object.entries(BARU)) { DATA[id] = w.o; TAMBAH[id] = { k: w.k?.(), b: w.b?.(), kaki: w.kaki }; }
 /* pose diam khas, dipanggil setelah maju() */
 export function posekan(n, id) { const t = BARU[id]?.tangan; if (t) [n.ka, n.ki].forEach((o, i) => { if (t[i]) o.rotation.set(...t[i]); }); }
+/* baju, topi, dan perlengkapan yang nggak bergerak sendiri digabung ke badan, kepala, atau tangannya: gambarnya sama, jumlah gambar per tokoh jauh turun */
+function gabung(n) {
+  const henti = new Set([n.torso, n.kepala, n.ki, n.ka, n.kki, n.kka, n.jr, ...Object.values(n.al || {})]), _m = new T.Matrix4();
+  for (const [akar, induk] of [[n.kepala, n.kepala], [n.badan, n.torso], [n.ki, n.ki], [n.ka, n.ka], [n.kki, n.kki], [n.kka, n.kka]]) {
+    const isi = new Map(), buang = [], jalan = (o, m) => { if (o.isMesh) { const k = o.material.uuid + o.renderOrder; if (!isi.has(k)) isi.set(k, []); isi.get(k).push([o, m.clone()]); if (o !== induk) buang.push(o); } for (const c of o.children) if (!henti.has(c)) { c.updateMatrix(); jalan(c, m.clone().multiply(c.matrix)); } }; jalan(akar, _m.identity()); if (akar !== induk) jalan(induk, _m.identity());
+    const baru = []; for (const d of isi.values()) { const o = d.find(q => q[0] === induk)?.[0] || d[0][0], g = new T.BufferGeometry(), t = d.map(([q, m]) => q.geometry.clone().applyMatrix4(m)); for (const a of ['position', 'normal', 'color']) { const r = new Float32Array(t.reduce((s, q) => s + q.attributes[a].array.length, 0)); let i = 0; for (const q of t) { r.set(q.attributes[a].array, i); i += q.attributes[a].array.length; } g.setAttribute(a, new T.BufferAttribute(r, 3)); } if (o === induk) o.geometry = g; else { const q = new T.Mesh(g, o.material); q.renderOrder = o.renderOrder; baru.push(q); } }
+    for (const o of buang) o.removeFromParent(); for (const q of baru) induk.add(q);
+  }
+}
 export function buat(scene, id) {
   const n = new Orang(scene, DATA[id]), t = TAMBAH[id] || {}; if (t.k?.length) n.kepala.add(tokoh(t.k)); if (t.b?.length) n.badan.add(tokoh(t.b));
   if (id === 'cewek') { /* dua kepang */ const w = '#6a3f28'; n.kepala.add(tokoh([-1, 1].flatMap(s => [[.36, .2, .02, .085], [.385, .08, .05, .08], [.385, -.04, .08, .07], [.375, -.17, .1, .05]].map(([x, y, z, r]) => O(w, s * x, y, z, r, r * .95, r * .9)).concat(O('#ff8aa8', s * .38, -.105, .09, .055, .03, .05))))); }
@@ -76,6 +86,9 @@ export function buat(scene, id) {
   if (t.tongkat) { const g = new T.Group(); g.add(tokoh([Y('#7a4c2c', 0, -.1, .0, .022, .018, .7), kapsul('#8a5a36', .028, .1, 0, .26, .03, [PI / 2, 0, 0])])); g.position.set(.34, .36, .22); n.badan.add(g); }
   if (t.keranjang) { const g = new T.Group(); g.position.set(0, -.36, .04); g.rotation.x = .9; g.add(tokoh([putar('#c99a52', [[0, -.3], [.12, -.3], [.17, -.16], [.175, -.14], [.15, -.14], [.14, -.2], [0, -.2]], 0), putar('#a8743a', [[.158, -.21], [.166, -.2], [.16, -.185]], 0), cincin('#a8743a', .15, .016, 0, -.15, 0, [0, 0, 0], [1, 1, 1], PI), O('#8fcf6a', -.07, -.14, .02, .07), O('#e8402c', .06, -.14, .06, .055), O('#f08a2c', .04, -.14, -.06, .06), O('#6a3f9a', -.03, -.12, .09, .045)])); n.ki.add(g); }
   BARU[id]?.pasang?.(n);
+  gabung(n);
+  /* titik kembar disatukan, dan yang lagi nggak kelihatan nggak ikut dihitung */
+  n.g.traverse(m => { if (m.isMesh) rapatkan(m.geometry); }); n.g.updateMatrixWorld = function (f) { if (this.visible) T.Object3D.prototype.updateMatrixWorld.call(this, f); };
   n.tk = !!t.tongkat; return n;
 }
 export { Sapi, Kucing, pegang };

@@ -1,6 +1,6 @@
-/* Peta Kampung Kali Bening (Kebun Diary): tinggi tanah, jalan, dan letak semua tempat. Tanpa Three.js.
+/* Peta Desa Bakumpai (Kebun Diary): tinggi tanah, jalan, dan letak semua tempat. Tanpa Three.js.
    x ke timur, z ke selatan, air di tinggi 0. Barat sungai: kebun, sawah, hutan, danau. Timur: kampung. Selatan: pantai. */
-import { KOLOM, BARIS } from './kebun-data.js?v=2';
+import { KOLOM, BARIS } from './kebun-data.js?v=3';
 const { min, max, abs, sin, cos, hypot, floor, PI } = Math;
 export const X0 = -96, Z0 = -84, LX = 192, LZ = 168;
 const cl = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -42,7 +42,7 @@ export const RUMAH = [
 ];
 export const TEMPAT = [
   { id: 'kebun', nama: 'Kebunmu', x: -32, z: 1 }, { id: 'toko', nama: 'Toko bibit', ket: 'Bu Tini', x: 19, z: -6.2 }, { id: 'buru', nama: 'Toko berburu', ket: 'Pak Togar', x: -66.4, z: -4.6 }, { id: 'candi', nama: 'Candi terbengkalai', x: -70, z: -60 }, { id: 'tambang', nama: 'Gua tambang', x: 30, z: -46, d: 5 }, { id: 'balai', nama: 'Balai desa', x: 34, z: -9.4 }, { id: 'alun', nama: 'Alun-alun', x: 34, z: 3.4 }, { id: 'klinik', nama: 'Klinik', ket: 'Bu Rina', x: 47, z: -6.4 }, { id: 'pos', nama: 'Pos ronda', ket: 'Pak Tarno', x: 65.6, z: -4.4 },
-  { id: 'warung', nama: 'Warung makan', ket: 'Bu Yati', x: 19, z: 10.8 }, { id: 'bengkel', nama: 'Bengkel besi', ket: 'Pak Marto', x: 37, z: 11 }, { id: 'mushola', nama: 'Mushola', x: 21, z: 27 }, { id: 'sekolah', nama: 'SD Kali Bening', ket: 'Mbak Laras', x: 45, z: 27.2 }, { id: 'lapangan', nama: 'Lapangan', x: 73, z: 28 },
+  { id: 'warung', nama: 'Warung makan', ket: 'Bu Yati', x: 19, z: 10.8 }, { id: 'bengkel', nama: 'Bengkel besi', ket: 'Pak Marto', x: 37, z: 11 }, { id: 'mushola', nama: 'Mushola', x: 21, z: 27 }, { id: 'sekolah', nama: 'SD Bakumpai', ket: 'Mbak Laras', x: 45, z: 27.2 }, { id: 'lapangan', nama: 'Lapangan', x: 73, z: 28 },
   { id: 'ternak', nama: 'Peternakan', ket: 'Mas Dimas', x: 56, z: -32 }, { id: 'pancing', nama: 'Toko pancing', ket: 'Bang Jono', x: 28, z: 45.2 }, { id: 'ikan', nama: 'Jual ikan', ket: 'Bu Marni', x: 38, z: 45.4 }, { id: 'dermaga', nama: 'Dermaga', x: 28, z: 70 }, { id: 'sawah', nama: 'Sawah', ket: 'Pak Slamet', x: -40, z: 34 }, { id: 'danau', nama: 'Danau hutan', x: -56, z: -46 }, { id: 'hutan', nama: 'Hutan utara', x: -22, z: -50 }, { id: 'pantai', nama: 'Pantai', x: 60, z: 56 }
 ];
 const pintu = r => [r.x, r.z + (r.d || 3.6) / 2 + .3];
@@ -60,6 +60,8 @@ const DATAR = [[-34, 0, 26, 17], [44, 14, 42, 46], [-34, 34, 38, 20], [50, -30, 
 /* tempat kayu, batu, dan hasil hutan muncul tiap pagi */
 export const HUTAN = [[-30, -20], [-14, -22], [-34, -30], [-10, -34], [-26, -46], [-16, -54], [-28, -58], [-6, -52], [-40, -54], [-80, -38], [-57, -58], [-50, -64], [-54, -14], [-79, -9], [-79, 8], [-46, -26], [-78, 26], [-76, 42], [6, -62], [30, -56], [44, -50], [68, -50], [80, -24], [-12, 12], [-20.6, 6], [-17, -14], [-38, -16], [-54, 8], [-6, -8], [-21, 13], [20, -16], [23, -36], [37, -40], [67, -18]];
 
+/* pohon di sini boleh ditebang */
+export const diHutan = (x, z) => z < -40 || x < -60 && z < 14 || x < -66 || x < 2 && z < -14;
 export const jarakJalan = (x, z) => { let d = 9; for (const p of JALAN) d = min(d, garis(x, z, p)); return min(d, hypot((x - 34) / 1.35, z - 3.2) - 5.4); };
 export const jarakAir = (x, z) => min(garis(x, z, SUNGAI) + (noise(x * .5, z * .5) - .5) * .7, (hypot((x - DANAU[0]) / DANAU[2], (z - DANAU[1]) / DANAU[3]) - 1) * 10 + (noise(x * .25, z * .25) - .5) * 2);
 export const jarakPantai = (x, z) => 61 + (noise(x * .05 + 7, 3) - .5) * 9 + (noise(x * .2, 9) - .5) * 1.6 - z; /* positif di darat */

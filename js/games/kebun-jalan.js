@@ -1,6 +1,6 @@
 /* Warga Kebun Diary jalan sesuai jadwalnya: cari jalan lewat jalan kampung, masuk rumah dan toko, berhenti kalau disapa.
    Peta jalannya kotak 1 meter, dihitung sekali. Pencariannya dicicil sedikit tiap bingkai, jadi nggak bikin patah-patah. */
-import { X0, Z0, LX, LZ, lantai, bisaInjak, jarakJalan } from './kebun-peta.js?v=2';
+import { X0, Z0, LX, LZ, lantai, bisaInjak, jarakJalan } from './kebun-peta.js?v=3';
 const { hypot, atan2, abs, max, min, round, random } = Math, NX = LX, NZ = LZ, N = NX * NZ;
 const D8 = [[1, 0, 5], [-1, 0, 5], [0, 1, 5], [0, -1, 5], [1, 1, 7], [1, -1, 7], [-1, 1, 7], [-1, -1, 7]];
 export class Jalanan {

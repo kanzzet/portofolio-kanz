@@ -1,9 +1,9 @@
-/* Warga Kampung Kali Bening: jadwal, obrolan, kesukaan, ulang tahun, dan misi. {n} diganti nama pemain.
+/* Warga Desa Bakumpai: jadwal, obrolan, kesukaan, ulang tahun, dan misi. {n} diganti nama pemain.
    jadwal: [jam mulai, 'rumah' atau nama bangunan atau [x, z], arah hadap]. o: resep tokoh (sisanya di kebun-karakter.js).
    ultah: [musim, tanggal]. hati: cerita yang kebuka kalau hatinya sudah sekian, sekali saja. */
 const SEMUA = [
   { id: 'kades', nama: 'Pak Wiryo', kerja: 'Kepala desa', suka: ['semangka', 'padi'], ultah: [0, 9], jadwal: [[6, 'rumah'], [8, 'balai'], [12, [36, 5], .4], [14, 'balai'], [17, 'rumah']], o: { baju: '#b5733a', baju2: '#f2c53d', celana: '#3a3f4a', rambut: '#4a4648', kumis: '#4a4648', topi: 'peci', kacamata: 1 },
-    kenal: ['Kamu {n}, cucunya Bu Darmi? Selamat datang di Kampung Kali Bening.', 'Nenekmu titip kebun ini sama saya. Lama nggak ada yang ngurus, rumputnya udah di mana-mana.', 'Alatnya udah saya taruh di tasmu, sekalian bibit kangkung. Cangkul tanahnya, tanam, terus siram tiap hari.', 'Jaga badan juga. Makan, minum, jangan kerja sampai lewat tengah malam.'],
+    kenal: ['Kamu {n}, cucunya Bu Darmi? Selamat datang di Desa Bakumpai.', 'Nenekmu titip kebun ini sama saya. Lama nggak ada yang ngurus, rumputnya udah di mana-mana.', 'Alatnya udah saya taruh di tasmu, sekalian bibit kangkung. Cangkul tanahnya, tanam, terus siram tiap hari.', 'Jaga badan juga. Makan, minum, jangan kerja sampai lewat tengah malam.'],
     obrol: ['Kampung ini sepi sejak anak mudanya pada ke kota. Seneng ada kamu.', 'Tanggal 14 tiap musim ada Lomba Panen di alun-alun. Bawa hasil terbaikmu.', 'Coba cek papan pesanan di alun-alun. Warga bayarnya lebih mahal.', 'Tanggal 7 itu hari pasar. Isi peti jualanmu, harganya naik seperempat.', 'Jangan kerja sampai lewat tengah malam. Bisa pingsan di kebun.'],
     hati: { 2: { teks: ['{n}, saya lihat kebunmu makin rapi. Nenekmu pasti seneng dengernya.', 'Ini ada dana desa buat petani muda. Pakai yang bener, ya.'], uang: 50000 }, 4: { teks: ['Dulu waktu paceklik, nenekmu bagi-bagi beras ke satu kampung.', 'Sekarang giliran kampung yang bantu kamu. Ambil ini.'], barang: { kayu: 30, batu: 20 } } } },
   { id: 'tini', nama: 'Bu Tini', kerja: 'Toko bibit', suka: ['melati', 'labu'], ultah: [1, 4], jadwal: [[6, 'rumah'], [7, 'toko'], [18, 'rumah']], o: { gaya: 'ibu', baju: '#e0708a', celana: '#7a4a6a', celemek: '#fff3df', topi: 'hijab', kerudung: '#5fae9a' },
@@ -48,8 +48,8 @@ const SEMUA = [
     hati: { 2: { teks: ['Gue nemu ini pas lagi jalan-jalan ke candi. Nggak ngerti gunanya, buat lu aja.'], barang: { koin: 1 } }, 4: { teks: ['Gara-gara lu, gue mulai nanem cabai di belakang rumah. Baru tiga pot.', 'Mbah sampe nangis, cuy. Nih, hasil pertama gue.'], barang: { 'cabai+': 5 } } } },
   { id: 'asep', nama: 'Kang Asep', kerja: 'Anak Pak Haji, tukang gitar', suka: ['singkong', 'kelapa', 'gorengan'], ultah: [3, 9], jadwal: [[7, 'rumah'], [9, [30.2, 7.3], .1], [17.5, 'rumah']],
     kenal: ['Euy, ada tetangga baru! Asep. Mau request lagu apa?', 'Bapak maunya saya jadi guru ngaji. Saya maunya manggung.'],
-    obrol: ['Lagu ini judulnya Kali Bening. Baru ada reff-nya.', 'Kunci C, terus Am. Udah, itu lagu cinta.', 'Sore di alun-alun akustiknya bagus, lho.', 'Warga suka nyumbang gorengan. Lebih berharga dari uang.'],
-    hati: { 2: { teks: ['Ini hasil ngamen kemarin di pasar. Kita bagi dua, biar berkah.'], uang: 25000 }, 4: { teks: ['Lagu Kali Bening udah jadi. Isinya tentang orang yang pulang ke kampung.', 'Iya, itu kamu. Royaltinya segini dulu, ya.'], uang: 75000 } } },
+    obrol: ['Lagu ini judulnya Bakumpai. Baru ada reff-nya.', 'Kunci C, terus Am. Udah, itu lagu cinta.', 'Sore di alun-alun akustiknya bagus, lho.', 'Warga suka nyumbang gorengan. Lebih berharga dari uang.'],
+    hati: { 2: { teks: ['Ini hasil ngamen kemarin di pasar. Kita bagi dua, biar berkah.'], uang: 25000 }, 4: { teks: ['Lagu Bakumpai udah jadi. Isinya tentang orang yang pulang ke kampung.', 'Iya, itu kamu. Royaltinya segini dulu, ya.'], uang: 75000 } } },
   { id: 'yati', nama: 'Bu Yati', kerja: 'Warung makan', suka: ['tomat', 'daging', 'padi'], ultah: [1, 6], jadwal: [[5.5, 'rumah'], [6, 'warung'], [21, 'rumah']],
     kenal: ['Masuk, masuk! Saya Yati, istrinya Marto. Udah makan belum?', 'Kalau laper mampir aja. Kalau masak sendiri di rumah juga bisa, asal ada kayu bakarnya.'],
     obrol: ['Hari ini sayur asemnya enak. Kemarin juga, sih.', 'Masakanmu kalau kebanyakan, saya beli buat dijual lagi.', 'Marto itu galak mukanya doang.', 'Nasi goreng itu butuh padi sama telur. Gampang.'],
@@ -65,7 +65,7 @@ const SEMUA = [
   { id: 'bayu', nama: 'Mas Bayu', kerja: 'Sopir pikap', suka: ['esteh', 'jagung', 'nasi'], ultah: [3, 4], jadwal: [[6, 'rumah'], [9, [60.6, 15], 0], [18, 'rumah']],
     kenal: ['Bayu. Aku yang tiap malem ngambil isi peti di depan rumahmu.', 'Taruh aja hasil kebunmu di situ. Paginya uangnya udah masuk.'],
     obrol: ['Tanggal 7 pasar kota rame. Harganya naik, isi petinya yang banyak.', 'Pikapku umurnya lebih tua dari aku.', 'Jalanan ke kota berlubang semua. Telur sering pecah.', 'Lilis bilang aku lebih sayang mobil. Ya nggak salah juga.'],
-    hati: { 2: { teks: ['Ada orang kota naksir hasil kebunmu. Dia nitip tip.'], uang: 40000 }, 4: { teks: ['Aku bilang ke pasar, ini sayur dari Kali Bening. Sekarang mereka nyariin terus.', 'Kampung kita jadi terkenal gara-gara kamu.'], uang: 110000 } } },
+    hati: { 2: { teks: ['Ada orang kota naksir hasil kebunmu. Dia nitip tip.'], uang: 40000 }, 4: { teks: ['Aku bilang ke pasar, ini sayur dari Bakumpai. Sekarang mereka nyariin terus.', 'Kampung kita jadi terkenal gara-gara kamu.'], uang: 110000 } } },
   { id: 'lilis', nama: 'Teh Lilis', kerja: 'Penjahit', suka: ['bulukelinci', 'melati', 'pisang'], ultah: [1, 2], jadwal: [[6, 'rumah'], [19.5, 'rumah']],
     kenal: ['Aduh, tasmu kecil amat! Aku Lilis, penjahit di sini.', 'Bawain bahannya, nanti aku gedein. Buat yang pertama cukup bulu kelinci.'],
     obrol: ['Kulit rusa itu kuat banget buat tas.', 'Baju Pak Wiryo aku yang jahit. Kancingnya sering copot, perutnya maju.', 'Benang merahku ilang satu. Pasti Rocky.', 'Bayu pulangnya malem terus. Aku nunggu sambil jahit.'],
@@ -114,7 +114,7 @@ const SEMUA = [
 SEMUA.at(-1).o = { gaya: 'ibu', topi: 'hijab', kerudung: '#e2a93b', baju: '#4a8f94', celana: '#2f6a72', kacamata: 1, besar: .92 };
 export const WARGA = SEMUA.slice(0, -1), NENEK = SEMUA.at(-1);
 export const PEMESAN = ['kades', 'marto', 'dimas', 'laras', 'karso', 'udin', 'yati', 'slamet', 'inah', 'rina', 'tarno', 'dewi', 'mahmud', 'lilis', 'wulan'];
-export const SURAT = ['Buat {n}, cucu Nenek.', 'Kaki Nenek udah nggak kuat lagi, jadi Nenek tinggal dulu di kota sama tantemu.', 'Tapi tiap malam Nenek kepikiran kebun di Kali Bening. Rumputnya pasti udah tinggi.', 'Kalau kamu lagi capek sama kota, pulanglah ke sana. Rumahnya kecil, tapi pintunya selalu kebuka.', 'Rocky juga nungguin. Dia suka dielus. Peluk, Nenek Darmi.'];
+export const SURAT = ['Buat {n}, cucu Nenek.', 'Kaki Nenek udah nggak kuat lagi, jadi Nenek tinggal dulu di kota sama tantemu.', 'Tapi tiap malam Nenek kepikiran kebun di Bakumpai. Rumputnya pasti udah tinggi.', 'Kalau kamu lagi capek sama kota, pulanglah ke sana. Rumahnya kecil, tapi pintunya selalu kebuka.', 'Rocky juga nungguin. Dia suka dielus. Peluk, Nenek Darmi.'];
 
 /* misi berurutan. c dan n: hitungan di S.c. cek(S, b): b punya punya(k). ke: id warga, atau nama tempat di TITIK (kebun.js) */
 export const MISI = [

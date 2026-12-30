@@ -24,7 +24,7 @@ window.addEventListener('hashchange', scores);
 scores();
 
 const GAMES = {
-  kebun: { load: () => import('./kebun.js?v=2'), msg: 'Nyiram bibit dulu...' },
+  kebun: { load: () => import('./kebun.js?v=3'), msg: 'Nyiram bibit dulu...' },
   mancing: { load: () => import('./mancing.js?v=5'), msg: 'Menyiapkan umpan...' },
   sepeda: { load: () => import('./sepeda.js?v=2'), msg: 'Memompa ban...' },
   debat: { load: () => import('./debat.js?v=3'), msg: 'Menyiapkan podium...' },

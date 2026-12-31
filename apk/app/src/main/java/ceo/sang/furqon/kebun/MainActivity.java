@@ -26,6 +26,8 @@ public class MainActivity extends Activity {
     /** Alamat bohongan buat isi APK. Jangan diganti: simpanan pemain nempel ke alamat ini. */
     private static final String RUMAH = "kebun.local";
     private WebView web;
+    /** Tinggi keyboard yang terakhir dikabarkan ke halaman. */
+    private int papan;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override protected void onCreate(Bundle b) {
@@ -53,8 +55,11 @@ public class MainActivity extends Activity {
         /* bar jam dan baterai kadang nongol lagi sendiri (HP baru nyala, habis ngetik): sembunyikan ulang */
         if (Build.VERSION.SDK_INT >= 30) web.setOnApplyWindowInsetsListener((v, i) -> {
             if (i.isVisible(WindowInsets.Type.statusBars()) || i.isVisible(WindowInsets.Type.navigationBars())) v.postDelayed(this::penuh, 400);
+            int k = Math.round(i.getInsets(WindowInsets.Type.ime()).bottom / getResources().getDisplayMetrics().density);
+            if (k != papan && web != null) { papan = k; web.evaluateJavascript("window.papan&&papan(" + k + ")", null); }
             return v.onApplyWindowInsets(i);
         });
+        else getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         web.loadUrl("https://" + RUMAH + "/index.html");
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::kembali);
     }

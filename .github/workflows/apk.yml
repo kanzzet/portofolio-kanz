@@ -1,0 +1,33 @@
+# Merakit APK Kebun Diary dan menaruhnya di Releases tiap gamenya berubah di main.
+name: APK Kebun Diary
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apk/**', 'js/games/kebun*', 'css/kebun.css', 'assets/audio/kebun/**', 'assets/images/games/kebun-ikon.webp', '.github/workflows/apk.yml']
+permissions: { contents: write }
+concurrency: { group: apk }
+jobs:
+  rakit:
+    runs-on: ubuntu-latest
+    env: { KUNCI_APK: '${{ secrets.KUNCI_APK }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Cek kunci tanda tangan
+        id: kunci
+        run: |
+          if [ -z "$KUNCI_APK" ]; then echo "::warning::Secret KUNCI_APK belum diisi, jadi APK belum dirakit."; exit 0; fi
+          sandi="${KUNCI_APK%%|*}"; echo "::add-mask::$sandi"; printf '%s' "${KUNCI_APK#*|}" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/kebun.p12"
+          { echo "SANDI=$sandi"; echo "KUNCI=$RUNNER_TEMP/kebun.p12"; echo "NOMOR=$(git rev-list --count HEAD)"; } >> "$GITHUB_ENV"; echo "ada=1" >> "$GITHUB_OUTPUT"
+      - if: steps.kunci.outputs.ada
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - if: steps.kunci.outputs.ada
+        uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - if: steps.kunci.outputs.ada
+        run: gradle -p apk --no-daemon assembleRelease && cp apk/app/build/outputs/apk/release/app-release.apk KebunDiary.apk
+      - if: steps.kunci.outputs.ada
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release view "kebun-v$NOMOR" >/dev/null 2>&1 && gh release upload "kebun-v$NOMOR" KebunDiary.apk --clobber || gh release create "kebun-v$NOMOR" KebunDiary.apk --target "$GITHUB_SHA" --title "Kebun Diary 1.$NOMOR" --notes "Download KebunDiary.apk, terus pasang di atas versi lama. Progres nggak hilang."

@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+def nomor = (System.getenv('NOMOR') ?: '1') as int
+android {
+    namespace 'ceo.sang.furqon.kebun'
+    compileSdk 35
+    defaultConfig { applicationId 'ceo.sang.furqon.kebun'; minSdk 24; targetSdk 35; versionCode nomor; versionName "1.$nomor" }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    /* kuncinya nggak pernah ada di repo: diambil dari berkas di luar */
+    signingConfigs { rilis { if (System.getenv('KUNCI')) { storeFile file(System.getenv('KUNCI')); storePassword System.getenv('SANDI'); keyAlias 'kebun'; keyPassword System.getenv('SANDI') } } }
+    buildTypes { release { minifyEnabled false; if (System.getenv('KUNCI')) signingConfig signingConfigs.rilis } }
+    /* lagu dan gambar sudah padat, biar langsung dialirkan */
+    androidResources { noCompress 'mp3', 'webp', 'woff2' }
+    dependenciesInfo { includeInApk = false }
+}
+tasks.register('kumpul', Exec) { commandLine 'node', "$rootDir/kumpul.mjs", "$projectDir/src/main/assets" }
+preBuild.dependsOn 'kumpul'

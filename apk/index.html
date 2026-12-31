@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Kebun Diary</title>
+  <link rel="stylesheet" href="font/font.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>html, body { height: 100%; margin: 0; overflow: hidden; background: #22351f; } .app { display: none; } #stage, #stage-load { background: #22351f; } #stage-load { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; color: #fff6e0; font: 700 17px/1.45 "Plus Jakarta Sans", sans-serif; } #stage-load[hidden] { display: none; }</style>
+</head>
+<body>
+<div class="app"></div>
+<div id="stage" hidden><div id="stage-inner"><div id="box-kebun"><div id="kebun-box"></div></div><p id="stage-load" role="status">Nyiram bibit dulu...</p></div></div>
+<script>
+/* mesin web bawaan HP yang kelewat lama nggak bisa baca kode gamenya */
+window.lama = setTimeout(function () { document.getElementById('stage').hidden = false; document.getElementById('stage-load').textContent = 'Game gagal dibuka. Perbarui "Android System WebView" sama "Chrome" di Play Store, terus coba lagi.'; }, 25000);
+</script>
+<script type="module">
+import { openStage } from './js/games/stage.js';
+const hp = window.HP, $ = id => document.getElementById(id); let game = null;
+/* layar penuh dan arah layar sudah diurus aplikasinya */
+$('stage').requestFullscreen = undefined; $('stage').webkitRequestFullscreen = undefined;
+/* tombol kembali di HP: sama dengan Esc. di layar depan berarti keluar */
+window.kembali = () => { if (!game || !$('kb-menu').hidden && $('kb-tanya').hidden) { hp?.keluar(); return; } window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' })); };
+openStage({ layout: (w, h) => game?.handlers.layout(w, h), leaveFull() {}, close() { game?.handlers.close(); hp?.keluar(); } });
+const [m] = await Promise.all([import('./js/games/kebun.js'), document.fonts.load('20px "Dela Gothic One"'), document.fonts.load('700 16px "Plus Jakarta Sans"')]);
+m.open(); game = m; clearTimeout(window.lama); window.dispatchEvent(new Event('resize')); $('stage-load').hidden = true;
+</script>
+</body>
+</html>

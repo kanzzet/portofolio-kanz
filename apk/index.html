@@ -21,7 +21,7 @@ const hp = window.HP, $ = id => document.getElementById(id); let game = null;
 /* layar penuh dan arah layar sudah diurus aplikasinya */
 $('stage').requestFullscreen = undefined; $('stage').webkitRequestFullscreen = undefined;
 /* tombol kembali di HP: sama dengan Esc. di layar depan berarti keluar */
-window.kembali = () => { if (!game || !$('kb-menu').hidden && $('kb-tanya').hidden) { hp?.keluar(); return; } window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' })); };
+window.kembali = () => { if (!game || !$('kb-menu').hidden && $('kb-tanya').hidden) { hp?.keluar(); return; } if (!$('kb-nama').hidden) { location.reload(); return; } window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' })); };
 openStage({ layout: (w, h) => game?.handlers.layout(w, h), leaveFull() {}, close() { game?.handlers.close(); hp?.keluar(); } });
 const [m] = await Promise.all([import('./js/games/kebun.js'), document.fonts.load('20px "Dela Gothic One"'), document.fonts.load('700 16px "Plus Jakarta Sans"')]);
 m.open(); game = m; clearTimeout(window.lama); window.dispatchEvent(new Event('resize')); $('stage-load').hidden = true;

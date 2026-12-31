@@ -26,7 +26,7 @@ import { Intro } from './kebun-intro.js?v=2';
 import { goFull } from './stage.js';
 
 const wadah = document.getElementById('kebun-box'); wadah.innerHTML = LAYAR;
-await new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/kebun.css?v=3'; l.onload = l.onerror = r; document.head.append(l); });
+await new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/kebun.css?v=4'; l.onload = l.onerror = r; document.head.append(l); });
 const $ = id => document.getElementById('kb-' + id), { min, max, abs, sin, cos, hypot, atan2, PI, random, round, floor } = Math, lerp = (a, b, k) => a + (b - a) * k;
 const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* mode privat */ } };
 const getar = p => { try { navigator.vibrate?.(p); } catch { /* tidak didukung */ } }, acak = d => d[floor(random() * d.length)], kgT = k => k < 1 ? round(k * 1000) + ' gram' : k.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' kg';

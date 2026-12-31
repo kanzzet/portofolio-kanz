@@ -8,7 +8,7 @@ const tunggu = async (e, s = 60) => { const t = Date.now(); while (!await js(e))
 const ketuk = async q => { const [x, y] = await js(`(()=>{const r=document.querySelector('${q}').getBoundingClientRect(),d=devicePixelRatio;return [Math.round((r.x+r.width/2)*d),Math.round((r.y+r.height/2)*d)]})()`); sh(`shell input tap ${x} ${y}`); console.log('KETUK', q, x, y); await tidur(2); };
 const buka = `['menu','jeda','setel','panel','nama','tanya'].filter(i=>!document.getElementById('kb-'+i).hidden).join()`, siap = `!!document.querySelector('#kb-mulai')&&!document.querySelector('#kb-mulai').disabled&&!/Menyiapkan/.test(document.querySelector('#kb-mulai').textContent)`;
 try {
-  sh('shell cmd connectivity airplane-mode enable'); sh('logcat -c'); sh(`shell am start -W -n ${P}/.MainActivity`); await sambung(); console.log('HASIL siap', await tunggu(siap, 90)); await tidur(4); foto('1-menu');
+  sh('shell cmd connectivity airplane-mode enable'); sh('shell settings put secure immersive_mode_confirmations confirmed'); sh('logcat -c'); sh(`shell am start -W -n ${P}/.MainActivity`); await sambung(); console.log('HASIL siap', await tunggu(siap, 90)); await tidur(15); foto('1-menu');
   await cek('layar', `[innerWidth,innerHeight,devicePixelRatio,navigator.userAgent.match(/Chrome.[0-9]+/)[0],navigator.onLine,[...document.fonts].map(f=>f.status).join()]`);
   await ketuk('#kb-mulai'); await cek('sesudah mulai', buka); await ketuk('#kb-nama-oke'); foto('2-intro'); await cek('sesudah nama', buka);
   await js(`import('https://kebun.local/js/games/kebun.js').then(m=>{m.uji.film?.habis();return 1})`); await tidur(2); await js(`(()=>{for(let i=0;i<60;i++)document.getElementById('kb-obrol').click();return 1})()`); await tidur(4); foto('3-main');

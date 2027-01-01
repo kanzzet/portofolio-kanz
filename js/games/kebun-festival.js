@@ -1,11 +1,11 @@
 /* Festival Kebun Diary, satu tiap musim di tanggal 10: lomba mancing di dermaga, pasar malam dan 17 Agustusan di lapangan, layangan di pantai.
    Panggungnya dipasang pagi hari, dicopot besoknya. Bisa didatengin sendiri atau bareng pacar dan pasangan. */
 import * as T from '../vendor/three.module.min.js';
-import { K, B, C, rakit, bentukDari, KAYU2 } from './kebun-bentuk.js?v=11';
-import { tinggi, lantai } from './kebun-peta.js?v=11';
-import { rp } from './kebun-data.js?v=11';
-import { pegang } from './kebun-karakter.js?v=11';
-import * as Q from './kebun-sim.js?v=11';
+import { K, B, C, rakit, bentukDari, KAYU2 } from './kebun-bentuk.js?v=12';
+import { tinggi, lantai } from './kebun-peta.js?v=12';
+import { rp } from './kebun-data.js?v=12';
+import { pegang } from './kebun-karakter.js?v=12';
+import * as Q from './kebun-sim.js?v=12';
 const { min, max, sin, cos, abs, atan2, hypot, PI, random, round, floor } = Math, TAU = PI * 2, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => max(a, min(b, v)), halus = k => (k = cl(k)) * k * (3 - 2 * k), acak = d => d[floor(random() * d.length)];
 /* x, z, r: wilayahnya. tuju: tempat munculnya kalau diajak bareng. spot: tempat warga nonton [x, z, arah] */
 const baris = (x0, x1, n, z, a) => Array.from({ length: n }, (_, i) => [x0 + (x1 - x0) * i / (n - 1), z + (i % 2) * .55, a]);

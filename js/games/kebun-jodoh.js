@@ -21,7 +21,8 @@ export const WARGA_BARU = [
     hati: { 2: { teks: ['Kak, ini hasil latihan motongku. Panjangnya beda-beda, tapi bisa buat kayu bakar.'], barang: { kayu: 15 } }, 4: { teks: ['Kakak orang pertama yang percaya kursiku bisa jadi.', 'Ini uang dari kursi pertama yang laku. Separuhnya buat Kakak.'], uang: 45000 } } },
   { id: 'nadia', nama: 'Mbak Nadia', kerja: 'Barista kedai kopi', suka: ['susu', 'madu', 'melati'], ultah: [0, 7], jadwal: [[6, 'rumah'], [7, 'kedai'], [21, 'rumah']],
     kenal: ['Selamat dateng! Aku Nadia. Kopi, teh, atau curhat?', 'Semuanya ada. Yang terakhir gratis.', 'Yang nuang air itu Mira, adikku. Lagi belajar, jadi maklum ya kalau tumpah.'],
-    obrol: ['Aku bisa nebak orang dari kopinya. Kamu tipe yang lupa minum sampai dingin.', 'Dulu aku kerja di kafe kota. Kopinya enak, tapi nggak ada yang kenal namaku.', 'Dari jendela kedai kelihatan laut. Sewanya murah, lagi.', 'Kalau kamu dateng, aku jadi semangat ngelap meja. Eh, maksudnya... ya gitu.'],
+    obrol: ['Aku bisa nebak orang dari kopinya. Kamu tipe yang lupa minum sampai dingin.', 'Dulu aku kerja di kafe kota. Kopinya enak, tapi nggak ada yang kenal namaku.', 'Dari jendela kedai kelihatan laut. Sewanya murah, lagi.', 'Mira udah bisa bikin kopi susu sendiri. Korbannya baru dua gelas.'],
+    goda: ['Kalau kamu dateng, aku jadi semangat ngelap meja. Eh, maksudnya... ya gitu.'],
     hati: { 2: { teks: ['Ini racikan baru. Kamu jadi orang pertama yang nyobain, ya!', 'Jujur aja. Tapi jujurnya yang lembut.'], barang: { kopi: 3 } }, 4: { teks: ['Waktu buka kedai ini, sebulan pertama pelangganku cuma Mira sama kucing.', 'Terus kamu dateng, duduk, terus balik lagi besoknya. Kamu nggak tau itu berarti banget.'], barang: { kopi: 3 }, uang: 50000 } } },
   { id: 'mira', nama: 'Mbak Mira', kerja: 'Adiknya Mbak Nadia, belajar jaga kedai', kerja2: 'Barista kedai kopi', suka: ['pisang', 'mangga', 'esteh'], ultah: [2, 5], jadwal: [[6, 'rumah'], [7, 'kedai'], [21, 'rumah']],
     kenal: ['Hai! Aku Mira. Ini pertama kalinya aku nggak numpahin kopi di depan pelanggan baru.', 'Kak Nadia lagi ngajarin aku bikin gambar hati di busanya. Jadinya kentang terus.'],
@@ -30,7 +31,8 @@ export const WARGA_BARU = [
     hati: { 2: { teks: ['Ini es teh kebanyakan es. Salahku. Tapi seger!'], barang: { esteh: 3 } }, 4: { teks: ['Dulu aku ikut Kak Nadia ke sini karena nggak tau mau ke mana.', 'Sekarang aku tau. Ya di sini. Ini tabungan tip-ku, buat kamu jajan.'], uang: 45000 } } },
   { id: 'misa', nama: 'Mbak Misa', kerja: 'Penjaga perpustakaan', suka: ['melati', 'topeng', 'madu'], ultah: [3, 10], jadwal: [[7, 'rumah'], [8, 'perpus'], [17, [37.4, -2.6], .2], [19, 'rumah']],
     kenal: ['Selamat datang di perpustakaan. Aku Misa.', 'Banyak yang takut duluan lihat bajuku. Padahal yang galak di sini cuma denda telat balikin buku.', 'Denda itu juga nggak pernah kutagih, sih.', 'Yang lagi nyari kacamata itu Pak Hadi. Kacamatanya di kepalanya.'],
-    obrol: ['Ada buku yang nyebut candi itu dibangun buat nunggu seseorang. Halaman berikutnya sobek.', 'Nyari buku, atau nyari aku? Dua-duanya ada di sini, kok.', 'Denda telat balikin buku: nemenin aku ngobrol sepuluh menit. Khusus kamu.', 'Semalam aku mimpi jalan di dalam candi. Ada kucing yang nunjukin jalan. Mirip Rocky.'],
+    obrol: ['Ada buku yang nyebut candi itu dibangun buat nunggu seseorang. Halaman berikutnya sobek.', 'Buku soal candi ada di rak paling pojok. Yang debunya paling tebal.', 'Kemarin aku bacain cerita hantu ke anak-anak. Yang nggak berani pulang malah Pak Hadi.', 'Semalam aku mimpi jalan di dalam candi. Ada kucing yang nunjukin jalan. Mirip Rocky.'],
+    goda: ['Nyari buku, atau nyari aku? Dua-duanya ada di sini, kok.', 'Denda telat balikin buku: nemenin aku ngobrol sepuluh menit. Khusus kamu.'],
     hati: { 2: { teks: ['Aku nemu ini keselip di buku lama. Kayaknya lebih cocok sama kamu.'], barang: { koin: 2 } }, 4: { teks: ['Orang kota bilang aku aneh. Di sini, anak-anak minta dibacain cerita hantu tiap Jumat.', 'Aku belum pernah ngerasa secocok ini sama suatu tempat. Makasih udah mau dengerin.'], barang: { madu: 3 }, uang: 40000 } } },
   { id: 'hadi', nama: 'Pak Hadi', kerja: 'Bantu-bantu di perpustakaan', kerja2: 'Penjaga perpustakaan', suka: ['jamu', 'kopi', 'kacang'], ultah: [0, 11], jadwal: [[6.5, 'rumah'], [8, 'perpus'], [17, 'rumah']],
     kenal: ['Saya Hadi. Atau... iya, Hadi.', 'Dulu saya jaga perpustakaan kabupaten. Sekarang nemenin Misa nyusun buku.', 'Kamu siapa tadi? Oh, belum bilang, ya.'],
@@ -87,6 +89,8 @@ export const SAMBUT = {
 export const MENU_MALAM = ['nasi, ikan bakar, sama sayur asem', 'nasi, ayam goreng, sama tumis kangkung', 'nasi, tempe, sama sayur bening', 'nasi, pepes ikan, sama lalapan', 'nasi, telur balado, sama urap'];
 export const TUGAS = { semua: ['Bantu semuanya', 'Panen dikit, ngasih makan ternak, terus nyiram seharian'], siram: ['Fokus nyiram', 'Nyiramnya hampir dua kali lebih cepat'], panen: ['Panenin kebun', 'Yang matang dipanen semua tiap pagi, terus nyiram pelan-pelan'], ternak: ['Ngurus ternak', 'Dikasih makan, dielus, hasilnya ditaruh di peti rumah, terus nyiram pelan-pelan'] };
 export const bolehJodoh = (S, id) => (JODOH[S.badan] || []).includes(id);
+/* obrolan harian. goda: godaan, cuma buat pemain yang bisa jadian sama dia dan belum punya siapa-siapa */
+export const obrolan = (S, w) => w.goda && bolehJodoh(S, w.id) && !S.pacar && !S.nikah ? [...w.obrol, ...w.goda] : w.obrol;
 /* kerjaan warga sekarang. yang nikah sama pemain kerja di kebun, penggantinya naik jabatan */
 export const diganti = (S, id) => !!S.nikah && GANTI[S.nikah.id] === id;
 export const kerjaKini = (S, w) => S.nikah?.id === w.id ? `${JODOH.cowok.includes(w.id) ? 'Istrimu' : 'Suamimu'}, bantu di kebun` : diganti(S, w.id) ? w.kerja2 : w.kerja;

@@ -2,33 +2,33 @@
    Data di kebun-data.js, aturan di kebun-sim.js, peta di kebun-peta.js, dunia 3D di kebun-dunia.js, ruangan di kebun-ruang.js,
    warga di kebun-warga.js dan kebun-jalan.js, mancing di kebun-pancing.js, halaman tas dan toko di kebun-ui.js. */
 import * as T from '../vendor/three.module.min.js';
-import { KOLOM, BARIS, MUSIM, ALAT, BURU, TOKO, HOT, TAS, barang, nama, rp } from './kebun-data.js?v=11';
-import * as Q from './kebun-sim.js?v=11';
-import { X0, Z0, LX, LZ, KX, KZ, tinggi, lantai, papan, bisaInjak, jarakAir, pusatPetak, SUNGAI, DANAU, SUMUR, PETI, PAPAN, BURUAN, HUTAN, HALAMAN, RUMAH, TEMPAT, DERMAGA } from './kebun-peta.js?v=11';
-import { bangunDunia } from './kebun-dunia.js?v=11';
-import { buat, posekan, Sapi, Kucing, pegang } from './kebun-karakter.js?v=11';
-import { lepasHewan } from './kebun-hewan.js?v=11';
+import { KOLOM, BARIS, MUSIM, ALAT, BURU, TOKO, HOT, TAS, barang, nama, rp } from './kebun-data.js?v=12';
+import * as Q from './kebun-sim.js?v=12';
+import { X0, Z0, LX, LZ, KX, KZ, tinggi, lantai, papan, bisaInjak, jarakAir, pusatPetak, SUNGAI, DANAU, SUMUR, PETI, PAPAN, BURUAN, HUTAN, HALAMAN, RUMAH, TEMPAT, DERMAGA } from './kebun-peta.js?v=12';
+import { bangunDunia } from './kebun-dunia.js?v=12';
+import { buat, posekan, Sapi, Kucing, pegang } from './kebun-karakter.js?v=12';
+import { lepasHewan } from './kebun-hewan.js?v=12';
 import { Hewan, lepasBahan, satu, bahan } from './mancing-orang.js?v=3';
-import { SATWA } from './kebun-satwa.js?v=11';
-import { Ladang } from './kebun-tanaman.js?v=11';
-import { Kolam, Tunggu, Lawan, JAUH, tumbuh, harga as hargaIkan, cl } from './kebun-pancing.js?v=11';
-import { PER_ID as IKAN_ID, ZONA } from './kebun-ikan.js?v=11';
+import { SATWA } from './kebun-satwa.js?v=12';
+import { Ladang } from './kebun-tanaman.js?v=12';
+import { Kolam, Tunggu, Lawan, JAUH, tumbuh, harga as hargaIkan, cl } from './kebun-pancing.js?v=12';
+import { PER_ID as IKAN_ID, ZONA } from './kebun-ikan.js?v=12';
 import { lukis } from './mancing-gambar.js?v=2';
-import { suara } from './kebun-suara.js?v=11';
-import { WARGA, NENEK, PEMESAN, SURAT, MISI } from './kebun-warga.js?v=11';
-import { Jalanan, Warga } from './kebun-jalan.js?v=11';
-import { Ruang, RUANG, DALAM, hidangan } from './kebun-ruang.js?v=11';
-import { LAYAR } from './kebun-layar.js?v=11';
-import { Halaman, ikon, kotak, el, hatiBaris } from './kebun-ui.js?v=11';
-import { RuangBatu } from './kebun-gua.js?v=11';
-import { ayunkan, tenteng, arahkanJoran, punyaGaya, PUKUL } from './kebun-gerak.js?v=11';
-import { Intro } from './kebun-intro.js?v=11';
-import { Nikahan } from './kebun-nikah.js?v=11';
-import { CERITA, DIBANTU, JODOH, bolehJodoh, diganti, kerjaKini, penjaga, SAMBUT, MENU_MALAM } from './kebun-jodoh.js?v=11';
-import { PACAR, KENCAN } from './kebun-kencan.js?v=11';
-import { Potret, rasaDari } from './kebun-potret.js?v=11';
-import { Festival, FESTA, KATA as KATA_FESTA } from './kebun-festival.js?v=11';
-import { Hias, BARANGKU, rumahDari, ruangRumah, titikLega, jarakPakai, KOMENTAR, KATA_NENEK, lepasPerabot } from './kebun-perabot.js?v=11';
+import { suara } from './kebun-suara.js?v=12';
+import { WARGA, NENEK, PEMESAN, SURAT, MISI } from './kebun-warga.js?v=12';
+import { Jalanan, Warga } from './kebun-jalan.js?v=12';
+import { Ruang, RUANG, DALAM, hidangan } from './kebun-ruang.js?v=12';
+import { LAYAR } from './kebun-layar.js?v=12';
+import { Halaman, ikon, kotak, el, hatiBaris } from './kebun-ui.js?v=12';
+import { RuangBatu } from './kebun-gua.js?v=12';
+import { ayunkan, tenteng, arahkanJoran, punyaGaya, PUKUL } from './kebun-gerak.js?v=12';
+import { Intro } from './kebun-intro.js?v=12';
+import { Nikahan } from './kebun-nikah.js?v=12';
+import { CERITA, DIBANTU, JODOH, bolehJodoh, obrolan, diganti, kerjaKini, penjaga, SAMBUT, MENU_MALAM } from './kebun-jodoh.js?v=12';
+import { PACAR, KENCAN } from './kebun-kencan.js?v=12';
+import { Potret, rasaDari } from './kebun-potret.js?v=12';
+import { Festival, FESTA, KATA as KATA_FESTA } from './kebun-festival.js?v=12';
+import { Hias, BARANGKU, rumahDari, ruangRumah, titikLega, jarakPakai, KOMENTAR, KATA_NENEK, lepasPerabot } from './kebun-perabot.js?v=12';
 import { goFull } from './stage.js';
 
 const wadah = document.getElementById('kebun-box'); wadah.innerHTML = LAYAR;
@@ -365,9 +365,9 @@ function ngobrol(n) {
   /* cerita khusus buat yang bisa dinikahi */
   const q = CERITA[n.id], tahap = !q || S.nikah || !bolehJodoh(S, n.id) ? '' : !S.pacar && h >= 3 ? 'dekat' : S.pacar === n.id && S.mesra >= Q.MESRA / 2 ? 'sayang' : ''; if (tahap && !S.cinta[n.id]?.[tahap]) { bicara(n.nama, q[tahap], () => { (S.cinta[n.id] ||= {})[tahap] = 1; Q.sayangi(S, n.id, 30); hatiTerbang(n); suara.dapat(1); if (tahap === 'dekat') kabar('Kayaknya dia suka kamu. Lihat halaman Jodoh di jurnal.'); simpan(); }, n, { dasar: 'malu' }); return; }
   if (n.polos && S.nikah.bekal !== S.hari && Q.muat(S, q.bekal)) { S.nikah.bekal = S.hari; Q.tambah(S, q.bekal, 1); suara.dapat(0); segarHot(); simpan(); bicara(n.nama, [`Ini ${nama(q.bekal).toLowerCase()} buat kamu. Jangan lupa istirahat, ya.`], null, n, { rasa: 'senang', opsi: 1 }); return; }
-  let naik = 0; if (S.sapa[n.id] !== S.hari) { const dulu = poin(n.id); S.sapa[n.id] = S.hari; Q.sayangi(S, n.id, 20); naik = poin(n.id) - dulu; simpan(); } if (!dalam) n.arah = atan2(p.x - n.x, p.z - n.z); let t; for (let i = 0; i < 6 && (!t || t === n.kata); i++) t = ultah(w) && S.kado[n.id] !== S.hari ? 'Hari ini aku ulang tahun, lho.' : n.id === 'karso' && random() < .5 ? (S.besok ? 'Lututku ngilu. Besok hujan, nih.' : 'Langitnya bersih. Besok cerah.') : acak(n.polos ? q.rumah : S.pacar === n.id ? PACAR[n.id].pacar : diganti(S, n.id) ? w.obrol2 : w.obrol); n.kata = t; bicara(n.nama, [t], null, n, { naik, opsi: 1, dasar: S.pacar === n.id ? PACAR[n.id].rasa : '' });
+  let naik = 0; if (S.sapa[n.id] !== S.hari) { const dulu = poin(n.id); S.sapa[n.id] = S.hari; Q.sayangi(S, n.id, 20); naik = poin(n.id) - dulu; simpan(); } if (!dalam) n.arah = atan2(p.x - n.x, p.z - n.z); let t; for (let i = 0; i < 6 && (!t || t === n.kata); i++) t = ultah(w) && S.kado[n.id] !== S.hari ? 'Hari ini aku ulang tahun, lho.' : n.id === 'karso' && random() < .5 ? (S.besok ? 'Lututku ngilu. Besok hujan, nih.' : 'Langitnya bersih. Besok cerah.') : acak(n.polos ? q.rumah : S.pacar === n.id ? PACAR[n.id].pacar : diganti(S, n.id) ? w.obrol2 : obrolan(S, w)); n.kata = t; bicara(n.nama, [t], null, n, { naik, opsi: 1, dasar: S.pacar === n.id ? PACAR[n.id].rasa : '' });
 }
-function kasih(n, k) { const u = ultah(n.w), dulu = poin(n.id), r = Q.kasihKado(S, n.w, k, u); if (!r) return; const d = k.replace('+', '').replace(/^(ikan|bakar):.*/, 'ikan'); if (r === 'suka') { const s = n.w.suka.includes(d) ? d : k.replace('+', ''); if (n.w.suka.includes(s) && !(S.tau[n.id] ||= []).includes(s)) S.tau[n.id].push(s); } suara.dapat(r === 'suka' ? 1 : 0); const [x, z, s] = dalam ? [n.dx, n.dz, 0] : [n.x, n.z, 1]; if (s) for (let i = 0; i < (r === 'suka' ? 14 : 5); i++) dunia.percik(x, lantai(x, z) + 1.6, z, 1, .8, '#ff7d9a', -.5, .22); segarHot(); cekMisi(); simpan(); bicara(n.nama, [u ? 'Kamu inget ulang tahunku! Makasih banyak, {n}!' : { suka: acak(['Wah, ini kesukaanku! Makasih, {n}!', 'Kok tau sih aku suka ini?']), biasa: acak(['Makasih, ya.', 'Repot-repot segala. Makasih.']), aneh: 'Oh... makasih, ya. Hehe.' }[r]], null, n, { rasa: u ? 'malu' : { suka: 'senang', biasa: 'biasa', aneh: 'kaget' }[r], naik: poin(n.id) - dulu, opsi: 1 }); }
+function kasih(n, k) { const u = ultah(n.w), dulu = poin(n.id), r = Q.kasihKado(S, n.w, k, u); if (!r) return; const d = k.replace('+', '').replace(/^(ikan|bakar):.*/, 'ikan'); if (r === 'suka') { const s = n.w.suka.includes(d) ? d : k.replace('+', ''); if (n.w.suka.includes(s) && !(S.tau[n.id] ||= []).includes(s)) S.tau[n.id].push(s); } suara.dapat(r === 'suka' ? 1 : 0); const [x, z, s] = dalam ? [n.dx, n.dz, 0] : [n.x, n.z, 1]; if (s) for (let i = 0; i < (r === 'suka' ? 14 : 5); i++) dunia.percik(x, lantai(x, z) + 1.6, z, 1, .8, '#ff7d9a', -.5, .22); segarHot(); cekMisi(); simpan(); bicara(n.nama, [u ? 'Kamu inget ulang tahunku! Makasih banyak, {n}!' : { suka: acak(['Wah, ini kesukaanku! Makasih, {n}!', 'Kok tau sih aku suka ini?']), biasa: acak(['Makasih, ya.', 'Repot-repot segala. Makasih.']), aneh: 'Oh... makasih, ya. Hehe.' }[r]], null, n, { rasa: u ? bolehJodoh(S, n.id) ? 'malu' : 'senang' : { suka: 'senang', biasa: 'biasa', aneh: 'kaget' }[r], naik: poin(n.id) - dulu, opsi: 1 }); }
 /* o.rasa: muka tokohnya, kosong berarti ditebak dari kalimatnya. o.dasar: muka kalau tebakannya biasa. o.naik: hati yang barusan nambah. o.opsi: di akhir ada pilihan */
 function bicara(nm, kalimat, sesudah, n, o = {}) { $('merah').style.opacity = 0; merahT = 0; obrol = { kalimat: kalimat.map(isiNama), i: 0, k: 0, sesudah, n, ...o }; if (n) { potret ||= new Potret(); potret.tampil(n.id, n.polos); } else potret?.tutup(); tulisHati(); $('obrol-aksi').textContent = ''; p.laju = 0; lepasSemua(); mode = 'dialog'; $('hud').hidden = true; $('kabar').classList.remove('on'); $('obrol').hidden = false; $('obrol-nama').textContent = nm; $('obrol-nama').hidden = !nm; if (n && W > 720) $('obrol-nama').append(el('small', '', n.polos ? n.id === S.nikah?.id ? 'Pasanganmu' : '' : S.pacar === n.id ? 'Pacarmu' : kerjaKini(S, n.w))); const e = $('obrol'); e.classList.toggle('orang', !!n); tulisObrol(); e.style.setProperty('--pot', `${max(15, round(min(W * .21, H * .46) + H * .31 - (W - e.offsetWidth) / 2))}px`); ukurObrol(); if (potret) potret.batas ||= potret.atas; }
 const ukurObrol = () => { if (potret && obrol.n) potret.atas = $('obrol').offsetTop; };

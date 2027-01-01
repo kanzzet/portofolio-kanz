@@ -1,15 +1,15 @@
 /* Semua halaman Kebun Diary: tas, lemari, peti, toko, dapur, papan pesanan, kalender, peta, dan jurnal. */
-import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, CINCIN, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=11';
-import { IKAN, ZONA } from './kebun-ikan.js?v=11';
-import * as Q from './kebun-sim.js?v=11';
-import { KOL, BARIS, URUT } from './kebun-ikon.js?v=11';
-import { GBR } from './kebun-layar.js?v=11';
-import { WARGA, NENEK, MISI } from './kebun-warga.js?v=11';
-import { JODOH, TUGAS, kerjaKini, penjaga } from './kebun-jodoh.js?v=11';
-import { PACAR } from './kebun-kencan.js?v=11';
-import { Peta } from './kebun-lukis.js?v=11';
-import { BARANGKU, CAT, rumahDari, gambarI } from './kebun-perabot.js?v=11';
-import { FESTA } from './kebun-festival.js?v=11';
+import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, CINCIN, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=12';
+import { IKAN, ZONA } from './kebun-ikan.js?v=12';
+import * as Q from './kebun-sim.js?v=12';
+import { KOL, BARIS, URUT } from './kebun-ikon.js?v=12';
+import { GBR } from './kebun-layar.js?v=12';
+import { WARGA, NENEK, MISI } from './kebun-warga.js?v=12';
+import { JODOH, TUGAS, kerjaKini, penjaga } from './kebun-jodoh.js?v=12';
+import { PACAR } from './kebun-kencan.js?v=12';
+import { Peta } from './kebun-lukis.js?v=12';
+import { BARANGKU, CAT, rumahDari, gambarI } from './kebun-perabot.js?v=12';
+import { FESTA } from './kebun-festival.js?v=12';
 const $ = id => document.getElementById('kb-' + id), { min, max, floor, round, ceil, sin, cos, PI } = Math;
 export const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.textContent = isi; return e; };
 const pakaiTingkat = { cangkul: 1, gembor: 1, arit: 1, kapak: 1, palu: 1, joran: 1 }, SEMUA = [...WARGA, NENEK], ORANG = Object.fromEntries(SEMUA.map(w => [w.id, w]));

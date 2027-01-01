@@ -1,6 +1,6 @@
 /* Satwa buruan Kebun Diary: kelinci, rusa, babi hutan, ayam hutan, musang, dan ular. */
 import * as T from '../vendor/three.module.min.js';
-import { O, X, Y, tokoh, Kaki4 } from './kebun-hewan.js?v=11';
+import { O, X, Y, tokoh, Kaki4 } from './kebun-hewan.js?v=12';
 const { sin, cos, abs, min, PI } = Math, lerp = (a, b, k) => a + (b - a) * k, M = '#2b2430', P = '#fffaf0';
 const kap = (w, r, h, x, y, z, rot) => ({ g: new T.CapsuleGeometry(r, h, 4, 10).toNonIndexed(), w, p: [x, y, z], r: rot }), runcing = (w, x, y, z, a, h, rot) => ({ g: new T.ConeGeometry(a, h, 8).toNonIndexed(), w, p: [x, y, z], r: rot });
 const mata = (x, y, z, r = .035) => [-1, 1].flatMap(s => [O(M, s * x, y, z, r * .8, r * 1.15, r * .7), O('#ffffff', s * x + r * .25, y + r * .45, z + r * .55, r * .28)]), dua = f => [-1, 1].flatMap(f);

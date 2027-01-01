@@ -1,12 +1,12 @@
 /* Aturan main Kebun Diary: tas, petak, alat, masak, ternak, pesanan, dan ganti hari.
    S isi simpanan. S.hot sepuluh kotak bawah, S.tas isi tas, S.lemari simpanan di rumah. Kotak: null atau { i: kunci, n, v?: total nilai ikan, a?: awet 0..100 }
    Petak: { k: 0 kosong, 1 rumput liar, 2 batu, 3 tunggul; c dicangkul; b basah; p pupuk; t tanaman; u umur; m mati; h sudah dipukul } */
-import { JODOH } from './kebun-jodoh.js?v=11';
-import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=11';
-import { IKAN } from './kebun-ikan.js?v=11';
-import { alamBaru, tumbuh } from './kebun-pancing.js?v=11';
-import { HUTAN, BURUAN } from './kebun-peta.js?v=11';
-import { BARANGKU, CAT, rumahDari } from './kebun-perabot.js?v=11';
+import { JODOH } from './kebun-jodoh.js?v=12';
+import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=12';
+import { IKAN } from './kebun-ikan.js?v=12';
+import { alamBaru, tumbuh } from './kebun-pancing.js?v=12';
+import { HUTAN, BURUAN } from './kebun-peta.js?v=12';
+import { BARANGKU, CAT, rumahDari } from './kebun-perabot.js?v=12';
 const { min, max, random, floor, round } = Math; export const acak = d => d[floor(random() * d.length)];
 /* tenaga per aksi: dikurangi dari kenyang, separuhnya lagi dari minum */
 export const BIAYA = { babat: .35, pecah: .6, tebang: .6, cangkul: .55, siram: .25, tanam: .1, pupuk: .1, panen: .1 };

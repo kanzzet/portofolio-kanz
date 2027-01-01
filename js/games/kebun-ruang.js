@@ -1,7 +1,9 @@
 /* Bagian dalam semua rumah dan bangunan di Desa Bakumpai. Ruangannya (kelas Ruang) dan perabot dasarnya dipakai bareng Mancing Nusantara.
    Ruangan: x -3.5..3.5, z -2.7..2.7, pintu keluar di tengah bawah.
    isi: [perabot, x, z, putar, warna]. lihat: [x, z, tulisan]. meja: tempat pemain berdiri buat belanja. jaga: tempat penjaganya. duduk: tempat penghuni waktu di rumah */
+import * as T from '../vendor/three.module.min.js';
 import { Ruang, PERABOT, K, C, B, O, LEBAR, DALAM } from './mancing-rumah.js?v=4';
+import { satu, bahan } from './mancing-orang.js?v=3';
 const { PI, sin, cos } = Math, HP = PI / 2, KY = '#8a5a36', KT = '#6b4429', PTH = '#fff8ec', BATU = '#8f959c';
 const deret = (n, f) => Array.from({ length: n }, (_, i) => f(i)).flat();
 const rakDinding = (l, isi) => [[K(KY, 0, .85, -.16, l, 1.7, .05), ...[-l / 2, l / 2].map(x => K(KT, x, .85, 0, .06, 1.7, .38)), ...[.06, .62, 1.18, 1.7].map(y => K('#a8744a', 0, y, 0, l, .05, .38)), ...isi], l + .05, .4];
@@ -48,9 +50,19 @@ Object.assign(PERABOT, {
 });
 const pot = [['pot', 3.1, 2.25]], dua = [['pot', -3.1, 2.25], ['pot', 3.1, 2.25]];
 const toko = (o, isi) => ({ meja: [0, .25], jaga: [0, -1.25], isi: [['konter', o.meja?.[0] || 0, -.45, 0, o.k], ...isi], ...o });
+/* makan malam buatan pasangan di meja rumah Nenek: [barangnya, asapnya] */
+export function hidangan(x, z) {
+  const g = new T.Group(), y = .62, m = new T.Mesh(satu([C('#f3ead8', -.33, y + .03, .1, .22, .05), B('#fffdf6', -.33, y + .07, .1, .13, .08, .13), B('#6cb644', -.22, y + .08, .18, .05, .03, .05),
+    C('#f3ead8', .36, y + .03, .16, .22, .05), B('#fffdf6', .36, y + .07, .16, .13, .08, .13), B('#e8553c', .47, y + .08, .22, .04, .03, .04),
+    C('#b5713c', .02, y + .08, -.17, .19, .17), C('#e8a33a', .02, y + .17, -.17, .165, .02), B('#6cb644', -.04, y + .18, -.2, .05, .025, .05), B('#f08a2c', .08, y + .18, -.13, .04, .025, .04), B('#ffe58a', .05, y + .18, -.24, .035, .025, .035),
+    C('#8a5a36', .02, y + .03, .23, .15, .03, [0, 0, 0], .1), B('#c9783a', .0, y + .07, .23, .11, .04, .05), B('#c9783a', .12, y + .07, .23, .035, .035, .05),
+    C('#bfe3ee', -.53, y + .1, -.12, .05, .16), C('#bfe3ee', .55, y + .1, -.1, .05, .16)]), bahan().cat); m.castShadow = true; g.add(m);
+  const k = new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .32, depthWrite: false }), asap = [0, 1, 2].map(() => { const a = new T.Mesh(new T.SphereGeometry(1, 8, 6), k); g.add(a); return a; }); g.position.set(x, 0, z);
+  return { g, maju(t) { asap.forEach((a, i) => { const q = (t * .45 + i / 3) % 1; a.position.set(.02 + sin(t * 1.3 + i * 2) * .05, y + .25 + q * .55, -.17); a.scale.setScalar(.06 * sin(q * PI) + .001); }); }, buang() { g.removeFromParent(); m.geometry.dispose(); asap.forEach(a => a.geometry.dispose()); k.dispose(); } };
+}
 export const RUANG = {
   /* rumah */
-  nenek: { nama: 'Rumah Nenek Darmi', dinding: '#f6e6c8', lantai: '#c08a58', karpet: '#4a8f94', kasur: [-2.55, -1.55], dapur: [1.75, -1.6], lemari: [-2.6, 1.35],
+  nenek: { nama: 'Rumah Nenek Darmi', dinding: '#f6e6c8', lantai: '#c08a58', karpet: '#4a8f94', kasur: [-2.55, -1.55], dapur: [1.75, -1.6], lemari: [-2.6, 1.35], makan: [1.5, .7],
     isi: [['kasur', -2.55, -1.55, 0, '#4a8f94'], ['nakas', -1.55, -2.35], ['lemari', -.55, -2.35, 0, '#a8683c'], ['dapur', 1.75, -2.3], ['raksayur', 3.05, -.6, -HP], ['petisimpan', -2.75, 1.35, HP], ['meja', 1.5, .7, 0, '#d9ab72'], ['kursi', .6, .7, HP], ['kursi', 2.4, .7, -HP], ['foto', .36, -2.66], ['pot', 3.1, 2.25]], lihat: [.5, -1.9, 'Foto kamu waktu kecil di kebun. Nenek yang motret.'], duduk: [[.35, -.95], [-.5, 1.2]] },
   togar: { nama: 'Rumah Pak Togar', dinding: '#d9b98c', lantai: '#8f6a48', karpet: '#7a3f36', isi: [['tandukdinding', -.9, -2.66], ['kulitdinding', .5, -2.66, 0, '#a8683c'], ['kasur', -2.55, -1.55, 0, '#8a4a3a'], ['kasur', 2.6, -1.55, 0, '#e58aa0'], ['meja', 0, .5, 0, '#a8744a'], ['kursi', -.9, .5, HP], ['kursi', .9, .5, -HP], ['peti', -2.8, 1.7, HP], ...pot], lihat: [-.5, -1.9, 'Tanduk rusa besar. Di bawahnya tertulis: jangan ambil lebih dari cukup.'], duduk: [[-1.3, -.7], [1.3, -.6]] },
   rampi: { nama: 'Rumah Nyai Rampi', dinding: '#dfe3c4', lantai: '#a8744a', karpet: '#6f8f56', meja: [0, .25], jaga: [0, -1.25], isi: [['konterkecil', 0, -.45], ['rakbotol', -1.2, -2.35], ['rakbotol', .3, -2.35], ['kuali', 2.5, -1.7], ['tanamobat', -2.95, .3, HP], ['kasurlantai', 2.4, 1.2, 0, '#6f8f56'], ['karung', -3, -2.2], ...pot], lihat: [2.5, -.7, 'Kualinya mendidih pelan. Baunya jahe, serai, sama sesuatu yang nggak mau dijelasin Nyai.'], duduk: [[0, -1.25]] },

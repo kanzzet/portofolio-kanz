@@ -1,10 +1,10 @@
 /* Aturan main Kebun Diary: tas, petak, alat, masak, ternak, pesanan, dan ganti hari. Tanpa Three.js.
    S isi simpanan. S.hot sepuluh kotak bawah, S.tas isi tas, S.lemari simpanan di rumah. Kotak: null atau { i: kunci, n, v?: total nilai ikan, a?: awet 0..100 }
    Petak: { k: 0 kosong, 1 rumput liar, 2 batu, 3 tunggul; c dicangkul; b basah; p pupuk; t tanaman; u umur; m mati; h sudah dipukul } */
-import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=8';
-import { IKAN } from './kebun-ikan.js?v=8';
-import { alamBaru, tumbuh } from './kebun-pancing.js?v=8';
-import { HUTAN, BURUAN } from './kebun-peta.js?v=8';
+import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=9';
+import { IKAN } from './kebun-ikan.js?v=9';
+import { alamBaru, tumbuh } from './kebun-pancing.js?v=9';
+import { HUTAN, BURUAN } from './kebun-peta.js?v=9';
 const { min, max, random, floor, round } = Math; export const acak = d => d[floor(random() * d.length)];
 /* tenaga per aksi: dikurangi dari kenyang, separuhnya lagi dari minum */
 export const BIAYA = { babat: .35, pecah: .6, tebang: .6, cangkul: .55, siram: .25, tanam: .1, pupuk: .1, panen: .1 };
@@ -162,12 +162,22 @@ export const HATI_PACAR = 4;
 /* tanggal akad: dua hari lagi, geser kalau bentrok sama hari pasar atau lomba */
 export function lamar(S, id) { if (S.pacar !== id || S.nikah || S.akad || !S.bangun.rumah || !ambil(S, 'cincin', 1)) return false; let h = S.hari + 2; while ([PASAR, LOMBA].includes((h - 1) % PANJANG + 1)) h++; S.akad = h; if (h === S.hari + 1) S.besok = 0; return true; }
 export const putus = S => { sayangi(S, S.pacar, -150); S.pacar = ''; };
-export function nikahi(S) { S.nikah = { id: S.pacar, hari: S.hari, tugas: 'semua', bekal: 0 }; S.pacar = ''; S.akad = 0; S.hati[S.nikah.id] = 500; hitung(S, 'nikah'); }
+export function nikahi(S) { S.nikah = { id: S.pacar, hari: S.hari, tugas: 'semua', bekal: 0, jajan: S.hari }; S.pacar = ''; S.akad = 0; S.hati[S.nikah.id] = 500; hitung(S, 'nikah'); }
+/* uang jajan pasangan, wajib tiap hari. jajan: hari terakhir dikasih. kalau kemarin kelewat dia ngambek: nggak nyiram, nggak masak, sampai dikasih lagi */
+export const JAJAN = 50000, MAKAN_MALAM = 18, JAM_DETIK = 40, KERJA = [6.5, 17.5];
+export const sudahJajan = S => !!S.nikah && S.nikah.jajan === S.hari, ngambek = S => !!S.nikah && S.nikah.jajan < S.hari - 1;
+export function kasihJajan(S) { if (!S.nikah || sudahJajan(S) || S.uang < JAJAN) return false; S.uang -= JAJAN; S.nikah.jajan = S.hari; hitung(S, 'jajan'); return true; }
+/* makan malam di meja: ada kalau jajannya hari ini udah dikasih, habis sekali makan */
+export const adaMalam = S => sudahJajan(S) && S.jam >= MAKAN_MALAM && S.nikah.makan !== S.hari;
+export function makanMalam(S) { if (!adaMalam(S)) return false; S.nikah.makan = S.hari; S.kenyang = min(100, S.kenyang + 70); S.minum = min(100, S.minum + 60); S.nyawa = min(maksNyawa(S), S.nyawa + 30); hitung(S, 'makan'); return true; }
+/* pasangan nyiram satu-satu, pelan. lamanya detik per petak */
+export const perluSiram = s => !!(s.c && s.t && !s.m && !s.b && !siap(s)), lamaSiram = S => S.nikah.tugas === 'siram' ? 2.6 : 4.4;
+/* pemain tidur kecepetan: sisa jam kerjanya dihitung di sini */
+function siramSisa(S) { let n = floor(max(0, KERJA[1] - max(S.jam, KERJA[0])) * .75 * JAM_DETIK / (lamaSiram(S) + .9)); for (const s of S.petak) if (n > 0 && perluSiram(s)) { s.b = 1; n--; } }
 /* tiap pagi pasangan bantu sebelum pemain bangun. hasilnya ditaruh di peti rumah */
 function bantuPasangan(S) {
-  const j = S.nikah.tugas, b = { siram: 0, panen: 0, ternak: 0, siapK: '' }, jatah = { semua: [24, 8], siram: [999, 0], panen: [0, 999], ternak: [0, 0] }[j] || [0, 0], simpan = k => { if (S.lemari.length >= 40 && !S.lemari.some(o => o.i === k)) return false; keLemari(S.lemari, k, 1); return true; };
-  for (const s of S.petak) if (b.panen < jatah[1] && siap(s)) { const t = PER_ID[s.t]; if (!simpan(t.id + (s.p ? '+' : ''))) break; b.siapK ||= t.id; b.panen++; S.buku[t.id] = (S.buku[t.id] || 0) + 1; hitung(S, 'panen'); if (t.ulang) s.u = t.hari - t.ulang; else Object.assign(s, { t: '', u: 0, p: 0 }); }
-  for (const s of S.petak) if (b.siram < jatah[0] && s.c && s.t && !s.m && !s.b && !siap(s)) { s.b = 1; b.siram++; }
+  const j = S.nikah.tugas, b = { panen: 0, ternak: 0, siapK: '' }, jatah = { semua: 8, panen: 999 }[j] || 0, simpan = k => { if (S.lemari.length >= 40 && !S.lemari.some(o => o.i === k)) return false; keLemari(S.lemari, k, 1); return true; };
+  for (const s of S.petak) if (b.panen < jatah && siap(s)) { const t = PER_ID[s.t]; if (!simpan(t.id + (s.p ? '+' : ''))) break; b.siapK ||= t.id; b.panen++; S.buku[t.id] = (S.buku[t.id] || 0) + 1; hitung(S, 'panen'); if (t.ulang) s.u = t.hari - t.ulang; else Object.assign(s, { t: '', u: 0, p: 0 }); }
   if (j === 'semua' || j === 'ternak') for (const id of ['ayam', 'sapi']) for (const h of S[id]) { h.makan = 1; b.ternak++; if (j === 'ternak') { elus(S, h); if (h.hasil && simpan(HEWAN[id].hasil + (h.hasil > 1 ? '+' : ''))) { h.hasil = 0; hitung(S, HEWAN[id].hasil); } } }
   return b;
 }
@@ -181,13 +191,14 @@ export const hariPasar = S => tanggal(S) === PASAR, hariLomba = S => tanggal(S) 
 export function gantiHari(S, { pingsan = false, warga = [] } = {}) {
   const kali = hariPasar(S) ? 1.25 : 1, r = { uang: round(isiPeti(S) * kali / 100) * 100, jual: S.peti, matang: 0, mati: 0, jadi: '', telur: 0, susu: 0, ganti: false, obat: 0, jebak: 0, siapK: '', matiK: '' }; S.uang += r.uang; if (r.uang) hitung(S, 'jual', r.uang); S.peti = [];
   if (pingsan) { r.obat = min(25000, round(S.uang * .1 / 500) * 500); S.uang -= r.obat; }
+  if (S.nikah) { if (!sudahJajan(S)) { r.ngambek = 1; sayangi(S, S.nikah.id, -20); } if (!ngambek(S) && !S.hujan) siramSisa(S); }
   const lama = musim(S), sisaJam = 24 - min(24, S.jam); S.hari++; S.jam = pingsan ? 9 : 6; S.hujan = S.besok; S.besok = S.akad === S.hari + 1 ? 0 : cuaca(S.hari + 1); const m = musim(S); r.ganti = m !== lama; S.nyawa = pingsan ? 60 : maksNyawa(S); S.kenyang = max(pingsan ? 35 : 20, S.kenyang - 14); S.minum = max(pingsan ? 35 : 20, S.minum - 18); tumbuh(S.pop, sisaJam + 6);
   for (const s of S.petak) {
     if (s.t && !s.m) { if (s.b) { const dulu = siap(s); s.u++; if (!dulu && siap(s)) { r.matang++; r.siapK = s.t; } } if (!cocok(PER_ID[s.t], m)) { s.m = 1; r.mati++; r.matiK = s.t; } } else if (s.c && !s.t && random() < .1) { s.c = 0; s.p = 0; }
     s.b = s.c && S.hujan ? 1 : 0; if (!s.c && !s.k && !s.t && random() < .016) s.k = 1;
   }
   for (const id of ['ayam', 'sapi']) for (const h of S[id]) { if (h.makan) { h.sayang = min(100, h.sayang + 3); h.hasil = random() < h.sayang / 130 ? 2 : 1; r[HEWAN[id].hasil]++; } else h.sayang = max(0, h.sayang - 6); h.makan = h.elus = 0; }
-  if (S.nikah) r.bantu = bantuPasangan(S);
+  if (S.nikah && !r.ngambek) r.bantu = bantuPasangan(S);
   for (const j of S.jebak) if (!j.isi && random() < .7) { j.isi = acak(['kelinci', 'kelinci', 'ayamhutan', 'musang']); r.jebak++; }
   if (S.dibangun) { r.jadi = S.dibangun; S.bangun[S.dibangun] = 1; S.dibangun = ''; if (r.jadi === 'rumah') S.nyawa = maksNyawa(S); } S.liar = liarBaru(S); S.buru = buruBaru(); if (S.hari % 3 === 1) S.gali = galiBaru(); if (r.ganti) S.pesanan = []; while (warga.length && S.pesanan.length < 3) S.pesanan.push(pesananBaru(S, warga)); hitung(S, 'tidur'); return r;
 }

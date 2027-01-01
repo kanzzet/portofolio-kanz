@@ -1,12 +1,12 @@
 /* Semua halaman Kebun Diary: tas, lemari, peti, toko, dapur, papan pesanan, kalender, peta, dan jurnal. */
-import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, CINCIN, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=8';
-import { IKAN, ZONA } from './kebun-ikan.js?v=8';
-import * as Q from './kebun-sim.js?v=8';
-import { KOL, BARIS, URUT } from './kebun-ikon.js?v=8';
-import { GBR } from './kebun-layar.js?v=8';
-import { WARGA, NENEK, MISI } from './kebun-warga.js?v=8';
-import { JODOH, TUGAS, kerjaKini, penjaga } from './kebun-jodoh.js?v=8';
-import { Peta } from './kebun-lukis.js?v=8';
+import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, CINCIN, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=9';
+import { IKAN, ZONA } from './kebun-ikan.js?v=9';
+import * as Q from './kebun-sim.js?v=9';
+import { KOL, BARIS, URUT } from './kebun-ikon.js?v=9';
+import { GBR } from './kebun-layar.js?v=9';
+import { WARGA, NENEK, MISI } from './kebun-warga.js?v=9';
+import { JODOH, TUGAS, kerjaKini, penjaga } from './kebun-jodoh.js?v=9';
+import { Peta } from './kebun-lukis.js?v=9';
 const $ = id => document.getElementById('kb-' + id), { min, max, floor, round, ceil, sin, cos, PI } = Math;
 export const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.textContent = isi; return e; };
 const pakaiTingkat = { cangkul: 1, gembor: 1, arit: 1, kapak: 1, palu: 1, joran: 1 }, SEMUA = [...WARGA, NENEK], ORANG = Object.fromEntries(SEMUA.map(w => [w.id, w]));
@@ -114,7 +114,8 @@ export class Halaman {
   jodoh(w) {
     const S = this.S, rak = el('div', 'kb-rak'), cari = id => SEMUA.find(o => o.id === id);
     if (S.nikah) {
-      const o = cari(S.nikah.id); this.ket(`Kamu dan ${o.nama} udah nikah ${S.hari - S.nikah.hari} hari. Mau dibantu apa tiap pagi?`);
+      const o = cari(S.nikah.id); this.ket(`Kamu dan ${o.nama} udah nikah ${S.hari - S.nikah.hari} hari. `);
+      this.baris(w, ikon('koin', S), `Uang jajan ${rp(Q.JAJAN)} sehari`, Q.ngambek(S) ? 'Dia lagi ngambek, kemarin nggak dikasih. Kasih dulu biar mau bantu lagi' : Q.sudahJajan(S) ? 'Hari ini udah dikasih. Nanti malam ada masakan di meja' : 'Belum dikasih hari ini. Kalau kelewat, besok dia ngambek', Q.sudahJajan(S) ? tmb('Beres', () => {}, 1) : tmb('Kasih', () => { if (Q.kasihJajan(S)) { this.g.suara.koin(); this.selesai(`${o.nama} seneng banget.`); } }, S.uang < Q.JAJAN, 'utama'));
       for (const [id, [j, k]] of Object.entries(TUGAS)) this.baris(w, lambang({ semua: 'nyawa', siram: 'minum', panen: 'makan', ternak: 'rumah' }[id]), j, k, S.nikah.tugas === id ? tmb('Dipilih', () => {}, 1) : tmb('Pilih', () => { S.nikah.tugas = id; this.g.suara.dapat(0); this.selesai(`Siap, mulai besok pagi: ${j.toLowerCase()}.`); }, 0, 'utama')); return;
     }
     const P = S.pacar && cari(S.pacar), ada = k => Q.punya(S, k) + Q.lemariPunya(S, k) > 0, L = [['Hatinya sampai 400', P || JODOH[S.badan].some(i => Q.hati(S, i) >= Q.HATI_PACAR)], ['Kasih buket, belinya di Bu Tini', P], ['Renovasi rumah di Pak Marto', S.bangun.rumah], ['Tempa cincin di Pak Marto', S.akad || ada('cincin')], ['Kasih cincin pas hatinya 500', S.akad]], n = L.findIndex(x => !x[1]);
@@ -127,7 +128,8 @@ export class Halaman {
   pagi(w) { const S = this.S, r = this.arg, m = MUSIM[Q.musim(S)]; this.judul(`Hari ${Q.tanggal(S)}, ${m.nama.toLowerCase()}`); this.ket(r.ganti ? `Musim baru! ${m.info}.` : S.hujan ? 'Hari ini hujan, kebunnya kesiram sendiri.' : ''); const b = (k, j, t) => this.baris(w, GBR[k] ? lambang(k) : ikon(k, S), j, t), laku = r.jual?.length ? [...r.jual].sort((a, c) => Q.nilai(c) - Q.nilai(a))[0].i : 'koin';
     if (Q.hariLomba(S)) b('piala', 'Hari ini Lomba Panen', 'Bawa hasil terbaikmu ke papan alun-alun'); if (Q.hariPasar(S)) b('koin', 'Hari ini hari pasar', 'Isi peti jualan hari ini laku seperempat lebih mahal'); for (const o of SEMUA) if (S.kenal[o.id] && o.ultah[0] === Q.musim(S) && o.ultah[1] === Q.tanggal(S)) b('kado', `${o.nama} ulang tahun`, 'Kasih hadiah, sayangnya naik tiga kali lipat');
     const dia = S.nikah && SEMUA.find(o => o.id === S.nikah.id); if (S.akad === S.hari) b('nyawa', 'Hari ini kamu nikah!', 'Warga udah nunggu di alun-alun'); else if (S.akad) b('nyawa', 'Besok hari nikahmu', 'Istirahat yang cukup, ya');
-    if (r.bantu && (r.bantu.siram || r.bantu.panen || r.bantu.ternak)) b('nyawa', `${dia.nama} udah bantu dari subuh`, [r.bantu.siram && `${r.bantu.siram} petak disiram`, r.bantu.panen && `${r.bantu.panen} hasil panen ditaruh di peti rumah`, r.bantu.ternak && `${r.bantu.ternak} ternak dikasih makan`].filter(Boolean).join(', '));
+    if (r.bantu && (r.bantu.panen || r.bantu.ternak)) b('nyawa', `${dia.nama} udah bantu dari subuh`, [r.bantu.panen && `${r.bantu.panen} hasil panen ditaruh di peti rumah`, r.bantu.ternak && `${r.bantu.ternak} ternak dikasih makan`].filter(Boolean).join(', '));
+    if (dia) r.ngambek ? b('koin', `${dia.nama} ngambek`, `Uang jajannya kemarin nggak dikasih. Kasih ${rp(Q.JAJAN)} dulu biar mau nyiram dan masak lagi`) : b('koin', `Uang jajan ${dia.nama} ${rp(Q.JAJAN)}`, 'Kasih hari ini, nanti malam dia masakin buat kamu');
     if (r.jadi) b('rumah', `${BANGUN[r.jadi].nama} udah jadi!`, r.jadi === 'rumah' ? 'Coba lihat siapa yang pulang' : `Hewannya bisa dibeli di ${SEMUA.find(o => o.id === penjaga(S, TOKO.dimas)).nama}`); if (r.uang) b(laku, `Peti jualan laku ${rp(r.uang)}`, r.jual.map(o => `${o.n} ${nama(o.i).toLowerCase()}`).join(', ')); if (r.obat) b('obat', `Biaya berobat ${rp(r.obat)}`, 'Kemarin kamu pingsan. Jaga badan, ya'); r.matang = min(r.matang, S.petak.filter(Q.siap).length); if (r.matang) b(r.siapK || 'keranjang', `${r.matang} petak siap panen`, 'Yang goyang-goyang di kebun'); if (r.mati) b(r.matiK || 'rumput', `${r.mati} tanaman layu`, 'Musimnya ganti. Babat, terus tanam yang cocok'); if (r.telur) b('telur', `${r.telur} telur di kandang`, 'Ambil sekalian kasih makan ayamnya'); if (r.susu) b('susu', `${r.susu} sapi siap diperah`, Q.punya(S, 'emberperah') ? 'Embernya udah dibawa' : 'Butuh ember perah dari peternakan'); if (r.jebak) b('perangkap', 'Perangkapmu ada isinya', 'Cek di hutan'); if (!w.children.length) w.append(el('p', 'kb-kosong', 'Pagi yang tenang. Belum ada kabar baru.')); w.append(tmb('Mulai hari', () => this.g.tutup(), 0, 'utama')); }
 
   /* ---------- peta: dicubit, digeser, atau diketuk. isinya di kebun-lukis.js ---------- */

@@ -1,18 +1,19 @@
-/* Aturan main Kebun Diary: tas, petak, alat, masak, ternak, pesanan, dan ganti hari. Tanpa Three.js.
+/* Aturan main Kebun Diary: tas, petak, alat, masak, ternak, pesanan, dan ganti hari.
    S isi simpanan. S.hot sepuluh kotak bawah, S.tas isi tas, S.lemari simpanan di rumah. Kotak: null atau { i: kunci, n, v?: total nilai ikan, a?: awet 0..100 }
    Petak: { k: 0 kosong, 1 rumput liar, 2 batu, 3 tunggul; c dicangkul; b basah; p pupuk; t tanaman; u umur; m mati; h sudah dipukul } */
-import { JODOH } from './kebun-jodoh.js?v=10';
-import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=10';
-import { IKAN } from './kebun-ikan.js?v=10';
-import { alamBaru, tumbuh } from './kebun-pancing.js?v=10';
-import { HUTAN, BURUAN } from './kebun-peta.js?v=10';
+import { JODOH } from './kebun-jodoh.js?v=11';
+import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=11';
+import { IKAN } from './kebun-ikan.js?v=11';
+import { alamBaru, tumbuh } from './kebun-pancing.js?v=11';
+import { HUTAN, BURUAN } from './kebun-peta.js?v=11';
+import { BARANGKU, CAT, rumahDari } from './kebun-perabot.js?v=11';
 const { min, max, random, floor, round } = Math; export const acak = d => d[floor(random() * d.length)];
 /* tenaga per aksi: dikurangi dari kenyang, separuhnya lagi dari minum */
 export const BIAYA = { babat: .35, pecah: .6, tebang: .6, cangkul: .55, siram: .25, tanam: .1, pupuk: .1, panen: .1 };
 
 export function petakBaru() { const o = []; for (let i = 0; i < KOLOM * BARIS; i++) { const x = i % KOLOM, y = floor(i / KOLOM), r = random(), lapang = x > 4 && x < 11 && y < 4; o.push({ k: lapang ? (r < .2 ? 1 : 0) : r < .42 ? 1 : r < .56 ? 2 : r < .68 ? 3 : 0 }); } return o; }
 export function baru() {
-  const S = { v: 1, mulai: 0, nama: '', badan: 'cowok', uang: 15000, hari: 1, jam: 6.5, hujan: 0, besok: 0, nyawa: 100, kenyang: 85, minum: 85, petak: petakBaru(), hot: Array(HOT).fill(null), pilih: 0, tas: Array(TAS[0]).fill(null), lvTas: 0, lemari: [], peti: [], air: 20, alat: { cangkul: 0, gembor: 0, arit: 0, kapak: 0, palu: 0, joran: 0 }, umpan: 0, bangun: {}, dibangun: '', ayam: [], sapi: [], liar: [], buru: {}, jebak: [], gali: [], kenal: {}, hati: {}, sapa: {}, kado: {}, cerita: {}, buku: {}, ikan: {}, kuno: {}, pop: alamBaru(), misi: 0, c: {}, pesanan: [], lomba: 0, piala: 0, cinta: {}, pacar: '', mesra: 0, kencan: 0, kenangan: {}, akad: 0, nikah: null, baca: 0, x: -29.4, z: -4.6 };
+  const S = { v: 1, mulai: 0, nama: '', badan: 'cowok', uang: 15000, hari: 1, jam: 6.5, hujan: 0, besok: 0, nyawa: 100, kenyang: 85, minum: 85, petak: petakBaru(), hot: Array(HOT).fill(null), pilih: 0, tas: Array(TAS[0]).fill(null), lvTas: 0, lemari: [], peti: [], air: 20, alat: { cangkul: 0, gembor: 0, arit: 0, kapak: 0, palu: 0, joran: 0 }, umpan: 0, bangun: {}, dibangun: '', ayam: [], sapi: [], liar: [], buru: {}, jebak: [], gali: [], kenal: {}, hati: {}, sapa: {}, kado: {}, cerita: {}, buku: {}, ikan: {}, kuno: {}, pop: alamBaru(), misi: 0, c: {}, pesanan: [], lomba: 0, piala: 0, cinta: {}, pacar: '', mesra: 0, kencan: 0, kenangan: {}, akad: 0, nikah: null, baca: 0, rumah: null, festa: { main: {}, juara: {}, bareng: 0 }, x: -29.4, z: -4.6 };
   S.hot = ['cangkul', 'gembor', 'arit', 'kapak', 'palu'].map(i => ({ i, n: 1 })).concat([{ i: 'bibit:kangkung', n: 8 }, { i: 'air', n: 1 }]); while (S.hot.length < HOT) S.hot.push(null); S.liar = liarBaru(S); S.gali = galiBaru(); S.buru = buruBaru(); return S;
 }
 export const musim = S => floor((S.hari - 1) / PANJANG) % MUSIM.length, tanggal = S => (S.hari - 1) % PANJANG + 1, tahun = S => floor((S.hari - 1) / (PANJANG * MUSIM.length)) + 1;
@@ -167,8 +168,8 @@ export function faseHati(S, id) { const h = S.hati[id] || 0; if (S.pacar === id)
 /* kencan sehari sekali. nilai: seberapa pas jawabannya, 0..2 */
 export function jadian(S, id) { S.pacar = id; S.mesra = 0; S.kenangan = {}; }
 export function kencanBeres(S, jenis, nilai) { const n = 25 + nilai * 10; sayangi(S, S.pacar, n); S.kenangan[jenis] = (S.kenangan[jenis] || 0) + 1; hitung(S, 'kencan'); return n; }
-/* tanggal akad: dua hari lagi, geser kalau bentrok sama hari pasar atau lomba */
-export function lamar(S, id) { if (!siapNikah(S, id) || S.nikah || S.akad || !S.bangun.rumah || !ambil(S, 'cincin', 1)) return false; let h = S.hari + 2; while ([PASAR, LOMBA].includes((h - 1) % PANJANG + 1)) h++; S.akad = h; if (h === S.hari + 1) S.besok = 0; return true; }
+/* tanggal akad: dua hari lagi, geser kalau bentrok sama hari pasar, festival, atau lomba */
+export function lamar(S, id) { if (!siapNikah(S, id) || S.nikah || S.akad || !S.bangun.rumah || !ambil(S, 'cincin', 1)) return false; let h = S.hari + 2; while ([PASAR, LOMBA, FESTA].includes((h - 1) % PANJANG + 1)) h++; S.akad = h; if (h === S.hari + 1) S.besok = 0; return true; }
 export const putus = S => { const id = S.pacar; S.pacar = ''; S.mesra = 0; sayangi(S, id, -150); };
 export function nikahi(S) { S.nikah = { id: S.pacar, hari: S.hari, tugas: 'semua', bekal: 0, jajan: S.hari }; S.pacar = ''; S.akad = 0; S.hati[S.nikah.id] = 500; hitung(S, 'nikah'); }
 /* uang jajan pasangan, wajib tiap hari. jajan: hari terakhir dikasih. kalau kemarin kelewat dia ngambek: nggak nyiram, nggak masak, sampai dikasih lagi */
@@ -193,9 +194,11 @@ function bantuPasangan(S) {
 export function bacaBuku(S, orang) { if (S.baca === S.hari) return null; const d = orang.flatMap(w => S.kenal[w.id] ? w.suka.filter(k => !(S.tau[w.id] || []).includes(k)).map(k => [w, k]) : []); if (!d.length) return []; S.baca = S.hari; const q = acak(d); (S.tau[q[0].id] ||= []).push(q[1]); return q; }
 
 /* ---------- ganti hari ---------- */
-export const LOMBA = PANJANG, PASAR = 7; /* tanggal lomba panen dan hari pasar */
-const cuaca = h => { const t = (h - 1) % PANJANG + 1; return t === LOMBA || t === PASAR || h <= 2 ? 0 : random() < MUSIM[floor((h - 1) / PANJANG) % MUSIM.length].hujan ? 1 : 0; };
-export const hariPasar = S => tanggal(S) === PASAR, hariLomba = S => tanggal(S) === LOMBA;
+export const LOMBA = PANJANG, PASAR = 7, FESTA = 10; /* tanggal lomba panen, hari pasar, dan festival musim */
+const cuaca = h => { const t = (h - 1) % PANJANG + 1; return t === LOMBA || t === PASAR || t === FESTA || h <= 2 ? 0 : random() < MUSIM[floor((h - 1) / PANJANG) % MUSIM.length].hujan ? 1 : 0; };
+export const hariPasar = S => tanggal(S) === PASAR, hariLomba = S => tanggal(S) === LOMBA, hariFesta = S => tanggal(S) === FESTA ? musim(S) : -1;
+/* simpanan lama bisa aja hujan di hari festival */
+export function cerahkan(S) { if (hariFesta(S) >= 0) S.hujan = 0; if (tanggal(S) === FESTA - 1) S.besok = 0; }
 export function gantiHari(S, { pingsan = false, warga = [] } = {}) {
   const kali = hariPasar(S) ? 1.25 : 1, r = { uang: round(isiPeti(S) * kali / 100) * 100, jual: S.peti, matang: 0, mati: 0, jadi: '', telur: 0, susu: 0, ganti: false, obat: 0, jebak: 0, siapK: '', matiK: '' }; S.uang += r.uang; if (r.uang) hitung(S, 'jual', r.uang); S.peti = [];
   if (pingsan) { r.obat = min(25000, round(S.uang * .1 / 500) * 500); S.uang -= r.obat; }
@@ -211,4 +214,16 @@ export function gantiHari(S, { pingsan = false, warga = [] } = {}) {
   if (S.dibangun) { r.jadi = S.dibangun; S.bangun[S.dibangun] = 1; S.dibangun = ''; if (r.jadi === 'rumah') S.nyawa = maksNyawa(S); } S.liar = liarBaru(S); S.buru = buruBaru(); if (S.hari % 3 === 1) S.gali = galiBaru(); if (r.ganti) S.pesanan = []; while (warga.length && S.pesanan.length < 3) S.pesanan.push(pesananBaru(S, warga)); hitung(S, 'tidur'); return r;
 }
 export function ikutLomba(S, k) { const n = harga(k) * (bagus(k) ? 1.15 : 1); ambil(S, k, 1); S.lomba = S.hari; const j = n >= 44000 ? 1 : n >= 17000 ? 2 : 3, uang = [0, 150000, 60000, 20000][j]; S.uang += uang; if (j === 1) S.piala++; hitung(S, 'lomba'); return { juara: j, uang }; }
+
+/* ---------- festival dan perabot ---------- */
+/* juara 1 pertama kali di tiap festival dapat piala buat dipajang. balik { uang, barang: namanya } */
+export function hadiahFesta(S, j, juara, festa) {
+  const uang = [0, 120000, 60000, 30000, 5000][min(4, juara)], n = ['mancing', 'malam', 'merdeka', 'layang'].indexOf(festa), h = { uang, barang: '' }; S.uang += uang; if (juara === 1) { hitung(S, 'juara'); if (!S.festa.juara[festa]) { kirimPerabot(S, 'piala', ['#f2b93a', '#c9d3da', '#d98a4a', '#e8785a'][n]); h.barang = 'piala festival'; if (festa === 'layang') { kirimPerabot(S, 'layangdinding'); h.barang += ' dan layangan pajangan'; } } S.festa.juara[festa] = (S.festa.juara[festa] || 0) + 1; } hitung(S, 'festa'); return h;
+}
+export function hadiahGelang(S, n) { const h = { uang: 0, barang: '' }; hitung(S, 'festa'); if (n >= 4) { const k = ['boneka', 'lampion'].find(i => !punyaPerabot(S, i)); if (k) { kirimPerabot(S, k); h.barang = { boneka: 'boneka beruang', lampion: 'lampion gantung' }[k]; return h; } } h.uang = [0, 0, 3000, 6000, 8000, 10000][n]; S.uang += h.uang; return h; }
+/* pulang dari festival bareng. sudah: berapa kali main atau jajan bareng */
+export function festaBareng(S, id, sudah) { const n = min(45, 20 + sudah * 10); sayangi(S, id, n); hitung(S, 'festabareng'); return n; }
+export const kirimPerabot = (S, j, w = 0) => { rumahDari(S).gudang.push([j, w || BARANGKU[j].warna?.[0] || 0]); }, punyaPerabot = (S, j) => { const h = rumahDari(S); return h.isi.filter(q => q[0] === j).length + h.gudang.filter(q => q[0] === j).length; };
+export function beliPerabot(S, j, w = 0) { const b = BARANGKU[j]; if (!b?.harga || S.uang < b.harga) return false; S.uang -= b.harga; kirimPerabot(S, j, w); hitung(S, 'perabot'); return true; }
+export function beliCat(S, j, w) { const h = rumahDari(S); if (h.cat[j + w] || S.uang < CAT[j].harga) return false; S.uang -= CAT[j].harga; h.cat[j + w] = 1; hitung(S, 'perabot'); return true; }
 void BARANG; void RESEP;

@@ -51,13 +51,13 @@ Object.assign(PERABOT, {
 const pot = [['pot', 3.1, 2.25]], dua = [['pot', -3.1, 2.25], ['pot', 3.1, 2.25]];
 const toko = (o, isi) => ({ meja: [0, .25], jaga: [0, -1.25], isi: [['konter', o.meja?.[0] || 0, -.45, 0, o.k], ...isi], ...o });
 /* makan malam buatan pasangan di meja rumah Nenek: [barangnya, asapnya] */
-export function hidangan(x, z) {
+export function hidangan(x, z, ry = 0) {
   const g = new T.Group(), y = .62, m = new T.Mesh(satu([C('#f3ead8', -.33, y + .03, .1, .22, .05), B('#fffdf6', -.33, y + .07, .1, .13, .08, .13), B('#6cb644', -.22, y + .08, .18, .05, .03, .05),
     C('#f3ead8', .36, y + .03, .16, .22, .05), B('#fffdf6', .36, y + .07, .16, .13, .08, .13), B('#e8553c', .47, y + .08, .22, .04, .03, .04),
     C('#b5713c', .02, y + .08, -.17, .19, .17), C('#e8a33a', .02, y + .17, -.17, .165, .02), B('#6cb644', -.04, y + .18, -.2, .05, .025, .05), B('#f08a2c', .08, y + .18, -.13, .04, .025, .04), B('#ffe58a', .05, y + .18, -.24, .035, .025, .035),
     C('#8a5a36', .02, y + .03, .23, .15, .03, [0, 0, 0], .1), B('#c9783a', .0, y + .07, .23, .11, .04, .05), B('#c9783a', .12, y + .07, .23, .035, .035, .05),
     C('#bfe3ee', -.53, y + .1, -.12, .05, .16), C('#bfe3ee', .55, y + .1, -.1, .05, .16)]), bahan().cat); m.castShadow = true; g.add(m);
-  const k = new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .32, depthWrite: false }), asap = [0, 1, 2].map(() => { const a = new T.Mesh(new T.SphereGeometry(1, 8, 6), k); g.add(a); return a; }); g.position.set(x, 0, z);
+  const k = new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .32, depthWrite: false }), asap = [0, 1, 2].map(() => { const a = new T.Mesh(new T.SphereGeometry(1, 8, 6), k); g.add(a); return a; }); g.position.set(x, 0, z); g.rotation.y = ry;
   return { g, maju(t) { asap.forEach((a, i) => { const q = (t * .45 + i / 3) % 1; a.position.set(.02 + sin(t * 1.3 + i * 2) * .05, y + .25 + q * .55, -.17); a.scale.setScalar(.06 * sin(q * PI) + .001); }); }, buang() { g.removeFromParent(); m.geometry.dispose(); asap.forEach(a => a.geometry.dispose()); k.dispose(); } };
 }
 export const RUANG = {

@@ -1,6 +1,6 @@
 /* Isi Kebun Diary: musim, tanaman, barang, alat, resep, toko, dan harga. Tanpa Three.js dan tanpa tampilan.
    Kunci barang: 'padi' hasil panen, 'padi+' kualitas bagus, 'bibit:padi', 'ikan:nila', 'bakar:nila'. */
-import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=10';
+import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=11';
 export const KOLOM = 16, BARIS = 10; /* petak kebun */
 export const PANJANG = 14; /* hari per musim */
 export const MUSIM = [
@@ -113,11 +113,12 @@ export const TOKO = {
   dimas: { nama: 'Peternakan', jaga: 'dimas', bantu: 'joko', buka: [7, 18], tab: ['ternak', 'barang'], barang: ['pakan', 'sikat', 'emberperah'] },
   kedai: { nama: 'Kedai kopi', jaga: 'nadia', bantu: 'mira', buka: [7, 21], tab: ['barang'], barang: ['kopi', 'esteh', 'gorengan', 'nasi'] },
   nelayan: { nama: 'Lapak nelayan', jaga: 'raka', bantu: 'darto', buka: [8, 18], tab: ['segar'], segar: ['kembung', 'bandeng', 'cumi', 'kepiting'] },
-  kayu: { nama: 'Bengkel kayu', jaga: 'galih', bantu: 'yoga', buka: [8, 17], tab: ['barang', 'jual'], barang: ['kayu'], beli: ['bahan'] },
+  kayu: { nama: 'Bengkel kayu', jaga: 'galih', bantu: 'yoga', buka: [8, 17], tab: ['perabot', 'cat', 'barang', 'jual'], barang: ['kayu'], beli: ['bahan'] },
   lilis: { nama: 'Jahitan Teh Lilis', jaga: 'lilis', buka: [8, 19], tab: ['tas'] },
   rampi: { nama: 'Ramuan Nyai Rampi', jaga: 'rampi', buka: [7, 20], tab: ['barang', 'jual'], barang: ['jamu', 'obat', 'pupuk'], beli: ['hutan'] },
   surya: { nama: 'Koleksi Pak Surya', jaga: 'surya', buka: [8, 20], tab: ['kuno'], beli: ['kuno'] },
-  jamu: { nama: 'Jamu Mbok Inah', jaga: 'inah', buka: [6, 20], tab: ['barang'], barang: ['jamu', 'air'] }
+  jamu: { nama: 'Jamu Mbok Inah', jaga: 'inah', buka: [6, 20], tab: ['barang'], barang: ['jamu', 'air'] },
+  malam: { nama: 'Jajanan pasar malam', jaga: 'inah', buka: [17, 24], tab: ['barang'], barang: ['sate', 'gorengan', 'nasi', 'esteh', 'kopi'] }
 };
 export const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
 /* cincin dari Pak Marto */

@@ -1,6 +1,6 @@
 /* Banner obrolan Kebun Diary: tokoh setengah badan di kiri layar, digambar di atas dunianya. Yang digambar selalu cuma satu tokoh. */
 import * as T from '../vendor/three.module.min.js';
-import { potret, ekspresi, posekan } from './kebun-karakter.js?v=10';
+import { potret, ekspresi, posekan } from './kebun-karakter.js?v=11';
 const { min, max, PI, sin, abs } = Math;
 const WARNA = { misa: '#7d5fb8', nadia: '#b06a45', raka: '#3f8fb8', galih: '#4f7d5f', laras: '#e0a83a', dewi: '#3f6fb8', rina: '#e07f9c', dimas: '#d08a3c', asep: '#c9503f', ojan: '#4f9a8a', nenek: '#4a8f94', kades: '#9a7448', mahmud: '#4a8f6a', hadi: '#7a8f5a' };
 /* isi kalimatnya menentukan mukanya. yang paling khas dicek duluan */

@@ -53,7 +53,7 @@
 .kb-slot > s::after { content: ''; display: block; height: 100%; width: calc(var(--a) * 1%); background: #4f9f45; }
 .kb-slot > s.air::after { background: #3f9fd6; }
 .kb-slot > s.tipis::after { background: #e8503c; }
-.kb-ik { width: 86%; aspect-ratio: 1; background: url(../assets/images/games/kebun-ikon.webp?v=1) 0 0 / 1200% 1000%; display: block; pointer-events: none; }
+.kb-ik { width: 86%; aspect-ratio: 1; background: url(../assets/images/games/kebun-ikon.webp?v=2) 0 0 / 1200% 1000%; display: block; pointer-events: none; }
 .kb-ik.matang { filter: sepia(.9) saturate(1.9) hue-rotate(-14deg) brightness(.82); }
 .kb-ik.gosong { filter: brightness(.32); }
 .kb-ik.gelap { filter: brightness(0) opacity(.28); }
@@ -198,6 +198,7 @@
 .kb-item { display: flex; align-items: center; gap: 11px; min-height: 58px; padding: 6px 11px 6px 7px; border-radius: 15px; background: #fffaf0; }
 .kb-item > .kb-slot { width: 46px; height: 46px; background: #f3e4c0; }
 .kb-item > div { flex: 1; min-width: 0; }
+.kb-item.kb-langkah { display: block; min-height: auto; padding: 9px 13px; margin-top: 8px; } .kb-langkah span { display: block; font-size: 13.5px; line-height: 1.55; color: #8a7767; } .kb-langkah .ok { color: #3f7d3a; text-decoration: line-through; } .kb-langkah .kini { color: #3b2f2a; font-weight: 800; }
 .kb-item b { display: block; font-size: 15px; font-weight: 800; }
 .kb-item div > span { display: block; font-size: 13px; line-height: 1.3; }
 .kb-beli { flex: none; min-height: 42px; min-width: 74px; padding: 4px 13px; border-radius: 21px; background: #ead7a8; font-size: 13.5px !important; font-weight: 800 !important; }

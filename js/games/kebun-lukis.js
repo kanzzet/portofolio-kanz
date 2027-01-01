@@ -1,8 +1,8 @@
 /* Peta Desa Bakumpai: digambar ulang tiap digeser, jadi tetap tajam sedekat apa pun. */
-import { X0, Z0, LX, LZ, tinggi, noise, jarakPantai, RUMAH, TEMPAT, JALAN, SAWAH, JEMBATAN, DERMAGA, HALAMAN, PADANG, LAPANGAN, CANDI, TAMBANG, SUMUR, KX, KZ } from './kebun-peta.js?v=5';
-import { KOLOM, BARIS } from './kebun-data.js?v=5';
-import * as Q from './kebun-sim.js?v=5';
-import { GBR } from './kebun-layar.js?v=5';
+import { X0, Z0, LX, LZ, tinggi, noise, jarakPantai, RUMAH, TEMPAT, JALAN, SAWAH, JEMBATAN, DERMAGA, HALAMAN, PADANG, LAPANGAN, CANDI, TAMBANG, SUMUR, KX, KZ } from './kebun-peta.js?v=6';
+import { KOLOM, BARIS } from './kebun-data.js?v=6';
+import * as Q from './kebun-sim.js?v=6';
+import { GBR } from './kebun-layar.js?v=6';
 const { min, max, abs, hypot, sin, cos, PI, round, exp } = Math, cl = (v, a, b) => min(b, max(a, v)), TINTA = '#4a3427', KERTAS = '#fff6e0', DEKAT = 20;
 const RUMPUT = [[126, 190, 92], [152, 204, 104], [200, 186, 98], [208, 166, 92]], DAUN = [['#3f8450', '#5aa35c'], ['#4d9455', '#74b862'], ['#7f8f48', '#a3ad58'], ['#b8702f', '#dc9a45']];
 const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.textContent = isi; return e; };
@@ -28,10 +28,10 @@ function capPohon(j, v, m) {
   else { g.strokeStyle = '#8f6a45'; g.lineWidth = 6; g.beginPath(); g.moveTo(1, 33); g.quadraticCurveTo(-3, 12, 0, -8); g.stroke(); for (const [w, l] of [[TINTA, 13], [j === 'pisang' ? '#7cbf4a' : '#5a9c4c', 8]]) { g.strokeStyle = w; g.lineWidth = l; for (let i = 0; i < 6; i++) { const a = i * PI / 3 + .3, R = 27; g.beginPath(); g.moveTo(0, -9); g.quadraticCurveTo(cos(a) * R * .6, -9 + sin(a) * R * .4 - 9, cos(a) * R, -7 + sin(a) * R * .72); g.stroke(); } } if (j === 'pisang') bulat(4, 6, 5, '#ffd84a'); else { bulat(-4, -4, 5, '#8a5a34'); bulat(5, -3, 5, '#8a5a34'); } }
   return cap[k] = c;
 }
-const ATAP = { toko: '#e58aa0', buru: '#8a5a3a', balai: '#c9583a', klinik: '#e8503c', pos: '#5f7d4a', warung: '#e0563b', bengkel: '#5a6478', mushola: '#3f8f6a', sekolah: '#d9705a', pancing: '#3f7fb5', ikan: '#5aa0c0' };
+const ATAP = { toko: '#e58aa0', buru: '#8a5a3a', balai: '#c9583a', klinik: '#e8503c', pos: '#5f7d4a', warung: '#e0563b', bengkel: '#5a6478', mushola: '#3f8f6a', sekolah: '#d9705a', pancing: '#3f7fb5', ikan: '#5aa0c0', perpus: '#5a3f8a', kayu: '#4f6f5a', nelayan: '#2f7f9a', kedai: '#b5603f' };
 /* penting: makin kecil makin duluan tampil waktu peta dijauhkan */
-const PENTING = { kebun: 0, alun: 0, tambang: 0, candi: 0, danau: 0, dermaga: 1, ternak: 1, sawah: 1, hutan: 1, toko: 1, pancing: 1, buru: 1, bengkel: 2, warung: 2, klinik: 2, balai: 2, ikan: 2, pantai: 2, sekolah: 3, mushola: 3, pos: 3, lapangan: 3 };
-const KET = { kebun: 'Tempat nanam sama panen', alun: 'Papan pesanan sama lomba panen', candi: 'Ada guci dan peti harta di dalamnya', tambang: 'Bijih tembaga dan emas, enam lantai', balai: 'Tempat Pak Wiryo ngurus desa', mushola: 'Pak Haji Mahmud ngajar ngaji di sini', lapangan: 'Tempat anak-anak main bola', dermaga: 'Mancing ikan laut', danau: 'Mancing ikan danau', hutan: 'Nebang pohon, nyari jamur, sama berburu', pantai: 'Banyak pohon kelapa' };
+const PENTING = { kebun: 0, alun: 0, tambang: 0, candi: 0, danau: 0, dermaga: 1, ternak: 1, sawah: 1, hutan: 1, toko: 1, pancing: 1, buru: 1, bengkel: 2, warung: 2, klinik: 2, balai: 2, kedai: 2, nelayan: 2, kayu: 2, perpus: 2, ikan: 2, pantai: 2, sekolah: 3, mushola: 3, pos: 3, lapangan: 3 };
+const KET = { kebun: 'Tempat nanam sama panen', alun: 'Papan pesanan sama lomba panen', candi: 'Ada guci dan peti harta di dalamnya', tambang: 'Bijih tembaga dan emas, enam lantai', balai: 'Tempat Pak Wiryo ngurus desa', mushola: 'Pak Haji Mahmud ngajar ngaji di sini', lapangan: 'Tempat anak-anak main bola', perpus: 'Baca buku buat tau kesukaan warga', kayu: 'Jual beli kayu dan bahan bangunan', nelayan: 'Beli ikan segar tanpa mancing', kedai: 'Kopi, es teh, dan gorengan sambil lihat laut', dermaga: 'Mancing ikan laut', danau: 'Mancing ikan danau', hutan: 'Nebang pohon, nyari jamur, sama berburu', pantai: 'Banyak pohon kelapa' };
 const TITIK = [
   ...TEMPAT.map(t => ({ id: t.id, nama: t.nama, ket: t.ket ? KET[t.id] || `Ada ${t.ket} di sini` : KET[t.id] || '', x: t.x, z: t.z, rumah: ATAP[t.id], w: 5, p: PENTING[t.id] ?? 3 })),
   ...RUMAH.map(r => ({ id: r.id, nama: r.id === 'nenek' ? 'Rumahmu' : r.nama.replace(/^Rumah (?=.)/, ''), ket: r.id === 'nenek' ? 'Tidur, masak, sama nyimpen barang' : r.id === 'bayu' ? 'Sama Teh Lilis yang jahit tas' : r.ket ? r.ket[0].toUpperCase() + r.ket.slice(1) : 'Tinggal sendiri', x: r.x, z: r.z, rumah: r.atap || '#4a8f94', dinding: r.dinding, w: r.w, p: r.id === 'nenek' ? 0 : 4 }))

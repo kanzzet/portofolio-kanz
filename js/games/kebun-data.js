@@ -1,6 +1,6 @@
 /* Isi Kebun Diary: musim, tanaman, barang, alat, resep, toko, dan harga. Tanpa Three.js dan tanpa tampilan.
    Kunci barang: 'padi' hasil panen, 'padi+' kualitas bagus, 'bibit:padi', 'ikan:nila', 'bakar:nila'. */
-import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=5';
+import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=6';
 export const KOLOM = 16, BARIS = 10; /* petak kebun */
 export const PANJANG = 14; /* hari per musim */
 export const MUSIM = [
@@ -28,13 +28,14 @@ export const BARANG = {
   panah: B('Anak panah', 'umpan', 0, 'Peluru busur', { harga: 1500, isi: 10 }), perangkap: B('Perangkap', 'alat', 0, 'Pasang di hutan, cek lagi besok pagi', { harga: 12000 }), sikat: B('Sikat ternak', 'alat', 0, 'Pegang ini pas ngelus ternak, sayangnya naik lebih cepat', { harga: 18000 }), emberperah: B('Ember perah', 'alat', 0, 'Simpan di tas kalau mau merah sapi', { harga: 25000 }),
   cacing: B('Umpan cacing', 'umpan', 0, 'Umpan paling umum', { harga: 500, isi: 5, u: 0 }), udang: B('Umpan udang', 'umpan', 0, 'Disukai ikan laut dan ikan danau', { harga: 1500, isi: 5, u: 1 }), kilau: B('Umpan kilau', 'umpan', 0, 'Berkilau. Narik ikan langka', { harga: 6000, isi: 3, u: 3 }),
   pupuk: B('Pupuk', 'bahan', 0, 'Pegang, terus taburin ke tanah yang udah dicangkul. Hasilnya jadi bagus', { harga: 1500, isi: 5 }), pakan: B('Pakan ternak', 'bahan', 0, 'Makanan ayam dan sapi. Rumput juga bisa', { harga: 2000, isi: 5 }), rumput: B('Rumput', 'bahan', 0, 'Makanan ayam dan sapi'),
-  kayu: B('Kayu', 'bahan', 500, 'Buat bangunan, dan buat bahan bakar masak'), batu: B('Batu', 'bahan', 200, 'Buat alat, bangunan, dan peluru ketapel'), bijihtembaga: B('Bijih tembaga', 'bahan', 2500, 'Dari gua tambang. Buat naikin alat ke tingkat tembaga'), bijihemas: B('Bijih emas', 'bahan', 7000, 'Dari dasar gua tambang. Buat naikin alat ke tingkat emas'),
+  kayu: B('Kayu', 'bahan', 500, 'Buat bangunan, dan buat bahan bakar masak', { harga: 1500, isi: 10 }), batu: B('Batu', 'bahan', 200, 'Buat alat, bangunan, dan peluru ketapel'), bijihtembaga: B('Bijih tembaga', 'bahan', 2500, 'Dari gua tambang. Buat naikin alat ke tingkat tembaga'), bijihemas: B('Bijih emas', 'bahan', 7000, 'Dari dasar gua tambang. Buat naikin alat ke tingkat emas'),
   jamur: B('Jamur', 'hutan', 3000, 'Hasil hutan', { makan: [6, 0, 0] }), pisang: B('Pisang', 'hutan', 1000, 'Manis dan bikin kenyang', { makan: [14, 3, 2] }), mangga: B('Mangga', 'hutan', 2500, 'Manis dan segar', { makan: [12, 8, 2] }), kelapa: B('Kelapa', 'hutan', 1500, 'Airnya ngilangin haus', { makan: [6, 26, 2] }), rebung: B('Rebung', 'hutan', 4000, 'Tunas bambu muda, enak ditumis'), madu: B('Madu', 'hutan', 8000, 'Manis dan nyehatin', { makan: [10, 5, 15] }), jahe: B('Jahe', 'hutan', 3500, 'Bahan jamu'), daunobat: B('Daun obat', 'hutan', 4000, 'Bahan racikan Nyai Rampi', { makan: [0, 0, 8] }),
   telur: B('Telur', 'ternak', 8000, 'Dari ayammu'), susu: B('Susu', 'ternak', 28000, 'Dari sapimu', { makan: [10, 25, 4] }),
   daging: B('Daging', 'buru', 7000, 'Hasil buruan. Enak dibikin sate'), kulitrusa: B('Kulit rusa', 'buru', 14000, 'Bahan jahitan yang bagus'), tanduk: B('Tanduk rusa', 'buru', 18000, 'Buat pajangan'), kulitular: B('Kulit ular', 'buru', 10000, 'Licin dan mengkilap'), taring: B('Taring babi', 'buru', 11000, 'Tajam'), bulu: B('Bulu ayam hutan', 'buru', 3000, 'Warna-warni'), bulukelinci: B('Bulu kelinci', 'buru', 3500, 'Lembut banget'),
+  buket: B('Buket bunga', 'cinta', 0, 'Kasih ke orang yang kamu suka. Hatinya harus 4 dulu', { harga: 30000 }), cincin: B('Cincin emas', 'cinta', 0, 'Kasih ke pacarmu kalau udah yakin'),
   arca: B('Arca kecil', 'kuno', 18000, 'Peninggalan candi. Pak Surya nyariin ini'), koin: B('Koin kuno', 'kuno', 8000, 'Peninggalan candi. Pak Surya nyariin ini'), guci: B('Guci', 'kuno', 15000, 'Peninggalan candi. Pak Surya nyariin ini'), keris: B('Keris', 'kuno', 35000, 'Peninggalan candi. Pak Surya nyariin ini'), topeng: B('Topeng', 'kuno', 25000, 'Peninggalan candi. Pak Surya nyariin ini'), prasasti: B('Prasasti', 'kuno', 50000, 'Peninggalan candi. Pak Surya nyariin ini'),
   nasi: B('Nasi bungkus', 'makan', 0, 'Nasi, telur, dan sambal', { harga: 12000, makan: [40, 0, 5] }), esteh: B('Es teh', 'makan', 0, 'Dingin dan manis', { harga: 5000, makan: [2, 38, 0] }), air: B('Air botol', 'makan', 0, 'Air putih', { harga: 3000, makan: [0, 30, 0] }), sate: B('Sate', 'makan', 12000, 'Gurih, bikin kenyang lama', { harga: 28000, makan: [60, 0, 12] }), sayur: B('Sayur asem', 'makan', 11000, 'Segar, kenyang sekalian minum', { harga: 15000, makan: [32, 22, 8] }), jamu: B('Jamu', 'makan', 0, 'Pahit, tapi badan jadi enak', { harga: 14000, makan: [0, 18, 35] }), obat: B('Obat', 'makan', 0, 'Nyembuhin luka', { harga: 25000, makan: [0, 0, 70] }),
-  tumis: B('Tumis sayur', 'makan', 15000, 'Masakan rumahan', { makan: [34, 0, 8] }), nasgor: B('Nasi goreng', 'makan', 46000, 'Masakan sendiri selalu lebih enak', { makan: [70, 0, 12] }), pepes: B('Pepes ikan', 'makan', 20000, 'Wangi daun pisang', { makan: [58, 0, 20] }), sup: B('Sup ikan', 'makan', 16000, 'Hangat, kenyang sekalian minum', { makan: [45, 25, 18] }), gorengan: B('Gorengan', 'makan', 9000, 'Renyah', { makan: [28, 0, 2] }), gosong: B('Masakan gosong', 'makan', 0, 'Pahit. Yah, masih bisa dimakan sih', { makan: [10, 0, 0], ikon: 'sate' })
+  tumis: B('Tumis sayur', 'makan', 15000, 'Masakan rumahan', { makan: [34, 0, 8] }), nasgor: B('Nasi goreng', 'makan', 46000, 'Masakan sendiri selalu lebih enak', { makan: [70, 0, 12] }), pepes: B('Pepes ikan', 'makan', 20000, 'Wangi daun pisang', { makan: [58, 0, 20] }), sup: B('Sup ikan', 'makan', 16000, 'Hangat, kenyang sekalian minum', { makan: [45, 25, 18] }), gorengan: B('Gorengan', 'makan', 9000, 'Renyah', { harga: 16000, makan: [28, 0, 2] }), kopi: B('Kopi', 'makan', 0, 'Racikan kedai. Bikin melek', { harga: 9000, makan: [4, 24, 5] }), gosong: B('Masakan gosong', 'makan', 0, 'Pahit. Yah, masih bisa dimakan sih', { makan: [10, 0, 0], ikon: 'sate' })
 };
 export const bagus = k => k.endsWith('+'), dasar = k => k.replace('+', ''), jenisKunci = k => k.includes(':') ? k.split(':')[0] : '', isiKunci = k => k.split(':')[1];
 const ikanMakan = i => [Math.round(26 + 7 * Math.min(6, i.kelas)), 0, 4 + i.kelas];
@@ -102,17 +103,22 @@ export const KUNO = [['koin', 30], ['guci', 18], ['arca', 16], ['topeng', 11], [
 
 /* toko: jual = yang dijual ke pemain, beli = jenis barang yang dibeli dari pemain */
 export const TOKO = {
-  toko: { nama: 'Toko bibit', jaga: 'tini', buka: [7, 18], tab: ['bibit'], barang: ['pupuk'] },
+  toko: { nama: 'Toko bibit', jaga: 'tini', buka: [7, 18], tab: ['bibit'], barang: ['pupuk', 'buket'] },
   pancing: { nama: 'Toko pancing', jaga: 'jono', buka: [6, 19], tab: ['barang', 'alat'], barang: ['cacing', 'udang', 'kilau', 'joran'], alat: ['joran'] },
   ikan: { nama: 'Jual ikan', jaga: 'marni', buka: [6, 19], tab: ['jual'], beli: ['ikan'] },
   warung: { nama: 'Warung makan', jaga: 'yati', buka: [6, 21], tab: ['barang', 'jual'], barang: ['nasi', 'sayur', 'sate', 'esteh', 'air'], beli: ['makan'] },
-  bengkel: { nama: 'Bengkel besi', jaga: 'marto', buka: [7, 18], tab: ['alat', 'bangun'], alat: ['cangkul', 'gembor', 'arit', 'kapak', 'palu'] },
+  bengkel: { nama: 'Bengkel besi', jaga: 'marto', buka: [7, 18], tab: ['alat', 'bangun', 'cincin'], alat: ['cangkul', 'gembor', 'arit', 'kapak', 'palu'] },
   buru: { nama: 'Toko berburu', jaga: 'togar', buka: [7, 19], tab: ['barang', 'jual', 'servis'], barang: ['ketapel', 'busur', 'panah', 'perangkap'], beli: ['buru'] },
-  klinik: { nama: 'Klinik', jaga: 'rina', buka: [7, 20], tab: ['barang', 'obati'], barang: ['obat'] },
-  dimas: { nama: 'Peternakan', jaga: 'dimas', buka: [7, 18], tab: ['ternak', 'barang'], barang: ['pakan', 'sikat', 'emberperah'] },
+  klinik: { nama: 'Klinik', jaga: 'rina', bantu: 'wati', buka: [7, 20], tab: ['barang', 'obati'], barang: ['obat'] },
+  dimas: { nama: 'Peternakan', jaga: 'dimas', bantu: 'joko', buka: [7, 18], tab: ['ternak', 'barang'], barang: ['pakan', 'sikat', 'emberperah'] },
+  kedai: { nama: 'Kedai kopi', jaga: 'nadia', bantu: 'mira', buka: [7, 21], tab: ['barang'], barang: ['kopi', 'esteh', 'gorengan', 'nasi'] },
+  nelayan: { nama: 'Lapak nelayan', jaga: 'raka', bantu: 'darto', buka: [8, 18], tab: ['segar'], segar: ['kembung', 'bandeng', 'cumi', 'kepiting'] },
+  kayu: { nama: 'Bengkel kayu', jaga: 'galih', bantu: 'yoga', buka: [8, 17], tab: ['barang', 'jual'], barang: ['kayu'], beli: ['bahan'] },
   lilis: { nama: 'Jahitan Teh Lilis', jaga: 'lilis', buka: [8, 19], tab: ['tas'] },
   rampi: { nama: 'Ramuan Nyai Rampi', jaga: 'rampi', buka: [7, 20], tab: ['barang', 'jual'], barang: ['jamu', 'obat', 'pupuk'], beli: ['hutan'] },
   surya: { nama: 'Koleksi Pak Surya', jaga: 'surya', buka: [8, 20], tab: ['kuno'], beli: ['kuno'] },
   jamu: { nama: 'Jamu Mbok Inah', jaga: 'inah', buka: [6, 20], tab: ['barang'], barang: ['jamu', 'air'] }
 };
 export const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+/* cincin dari Pak Marto */
+export const CINCIN = [150000, { bijihemas: 3 }];

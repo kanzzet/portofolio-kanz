@@ -1,7 +1,7 @@
 /* Film pembuka Kebun Diary: kebun Nenek dulu, kebun yang ditinggal, pikap dari kota, dan sampai di rumah.
    Semuanya pakai dunia yang sama dengan permainannya, jadi nggak ada yang perlu diunduh lagi. */
 import * as T from '../vendor/three.module.min.js';
-import { lantai, tinggi } from './kebun-peta.js?v=5';
+import { lantai, tinggi } from './kebun-peta.js?v=6';
 const { min, max, sin, cos, abs, atan2, hypot, PI } = Math, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => max(a, min(b, v)), halus = k => (k = cl(k)) * k * (3 - 2 * k);
 const RUTE = [[27, 0], [12, 0], [0, 0], [-12, -1], [-18.6, -4.4]], PANJANG = RUTE.slice(1).map((p, i) => hypot(p[0] - RUTE[i][0], p[1] - RUTE[i][1])), TOTAL = PANJANG.reduce((a, b) => a + b);
 const diRute = s => { s = cl(s, 0, TOTAL); for (let i = 0; i < PANJANG.length; i++) { if (s <= PANJANG[i] || i === PANJANG.length - 1) { const k = s / PANJANG[i], a = RUTE[i], b = RUTE[i + 1]; return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; } s -= PANJANG[i]; } };

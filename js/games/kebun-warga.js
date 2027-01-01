@@ -1,6 +1,7 @@
 /* Warga Desa Bakumpai: jadwal, obrolan, kesukaan, ulang tahun, dan misi. {n} diganti nama pemain.
    jadwal: [jam mulai, 'rumah' atau nama bangunan atau [x, z], arah hadap]. o: resep tokoh (sisanya di kebun-karakter.js).
    ultah: [musim, tanggal]. hati: cerita yang kebuka kalau hatinya sudah sekian, sekali saja. */
+import { WARGA_BARU } from './kebun-jodoh.js?v=6';
 const SEMUA = [
   { id: 'kades', nama: 'Pak Wiryo', kerja: 'Kepala desa', suka: ['semangka', 'padi'], ultah: [0, 9], jadwal: [[6, 'rumah'], [8, 'balai'], [12, [36, 5], .4], [14, 'balai'], [17, 'rumah']], o: { baju: '#b5733a', baju2: '#f2c53d', celana: '#3a3f4a', rambut: '#4a4648', kumis: '#4a4648', topi: 'peci', kacamata: 1 },
     kenal: ['Kamu {n}, cucunya Bu Darmi? Selamat datang di Desa Bakumpai.', 'Nenekmu titip kebun ini sama saya. Lama nggak ada yang ngurus, rumputnya udah di mana-mana.', 'Alatnya udah saya taruh di tasmu, sekalian bibit kangkung. Cangkul tanahnya, tanam, terus siram tiap hari.', 'Jaga badan juga. Makan, minum, jangan kerja sampai lewat tengah malam.'],
@@ -112,8 +113,9 @@ const SEMUA = [
     hati: { 2: { teks: ['Nenek nyimpen ini dari hasil kebun dulu. Sekarang punyamu.'], uang: 200000 }, 4: { teks: ['Nenek dulu juga nulis buku harian. Halaman terakhirnya kosong.', 'Kamu yang nerusin, ya.'], barang: { 'semangka+': 3 } } } }
 ];
 SEMUA.at(-1).o = { gaya: 'ibu', topi: 'hijab', kerudung: '#e2a93b', baju: '#4a8f94', celana: '#2f6a72', kacamata: 1, besar: .92 };
+SEMUA.splice(-1, 0, ...WARGA_BARU);
 export const WARGA = SEMUA.slice(0, -1), NENEK = SEMUA.at(-1);
-export const PEMESAN = ['kades', 'marto', 'dimas', 'laras', 'karso', 'udin', 'yati', 'slamet', 'inah', 'rina', 'tarno', 'dewi', 'mahmud', 'lilis', 'wulan'];
+export const PEMESAN = ['kades', 'marto', 'dimas', 'laras', 'karso', 'udin', 'yati', 'slamet', 'inah', 'rina', 'tarno', 'dewi', 'mahmud', 'lilis', 'wulan', 'nadia', 'raka', 'galih', 'misa', 'sri', 'darto'];
 export const SURAT = ['Buat {n}, cucu Nenek.', 'Kaki Nenek udah nggak kuat lagi, jadi Nenek tinggal dulu di kota sama tantemu.', 'Tapi tiap malam Nenek kepikiran kebun di Bakumpai. Rumputnya pasti udah tinggi.', 'Kalau kamu lagi capek sama kota, pulanglah ke sana. Rumahnya kecil, tapi pintunya selalu kebuka.', 'Rocky juga nungguin. Dia suka dielus. Peluk, Nenek Darmi.'];
 
 /* misi berurutan. c dan n: hitungan di S.c. cek(S, b): b punya punya(k). ke: id warga, atau nama tempat di TITIK (kebun.js) */
@@ -145,5 +147,7 @@ export const MISI = [
   { teks: 'Renovasi rumah Nenek', ke: 'bengkel', cek: S => S.bangun.rumah || S.dibangun === 'rumah', kabar: 'Kalau rumahnya bagus lagi, Nenek bisa pulang.' },
   { teks: 'Sambut Nenek di rumah', ke: 'nenek', cek: S => S.kenal.nenek, kabar: 'Tidur dulu semalam, rumahnya lagi dikerjain.' },
   { teks: 'Tangkap satu ikan legenda', n: 1, c: 'legenda', kabar: 'Tanya Bang Jono, Nyai Rampi, atau cek buku ikan.', hadiah: { uang: 150000 } },
-  { teks: 'Panen semua 14 tanaman', cek: (S, b) => b.jenis >= 14, maju: (S, b) => [b.jenis, 14], hadiah: { uang: 300000 } }
+  { teks: 'Panen semua 14 tanaman', cek: (S, b) => b.jenis >= 14, maju: (S, b) => [b.jenis, 14], hadiah: { uang: 300000 } },
+  { teks: 'Kasih buket ke orang yang kamu suka', cek: S => S.pacar || S.nikah, kabar: 'Buketnya dijual Bu Tini. Cek halaman Jodoh di jurnal, hatinya harus 4 dulu.' },
+  { teks: 'Nikah di alun-alun', cek: S => S.nikah, kabar: 'Langkahnya ada di halaman Jodoh di jurnal.', hadiah: { uang: 200000 } }
 ];

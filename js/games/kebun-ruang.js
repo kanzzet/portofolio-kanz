@@ -1,7 +1,7 @@
 /* Bagian dalam semua rumah dan bangunan di Desa Bakumpai. Ruangannya (kelas Ruang) dan perabot dasarnya dipakai bareng Mancing Nusantara.
    Ruangan: x -3.5..3.5, z -2.7..2.7, pintu keluar di tengah bawah.
    isi: [perabot, x, z, putar, warna]. lihat: [x, z, tulisan]. meja: tempat pemain berdiri buat belanja. jaga: tempat penjaganya. duduk: tempat penghuni waktu di rumah */
-import { Ruang, PERABOT, K, C, B, O, LEBAR, DALAM } from './mancing-rumah.js?v=3';
+import { Ruang, PERABOT, K, C, B, O, LEBAR, DALAM } from './mancing-rumah.js?v=4';
 const { PI, sin, cos } = Math, HP = PI / 2, KY = '#8a5a36', KT = '#6b4429', PTH = '#fff8ec', BATU = '#8f959c';
 const deret = (n, f) => Array.from({ length: n }, (_, i) => f(i)).flat();
 const rakDinding = (l, isi) => [[K(KY, 0, .85, -.16, l, 1.7, .05), ...[-l / 2, l / 2].map(x => K(KT, x, .85, 0, .06, 1.7, .38)), ...[.06, .62, 1.18, 1.7].map(y => K('#a8744a', 0, y, 0, l, .05, .38)), ...isi], l + .05, .4];

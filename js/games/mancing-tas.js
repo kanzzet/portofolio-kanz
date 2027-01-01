@@ -1,6 +1,6 @@
 /* Isi tas pemain: dikelompokkan per tab, tiap barang satu kotak. Hanya data, tampilannya di mancing.js */
 import { UMPAN, BARANG, PER_ID, ZONA } from './mancing-data.js?v=2';
-import { SKIN } from './mancing-skin.js?v=1';
+import { SKIN } from './mancing-skin.js?v=2';
 import { MAKANAN, KOREK, gbr } from './mancing-warga.js?v=3';
 const G = 'stroke="#3b2f2a" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"';
 const joran = (a, b) => gbr(`<path d="M12 45 70 6" stroke="#3b2f2a" stroke-width="6" stroke-linecap="round"/><path d="M12 45 70 6" stroke="${a}" stroke-width="3" stroke-linecap="round"/><path d="M12 45 26 35.500" stroke="#5a3a28" stroke-width="6" stroke-linecap="round"/><path d="M70 6q5 14 0 26" fill="none" stroke="#7a8794" stroke-width="1.500"/><path d="M70 32q0 7-5 5" fill="none" stroke="#3b2f2a" stroke-width="2"/><circle cx="34" cy="37" r="6.500" fill="${b}" ${G}/><circle cx="34" cy="37" r="2" fill="#3b2f2a"/>`);

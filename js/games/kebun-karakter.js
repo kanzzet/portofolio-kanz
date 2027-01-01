@@ -1,10 +1,10 @@
 /* Karakter Kebun Diary: tokoh chibi dari mancing-orang.js ditambah pakaian dan perlengkapan khas tiap orang. */
 import * as T from '../vendor/three.module.min.js';
-import { Orang } from './mancing-orang.js?v=2';
-import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=7';
-import { satu, bahan } from './mancing-orang.js?v=2';
-import { rapatkan } from './kebun-bentuk.js?v=7';
-import { WARGA, NENEK } from './kebun-warga.js?v=7';
+import { Orang } from './mancing-orang.js?v=3';
+import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=8';
+import { satu, bahan, rinci } from './mancing-orang.js?v=3';
+import { rapatkan } from './kebun-bentuk.js?v=8';
+import { WARGA, NENEK } from './kebun-warga.js?v=8';
 const { PI } = Math;
 const putar = (w, p, y, z = 0, r = [0, 0, 0], s = [1, 1, 1]) => ({ g: new T.LatheGeometry(p.map(q => new T.Vector2(...q)), 28).toNonIndexed(), w, p: [0, y, z], s, r });
 const cincin = (w, R, r, x, y, z, rot, s = [1, 1, 1], busur = PI * 2) => ({ g: new T.TorusGeometry(R, r, 8, 26, busur).toNonIndexed(), w, p: [x, y, z], r: rot, s });
@@ -133,7 +133,7 @@ const CALON = {
       n.badan.add(tokoh([O('#e9edf5', 0, .638, .205, .03, .036, .012), O('#2a2632', .012, .645, .213, .024, .028, .01)], 0));
       n.ki.add(grup([X('#5a3f8a', 0, 0, 0, .25, .32, .065), X('#fffaf0', .008, 0, 0, .245, .3, .048), O('#ffd54a', 0, .03, .035, .05, .05, .006), O('#5a3f8a', .017, .042, .04, .04, .04, .005), X('#ffd54a', 0, -.1, .034, .13, .012, .004)], [-.01, -.42, .05], [0, -.25, 0])); }, tangan: [[-.05, 0, .5], [-.35, 0, -.2]] }
 };
-for (const [id, w] of Object.entries(CALON)) { DATA[id] = { ...w.o, rambut: '#010203' }; TAMBAH[id] = { k: [...dasarKepala(w.o.kulit, w.o.rambut), ...w.k()], b: w.b(), kaki: w.kaki }; BARU[id] = { ...w, pasang: n => { cukur(n.kepala.geometry); w.pasang(n); n.kepala.add(wajah(w.mata, w.alis || w.o.rambut, id === 'nadia' || id === 'misa')); if (w.kaca) n.kepala.add(polos([...cermin(s => [cincin('#c99a3a', .092, .0085, s * .138, .272, .342, [0, s * .33, 0])]), cincin('#c99a3a', .035, .008, 0, .285, .366, [0, 0, 0], [1, .5, 1], PI)])); } }; }
+for (const [id, w] of Object.entries(CALON)) { DATA[id] = { ...w.o, rambut: '#010203' }; TAMBAH[id] = { k: [...dasarKepala(w.o.kulit, w.o.rambut), ...w.k()], b: w.b(), kaki: w.kaki }; BARU[id] = { ...w, pasang: n => { cukur(n.kepala.geometry); w.pasang(n); if (!POTRET) n.kepala.add(wajah(w.mata, w.alis || w.o.rambut, id === 'nadia' || id === 'misa')); if (w.kaca) n.kepala.add(polos([...cermin(s => [cincin('#c99a3a', .092, .0085, s * .138, .272, .342, [0, s * .33, 0])]), cincin('#c99a3a', .035, .008, 0, .285, .366, [0, 0, 0], [1, .5, 1], PI)])); } }; }
 for (const [id, w] of Object.entries(BARU)) { if (CALON[id]) continue; DATA[id] = w.o; TAMBAH[id] = { k: w.k?.(), b: w.b?.(), kaki: w.kaki }; }
 /* pose diam khas, dipanggil setelah maju() */
 export function posekan(n, id) { if (n.polos) return; const t = BARU[id]?.tangan; if (t) [n.ka, n.ki].forEach((o, i) => { if (t[i]) o.rotation.set(...t[i]); }); }
@@ -146,8 +146,41 @@ function gabung(n) {
     for (const o of buang) o.removeFromParent(); for (const q of baru) induk.add(q);
   }
 }
+/* ---------- potret: tokoh buat banner obrolan. Lebih halus, dan mata, alis, sama mulutnya lepas biar bisa ganti ekspresi ---------- */
+let POTRET = 0;
+/* urutan bagian kepala di kelas Orang: kulit, dua kuping, terus mata, kilau, alis tiap sisi. mulutnya bagian kedua dari wajah halus */
+function copotWajah(n) {
+  const potong = (g, a, b) => { for (const k of ['position', 'normal', 'color']) { const d = g.attributes[k].array, r = new Float32Array(d.length - (b - a) * 3); r.set(d.subarray(0, a * 3)); r.set(d.subarray(b * 3), a * 3); g.setAttribute(k, new T.BufferAttribute(r, 3)); } };
+  const isi = (w, h) => new T.SphereGeometry(1, w, h).index.count, b = isi(32, 24), k = isi(18, 14), halus = n.kepala.children.at(-1).geometry; potong(n.kepala.geometry, b * 3, b * 3 + (b + k + 36) * 2); potong(halus, k, k + new T.TorusGeometry(.042, .0095, 6, 14, PI * .8).index.count);
+}
+const lengkung = (w, r, t, x, y, z, rot, busur = PI * .8, s = [1, 1, 1]) => ({ g: new T.TorusGeometry(r, t, 8, 22, busur).toNonIndexed(), w, p: [x, y, z], r: rot, s });
+export function potret(scene, id, kosong) {
+  rinci(2); POTRET = 1; let n; try { n = buat(scene, id, kosong); } finally { rinci(1); POTRET = 0; }
+  const c = CALON[id], o = c?.o || DATA[id], cewek = id === 'nadia' || id === 'misa', HT = '#2b2430', rambut = c ? c.alis || o.rambut : o.rambut || '#3a2a26', grup = (b, induk = n.kepala) => { const g = new T.Group(); g.add(polos(b)); induk.add(g); return g; };
+  n.g.scale.setScalar(o.besar < .9 ? .94 : 1); const sisi = f => [-1, 1].map(s => f(s));
+  n.mata = sisi(s => { const g = grup(c ? [O(HT, 0, 0, 0, .049, .078, .03, [0, s * .35, 0]), O(c.mata, s * .003, -.023, .018, .034, .043, .016, [0, s * .35, 0]), O(HT, s * .002, -.008, .027, .016, .024, .01, [0, s * .35, 0]), O('#ffffff', .016, .032, .03, .017, .021, .009), O('#ffffff', -.014, -.032, .033, .008, .009, .006)] : [O(HT, 0, 0, -.002, .045, .068, .03, [0, s * .35, 0]), O('#ffffff', .016, .027, .024, .015, .019, .01), O('#ffffff', -.012, -.03, .026, .007, .008, .006)]); g.position.set(s * .137, .27, .304); return g; });
+  n.bulu = c ? sisi(s => grup(cewek ? [helai(HT, [s * .086, .318, .336], [s * .14, .392, .335], [s * .2, .318, .29], .014), helai(HT, [s * .178, .332, .306], [s * .212, .338, .29], [s * .24, .37, .262], .013)] : [helai(HT, [s * .09, .325, .334], [s * .14, .378, .334], [s * .195, .322, .292], .011)])) : [];
+  n.alis = sisi(s => { const g = grup(c ? [cewek ? helai(rambut, [s * -.065, .005, .01], [0, .042, .005], [s * .065, -.008, -.04], .0115) : helai(rambut, [s * -.08, 0, .012], [0, .038, .006], [s * .082, -.018, -.055], .02)] : [X(rambut, 0, 0, 0, .075, .02, .02, [0, s * .35, s * .05])]); g.position.set(s * (c ? .15 : .135), c ? .4 : .372, c ? .32 : .31); g.userData.y = g.position.y; return g; });
+  if (c) { if (cewek) grup(sisi(s => O('#ff8f8f', s * .222, .18, .262, .052, .028, .018, [0, s * .6, 0]))); if (c.kaca) grup([...cermin(s => [cincin('#c99a3a', .092, .0085, s * .138, .272, .342, [0, s * .33, 0])])]); }
+  /* mata merem (bulan sabit ke bawah) dan mata ketawa (ke atas) */
+  const sabit = atas => grup(sisi(s => lengkung(HT, .048, .0105, s * .137, atas ? .245 : .285, .322, [0, s * .38, atas ? PI * .1 : PI * 1.1]))); n.merem = sabit(0); n.ketawa = sabit(1);
+  const my = o.kumis || o.janggut ? .15 : .188, merah = '#a84a3a', gelap = '#7a2c2a'; n.mulut = {
+    senyum: grup([lengkung(merah, .042, .0095, 0, my, .315, [.35, 0, PI * 1.1])]), sedih: grup([lengkung(merah, .034, .0095, 0, my - .035, .312, [.2, 0, PI * .1])]),
+    lebar: grup([{ g: new T.SphereGeometry(1, 24, 14, 0, PI * 2, PI / 2, PI / 2).toNonIndexed(), w: gelap, p: [0, my + .01, .3], s: [.066, .066, .034] }, O(gelap, 0, my + .008, .3, .066, .006, .034), O('#ff8f86', 0, my - .032, .316, .032, .017, .014)]),
+    bulat: grup([O(gelap, 0, my - .012, .314, .026, .034, .014)]), ngomong: grup([O(gelap, 0, 0, 0, .04, .03, .02), O('#ff8f86', 0, -.014, .01, .024, .012, .012)]) };
+  n.mulut.ngomong.position.set(0, my - .008, .311); n.rona = grup(sisi(s => O('#ff7a78', s * .218, .183, .262, .066, .036, .021, [0, s * .6, 0])));
+  n.rasa = ''; n.kedip = 1.5; n.warna = o.kemeja || (o.topi === 'hijab' && o.kerudung) || o.baju || '#8fb96a'; return n;
+}
+const ALIS = { biasa: [0, 0], senang: [.014, 0], malu: [.016, .2], kaget: [.034, 0], sedih: [.008, .34] };
+/* rasa: biasa, senang, malu, kaget, sedih. ngomong: teksnya lagi jalan */
+export function ekspresi(n, rasa, ngomong, dt) {
+  const t = n.t; if ((n.kedip -= dt) < -.13) n.kedip = 1.8 + Math.random() * 2.6; const merem = n.kedip < 0, ketawa = rasa === 'senang', tutup = !ketawa && (merem || rasa === 'malu' && !ngomong && t % 5 < 2.2);
+  n.ketawa.visible = ketawa; n.merem.visible = tutup; const s = rasa === 'kaget' ? 1.13 : rasa === 'sedih' ? .88 : 1; for (const m of n.mata) { m.visible = !ketawa && !tutup; m.scale.set(1, s, 1); } for (const b of n.bulu) b.visible = !ketawa && !tutup;
+  n.alis.forEach((a, i) => { const [y, r] = ALIS[rasa], k = Math.min(1, dt * 12); a.position.y += (a.userData.y + y - a.position.y) * k; a.rotation.z += ((i ? -1 : 1) * r - a.rotation.z) * k; });
+  const buka = ngomong && Math.sin(t * 19) + Math.sin(t * 11.3) * .6 > -.25, pakai = buka ? 'ngomong' : ketawa ? 'lebar' : rasa === 'kaget' ? 'bulat' : rasa === 'sedih' ? 'sedih' : 'senyum'; for (const k in n.mulut) n.mulut[k].visible = k === pakai; if (buka) n.mulut.ngomong.scale.y = .75 + Math.abs(Math.sin(t * 13)) * .6; n.rona.visible = rasa === 'malu';
+}
 export function buat(scene, id, polos = 0) {
-  const n = new Orang(scene, DATA[id]), t = TAMBAH[id] || {}; if (t.k?.length) n.kepala.add(tokoh(t.k)); if (t.b?.length) n.badan.add(tokoh(t.b));
+  const n = new Orang(scene, DATA[id]), t = TAMBAH[id] || {}; if (POTRET) copotWajah(n); if (t.k?.length) n.kepala.add(tokoh(t.k)); if (t.b?.length) n.badan.add(tokoh(t.b));
   if (id === 'cewek') { /* dua kepang */ const w = '#6a3f28'; n.kepala.add(tokoh([-1, 1].flatMap(s => [[.36, .2, .02, .085], [.385, .08, .05, .08], [.385, -.04, .08, .07], [.375, -.17, .1, .05]].map(([x, y, z, r]) => O(w, s * x, y, z, r, r * .95, r * .9)).concat(O('#ff8aa8', s * .38, -.105, .09, .055, .03, .05))))); }
   if (t.kaki) for (const k of [n.kki, n.kka]) k.add(tokoh([Y(t.kaki, 0, -.225, 0, .092, .085, .13), cincin('#fff6e0', .09, .014, 0, -.165, 0, [PI / 2, 0, 0])]));
   if (Array.isArray(t.ki) && t.ki.length) n.ki.add(tokoh(t.ki)); else if (t.ki === 'buku') n.alat('buku');
@@ -159,7 +192,7 @@ export function buat(scene, id, polos = 0) {
   if (polos) { const tetap = new Set([n.ki, n.ka, n.kki, n.kka, n.kepala]); for (const q of [n.badan, n.ki, n.ka]) for (const c of [...q.children]) if (!c.isMesh && !tetap.has(c)) q.remove(c); n.al = {}; n.jr = null; n.polos = 1; }
   gabung(n);
   /* titik kembar disatukan, dan yang lagi nggak kelihatan nggak ikut dihitung */
-  n.g.traverse(m => { if (m.isMesh) rapatkan(m.geometry); }); n.g.updateMatrixWorld = function (f) { if (this.visible) T.Object3D.prototype.updateMatrixWorld.call(this, f); };
+  if (!POTRET) n.g.traverse(m => { if (m.isMesh) rapatkan(m.geometry); }); n.g.updateMatrixWorld = function (f) { if (this.visible) T.Object3D.prototype.updateMatrixWorld.call(this, f); };
   n.tk = !!t.tongkat; return n;
 }
 /* riasan pengantin: ronce melati di leher, yang cewek pakai mahkota. balik daftar mesh yang harus dilepas lagi */

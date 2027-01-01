@@ -2,7 +2,7 @@
 <!-- Bikin satu lembar ikon buat Kebun Diary. Jalankan: node tools/kebun-ikon.mjs -->
 <script type=module>
 import { ALAT, LAIN_ALAT, PANEN, BIBIT, LAIN, Juru } from './kebun-barang.js';
-import { IKAN } from '../js/games/kebun-ikan.js?v=7'; import { lukis } from '../js/games/mancing-gambar.js?v=2';
+import { IKAN } from '../js/games/kebun-ikan.js?v=8'; import { lukis } from '../js/games/mancing-gambar.js?v=2';
 const MR = { cangkul: [0, -.45, -.5], gembor: [0, -.3, 0], arit: [0, -.2, -.2], kapak: [0, -.35, -.5], palu: [0, -.45, -.5], joran: [0, 0, 0], busur: [0, -.2, -.6], panah: [0, -.2, -.6], perangkap: [.25, -.4, 0], keris: [0, -.2, .6], kayu: [0, -.5, 0], topeng: [-.3, -.3, 0], prasasti: [-.2, -.35, 0], kulitrusa: [-.35, -.15, 0], koin: [-.3, -.2, 0], daging: [-.3, -.2, 0], sate: [-.2, -.2, -.5], semangka: [-.1, -.1, 0], udang: [0, 0, 0], kilau: [0, -.2, 0] };
 for (const k of ['kulitular', 'tanduk', 'taring', 'bulu', 'melati']) MR[k] = [-.35, 0, 0]; for (const k of ['padi', 'bayam', 'kangkung', 'daunobat']) MR[k] = [-.3, 0, 0];
 const PX = 96, KOL = 12, daftar = []; for (const [k, f] of Object.entries(ALAT)) for (const t of [0, 1, 2]) daftar.push([k + t, f(t), MR[k]]); for (const [k, f] of Object.entries(LAIN_ALAT)) daftar.push([k, f(), MR[k]]); for (const [k, f] of Object.entries(PANEN)) daftar.push([k, f(), MR[k]]); for (const [k, f] of Object.entries(BIBIT)) daftar.push(['bibit:' + k, f(), [-.2, -.3, 0]]); for (const [k, f] of Object.entries(LAIN)) daftar.push([k, f(), MR[k]]); for (const i of IKAN) daftar.push(['ikan:' + i.id, i]);

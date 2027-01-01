@@ -3,8 +3,10 @@ import * as T from '../vendor/three.module.min.js';
 const { sin, cos, min, max, abs, PI, atan2, hypot, random } = Math, lerp = (a, b, k) => a + (b - a) * k;
 const bagi = (() => { const g = {}; return (k, f) => g[k] ||= f(); });
 let G = bagi(); const _m = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _v = new T.Vector3(), _s = new T.Vector3(), _n = new T.Matrix3(), _c = new T.Color();
-const bola = () => G('b', () => new T.SphereGeometry(1, 16, 12).toNonIndexed()), kecil = () => G('k', () => new T.SphereGeometry(1, 9, 7).toNonIndexed()), kotak = () => G('x', () => new T.BoxGeometry(1, 1, 1).toNonIndexed());
-const kapsul = (r, h) => G(`c${r},${h}`, () => new T.CapsuleGeometry(r, h, 5, 12).toNonIndexed()), putar = (k, p, n = 18) => G('l' + k, () => new T.LatheGeometry(p.map(q => new T.Vector2(...q)), n).toNonIndexed());
+/* rinci 2: bola dan putaran dua kali lebih halus, buat tokoh yang dilihat dari dekat */
+let RI = 1; export const rinci = n => { RI = n; };
+const bola = () => G('b' + RI, () => new T.SphereGeometry(1, 16 * RI, 12 * RI).toNonIndexed()), kecil = () => G('k' + RI, () => new T.SphereGeometry(1, 9 * RI, 7 * RI).toNonIndexed()), kotak = () => G('x', () => new T.BoxGeometry(1, 1, 1).toNonIndexed());
+const kapsul = (r, h) => G(`c${r},${h}`, () => new T.CapsuleGeometry(r, h, 5, 12).toNonIndexed()), putar = (k, p, n = 18) => G('l' + RI + k, () => new T.LatheGeometry(p.map(q => new T.Vector2(...q)), n * RI).toNonIndexed());
 const O = (w, x, y, z, a, b = a, c = a, r, g = bola()) => ({ g, w, p: [x, y, z], s: [a, b, c], r });
 const k_ = (w, x, y, z, a, b, c, r) => O(w, x, y, z, a, b, c, r, kotak()), t_ = (w, x, y, z, a, b, c, r) => O(w, x, y, z, a, b, c, r, kecil());
 /* helai rambut meruncing: pangkal, tengah, ujung */

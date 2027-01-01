@@ -1,8 +1,8 @@
 /* Peta Desa Bakumpai: digambar ulang tiap digeser, jadi tetap tajam sedekat apa pun. */
-import { X0, Z0, LX, LZ, tinggi, noise, jarakPantai, RUMAH, TEMPAT, JALAN, SAWAH, JEMBATAN, DERMAGA, HALAMAN, PADANG, LAPANGAN, CANDI, TAMBANG, SUMUR, KX, KZ } from './kebun-peta.js?v=7';
-import { KOLOM, BARIS } from './kebun-data.js?v=7';
-import * as Q from './kebun-sim.js?v=7';
-import { GBR } from './kebun-layar.js?v=7';
+import { X0, Z0, LX, LZ, tinggi, noise, jarakPantai, RUMAH, TEMPAT, JALAN, SAWAH, JEMBATAN, DERMAGA, HALAMAN, PADANG, LAPANGAN, CANDI, TAMBANG, SUMUR, KX, KZ } from './kebun-peta.js?v=8';
+import { KOLOM, BARIS } from './kebun-data.js?v=8';
+import * as Q from './kebun-sim.js?v=8';
+import { GBR } from './kebun-layar.js?v=8';
 const { min, max, abs, hypot, sin, cos, PI, round, exp } = Math, cl = (v, a, b) => min(b, max(a, v)), TINTA = '#4a3427', KERTAS = '#fff6e0', DEKAT = 20;
 const RUMPUT = [[126, 190, 92], [152, 204, 104], [200, 186, 98], [208, 166, 92]], DAUN = [['#3f8450', '#5aa35c'], ['#4d9455', '#74b862'], ['#7f8f48', '#a3ad58'], ['#b8702f', '#dc9a45']];
 const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.textContent = isi; return e; };

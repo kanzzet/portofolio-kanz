@@ -18,8 +18,7 @@ export const LAYAR = `
     <div class="kb-baris1"><button id="kb-hari" type="button" aria-label="Kalender"><i id="kb-cuaca" aria-hidden="true"></i><span><b id="kb-jam"></b><small id="kb-tgl"></small></span></button><b id="kb-uang" class="kb-pil"></b></div>
     <div class="kb-bars">${bar('nyawa', 'Nyawa')}${bar('makan', 'Kenyang')}${bar('minum', 'Minum')}</div>
   </div>
-  <div class="kb-kanan"><button id="kb-o-misi" type="button" aria-label="Quest">${GBR.misi}</button><button id="kb-o-tas" type="button" aria-label="Tas">${GBR.tas}</button><button id="kb-o-peta" type="button" aria-label="Peta">${GBR.peta}</button><button id="kb-o-jurnal" type="button" aria-label="Jurnal">${GBR.jurnal}</button><button id="kb-o-jeda" type="button" aria-label="Jeda">${GBR.jeda}</button></div>
-  <div id="kb-balon" hidden></div><div id="kb-seru" hidden>!</div><div id="kb-petunjuk" hidden></div>
+  <div class="kb-kanan"><button id="kb-o-misi" type="button" aria-label="Quest">${GBR.misi}</button><button id="kb-o-tas" type="button" aria-label="Tas">${GBR.tas}</button><button id="kb-o-peta" type="button" aria-label="Peta">${GBR.peta}</button><button id="kb-o-jurnal" type="button" aria-label="Jurnal">${GBR.jurnal}</button><button id="kb-o-jeda" type="button" aria-label="Jeda">${GBR.jeda}</button></div><div id="kb-seru" hidden>!</div><div id="kb-petunjuk" hidden></div>
   <div id="kb-tarik" hidden><p id="kb-tarik-nama"></p><div class="kb-tegang"><i class="kb-zona"></i><i id="kb-tegang"></i></div><div class="kb-napas"><span>Tenaga ikan</span><div><i id="kb-napas"></i></div><span id="kb-jarak"></span></div></div>
   <div id="kb-panah" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M4 14h28V4l24 16-24 16V26H4z"/></svg><b></b></div>
   <div id="kb-masak" hidden><p id="kb-masak-nama"></p><div><i class="kb-hijau"></i><i id="kb-masak-kini"></i></div></div>
@@ -31,7 +30,8 @@ export const LAYAR = `
 </div>
 <div id="kb-kabar" role="status"></div>
 <i id="kb-merah" aria-hidden="true"></i><i id="kb-tirai" aria-hidden="true"></i>
-<button id="kb-obrol" type="button" hidden><b id="kb-obrol-nama"></b><span id="kb-obrol-teks"></span><i id="kb-obrol-lanjut" aria-hidden="true"></i></button>
+<button id="kb-obrol" type="button" hidden><span class="kb-obrol-atas"><b id="kb-obrol-nama"></b><small id="kb-obrol-hati" hidden></small></span><span id="kb-obrol-teks"></span><i id="kb-obrol-lanjut" aria-hidden="true"></i></button>
+<div id="kb-obrol-aksi" role="group" aria-label="Pilihan"></div>
 <div id="kb-tanya" class="kb-lapis" hidden><div class="kb-kotak"><p id="kb-tanya-teks"></p><div class="kb-pilihan" id="kb-tanya-isi"></div></div></div>
 <div id="kb-menu" hidden>
   <div class="kb-judul"><svg class="kb-tunas" viewBox="0 0 70 56" aria-hidden="true"><path class="b" d="M35 54V28"/><path d="M35 31C33 14 20 6 4 7c1 17 13 26 31 24z"/><path class="t" d="M35 28C36 10 48 2 66 2c0 17-11 28-31 26z"/></svg><h2><span>Kebun</span><span>Diary</span></h2><p>Desa Bakumpai</p></div>

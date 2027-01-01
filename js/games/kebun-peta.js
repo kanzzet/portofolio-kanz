@@ -1,6 +1,6 @@
 /* Peta Desa Bakumpai (Kebun Diary): tinggi tanah, jalan, dan letak semua tempat. Tanpa Three.js.
    x ke timur, z ke selatan, air di tinggi 0. Barat sungai: kebun, sawah, hutan, danau. Timur: kampung. Selatan: pantai. */
-import { KOLOM, BARIS } from './kebun-data.js?v=3';
+import { KOLOM, BARIS } from './kebun-data.js?v=5';
 const { min, max, abs, sin, cos, hypot, floor, PI } = Math;
 export const X0 = -96, Z0 = -84, LX = 192, LZ = 168;
 const cl = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -26,7 +26,7 @@ export const BURUAN = [['kelinci', -52, -21, 7], ['ayamhutan', -29, -33, 7], ['r
 export const RUMAH = [
   { id: 'togar', nama: 'Rumah Pak Togar', ket: 'sama Butet, anaknya', x: -59.6, z: -4.6, w: 5, dinding: '#b9824e', atap: '#5f4a34', isi: ['togar', 'butet'] },
   { id: 'rampi', nama: 'Rumah Nyai Rampi', ket: '', x: -64, z: 7.4, w: 4.4, dinding: '#c9b48a', atap: '#6f8f56', isi: ['rampi'], j: 13 },
-  { id: 'surya', nama: 'Rumah Pak Surya', ket: 'sama Bu Wulan', x: -61, z: -20, w: 4.8, dinding: '#f0dfb8', atap: '#8a6fae', isi: ['surya', 'wulan'], j: -15.6 },
+  { id: 'surya', nama: 'Rumah Pak Surya', ket: 'sama Bu Ratna', x: -61, z: -20, w: 4.8, dinding: '#f0dfb8', atap: '#8a6fae', isi: ['surya', 'wulan'], j: -15.6 },
   { id: 'nenek', nama: 'Rumah Nenek Darmi', ket: 'kamu, Nenek, dan Rocky', x: -32, z: -9.7, w: 5.4, d: 3.8, isi: ['nenek'] },
   { id: 'wiryo', nama: 'Rumah Pak Wiryo', ket: 'Bu Tini, dan Dewi yang lagi KKN', x: 47, z: 10.6, w: 6, dinding: '#fff0d4', atap: '#c9583a', isi: ['kades', 'tini', 'dewi'] },
   { id: 'marto', nama: 'Rumah Pak Marto', ket: 'sama Bu Yati', x: 28, z: 10.6, w: 5, dinding: '#e8d9c0', atap: '#5a6478', isi: ['marto', 'yati'] },

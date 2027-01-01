@@ -1,9 +1,9 @@
 /* Dunia 3D Kebun Diary: tanah, sungai, kampung, hutan, lampu, dan cuaca. Bentuk dasarnya dari kebun-bentuk.js.
    Bayangan benda diam dihitung sekali, diulang hanya kalau ada bangunan baru. */
 import * as T from '../vendor/three.module.min.js';
-import { K, B, C, daun, rakit, Kumpul, R, resep, bentukDari, rumah, jendela, KAYU, KAYU2, bahanBenda, bayangHemat, lepasBentuk } from './kebun-bentuk.js?v=3';
-import { X0, Z0, LX, LZ, siapkanPeta, ukuranPeta, tinggi, lukisTanah, papan, JEMBATAN, DERMAGA, DANAU, SAWAH, SUMUR, PETI, PAPAN, HALAMAN, PADANG, LAPANGAN, HUTAN, CANDI, TAMBANG, KX, KZ, RUMAH, TEMPAT, jarakJalan, jarakAir, jarakPantai, diHutan, noise } from './kebun-peta.js?v=3';
-import { KOLOM, BARIS } from './kebun-data.js?v=3';
+import { K, B, C, daun, rakit, Kumpul, R, resep, bentukDari, rumah, jendela, KAYU, KAYU2, bahanBenda, bayangHemat, lepasBentuk } from './kebun-bentuk.js?v=5';
+import { X0, Z0, LX, LZ, siapkanPeta, ukuranPeta, tinggi, lukisTanah, papan, JEMBATAN, DERMAGA, DANAU, SAWAH, SUMUR, PETI, PAPAN, HALAMAN, PADANG, LAPANGAN, HUTAN, CANDI, TAMBANG, KX, KZ, RUMAH, TEMPAT, jarakJalan, jarakAir, jarakPantai, diHutan, noise } from './kebun-peta.js?v=5';
+import { KOLOM, BARIS } from './kebun-data.js?v=5';
 const { min, max, abs, sin, cos, hypot, floor, PI, random } = Math, cl = (v, a, b) => max(a, min(b, v));
 const _m = new T.Matrix4(), _c = new T.Color();
 

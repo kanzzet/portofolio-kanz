@@ -1,10 +1,7 @@
-# Merakit APK Kebun Diary dan menaruhnya di Releases tiap gamenya berubah di main.
+# Merakit APK Kebun Diary dan menaruhnya di Releases. Dijalankan manual lewat Run workflow, tidak ikut tiap web diupdate.
 name: APK Kebun Diary
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['apk/**', 'js/games/kebun*', 'css/kebun.css', 'assets/audio/kebun/**', 'assets/images/games/kebun-ikon.webp', '.github/workflows/apk.yml']
 permissions: { contents: write }
 concurrency: { group: apk }
 jobs:

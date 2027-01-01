@@ -1,8 +1,8 @@
 /* Bentuk 3D petak kebun: tanah cangkulan, rumput liar, batu, tunggul, dan 14 tanaman dari bibit sampai siap panen. */
 import * as T from '../vendor/three.module.min.js';
-import { K, B, C, daun, helai, rakit, bentukDari, kerucut } from './kebun-bentuk.js?v=3';
-import { PER_ID } from './kebun-data.js?v=3';
-import { pusatPetak } from './kebun-peta.js?v=3';
+import { K, B, C, daun, helai, rakit, bentukDari, kerucut } from './kebun-bentuk.js?v=5';
+import { PER_ID } from './kebun-data.js?v=5';
+import { pusatPetak } from './kebun-peta.js?v=5';
 const { sin, cos, PI, floor } = Math, DH = '#4f9f45', DM = '#7cc04f';
 const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i / n * PI * 2, i)).flat();
 const rumpun = (n, w, w2, h, l, r) => ring(n, (a, i) => helai(i % 2 ? w : w2, cos(a * 2.3) * r, sin(a * 2.3) * r, a, h * (.8 + (i % 3) * .14), l));

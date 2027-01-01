@@ -2,27 +2,27 @@
    Data di kebun-data.js, aturan di kebun-sim.js, peta di kebun-peta.js, dunia 3D di kebun-dunia.js, ruangan di kebun-ruang.js,
    warga di kebun-warga.js dan kebun-jalan.js, mancing di kebun-pancing.js, halaman tas dan toko di kebun-ui.js. */
 import * as T from '../vendor/three.module.min.js';
-import { KOLOM, BARIS, MUSIM, ALAT, BURU, TOKO, HOT, TAS, barang, nama, rp } from './kebun-data.js?v=3';
-import * as Q from './kebun-sim.js?v=3';
-import { X0, Z0, LX, LZ, KX, KZ, tinggi, lantai, papan, bisaInjak, jarakAir, pusatPetak, SUNGAI, DANAU, SUMUR, PETI, PAPAN, BURUAN, HUTAN, HALAMAN, RUMAH, TEMPAT, DERMAGA } from './kebun-peta.js?v=3';
-import { bangunDunia } from './kebun-dunia.js?v=3';
-import { buat, posekan, Sapi, Kucing, pegang } from './kebun-karakter.js?v=3';
-import { lepasHewan } from './kebun-hewan.js?v=3';
+import { KOLOM, BARIS, MUSIM, ALAT, BURU, TOKO, HOT, TAS, barang, nama, rp } from './kebun-data.js?v=5';
+import * as Q from './kebun-sim.js?v=5';
+import { X0, Z0, LX, LZ, KX, KZ, tinggi, lantai, papan, bisaInjak, jarakAir, pusatPetak, SUNGAI, DANAU, SUMUR, PETI, PAPAN, BURUAN, HUTAN, HALAMAN, RUMAH, TEMPAT, DERMAGA } from './kebun-peta.js?v=5';
+import { bangunDunia } from './kebun-dunia.js?v=5';
+import { buat, posekan, Sapi, Kucing, pegang } from './kebun-karakter.js?v=5';
+import { lepasHewan } from './kebun-hewan.js?v=5';
 import { Hewan, lepasBahan, satu, bahan } from './mancing-orang.js?v=2';
-import { SATWA } from './kebun-satwa.js?v=3';
-import { Ladang } from './kebun-tanaman.js?v=3';
-import { Kolam, Tunggu, Lawan, JAUH, tumbuh, harga as hargaIkan, cl } from './kebun-pancing.js?v=3';
-import { PER_ID as IKAN_ID, ZONA } from './kebun-ikan.js?v=3';
+import { SATWA } from './kebun-satwa.js?v=5';
+import { Ladang } from './kebun-tanaman.js?v=5';
+import { Kolam, Tunggu, Lawan, JAUH, tumbuh, harga as hargaIkan, cl } from './kebun-pancing.js?v=5';
+import { PER_ID as IKAN_ID, ZONA } from './kebun-ikan.js?v=5';
 import { lukis } from './mancing-gambar.js?v=2';
-import { suara } from './kebun-suara.js?v=3';
-import { WARGA, NENEK, PEMESAN, SURAT, MISI } from './kebun-warga.js?v=3';
-import { Jalanan, Warga } from './kebun-jalan.js?v=3';
-import { Ruang, RUANG, DALAM } from './kebun-ruang.js?v=3';
-import { LAYAR } from './kebun-layar.js?v=3';
-import { Halaman, ikon, kotak, el } from './kebun-ui.js?v=3';
-import { RuangBatu } from './kebun-gua.js?v=2';
-import { ayunkan, tenteng, arahkanJoran, punyaGaya, PUKUL } from './kebun-gerak.js?v=2';
-import { Intro } from './kebun-intro.js?v=2';
+import { suara } from './kebun-suara.js?v=5';
+import { WARGA, NENEK, PEMESAN, SURAT, MISI } from './kebun-warga.js?v=5';
+import { Jalanan, Warga } from './kebun-jalan.js?v=5';
+import { Ruang, RUANG, DALAM } from './kebun-ruang.js?v=5';
+import { LAYAR } from './kebun-layar.js?v=5';
+import { Halaman, ikon, kotak, el } from './kebun-ui.js?v=5';
+import { RuangBatu } from './kebun-gua.js?v=5';
+import { ayunkan, tenteng, arahkanJoran, punyaGaya, PUKUL } from './kebun-gerak.js?v=5';
+import { Intro } from './kebun-intro.js?v=5';
 import { goFull } from './stage.js';
 
 const wadah = document.getElementById('kebun-box'); wadah.innerHTML = LAYAR;

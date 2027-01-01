@@ -1,11 +1,11 @@
 /* Semua halaman Kebun Diary: tas, lemari, peti, toko, dapur, papan pesanan, kalender, peta, dan jurnal. */
-import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=3';
-import { IKAN, ZONA } from './kebun-ikan.js?v=3';
-import * as Q from './kebun-sim.js?v=3';
-import { KOL, BARIS, URUT } from './kebun-ikon.js?v=3';
-import { GBR } from './kebun-layar.js?v=3';
-import { WARGA, NENEK, MISI } from './kebun-warga.js?v=3';
-import { Peta } from './kebun-lukis.js?v=1';
+import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=5';
+import { IKAN, ZONA } from './kebun-ikan.js?v=5';
+import * as Q from './kebun-sim.js?v=5';
+import { KOL, BARIS, URUT } from './kebun-ikon.js?v=5';
+import { GBR } from './kebun-layar.js?v=5';
+import { WARGA, NENEK, MISI } from './kebun-warga.js?v=5';
+import { Peta } from './kebun-lukis.js?v=5';
 const $ = id => document.getElementById('kb-' + id), { min, max, round, ceil, sin, cos, PI } = Math;
 export const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.textContent = isi; return e; };
 const pakaiTingkat = { cangkul: 1, gembor: 1, arit: 1, kapak: 1, palu: 1, joran: 1 }, SEMUA = [...WARGA, NENEK], ORANG = Object.fromEntries(SEMUA.map(w => [w.id, w]));

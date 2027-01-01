@@ -1,6 +1,6 @@
 /* Warga Kebun Diary jalan sesuai jadwalnya: cari jalan lewat jalan kampung, masuk rumah dan toko, berhenti kalau disapa.
    Peta jalannya kotak 1 meter, dihitung sekali. Pencariannya dicicil sedikit tiap bingkai, jadi nggak bikin patah-patah. */
-import { X0, Z0, LX, LZ, lantai, bisaInjak, jarakJalan } from './kebun-peta.js?v=9';
+import { X0, Z0, LX, LZ, lantai, bisaInjak, jarakJalan } from './kebun-peta.js?v=10';
 const { hypot, atan2, abs, max, min, round, random } = Math, NX = LX, NZ = LZ, N = NX * NZ;
 const D8 = [[1, 0, 5], [-1, 0, 5], [0, 1, 5], [0, -1, 5], [1, 1, 7], [1, -1, 7], [-1, 1, 7], [-1, -1, 7]];
 export class Jalanan {
@@ -28,7 +28,7 @@ export class Warga {
   tujuan(n, jam, hujan) { const d = n.w.jadwal; let t = d[d.length - 1]; for (const q of d) if (jam >= q[0]) t = q; return this.mau(n, hujan && Array.isArray(t[1]) ? [0, 'rumah'] : t); }
   bangunan(n, t) { return t === 'rumah' ? n.rumah : t; }
   taruh(n, t) { n.jalur = null; n.laju = 0; n.kunci = String(t[1]); if (Array.isArray(t[1])) { n.di = ''; [n.x, n.z] = t[1]; n.a0 = t[2] || 0; n.arah = n.a0; } else { n.di = this.bangunan(n, t[1]); [n.x, n.z] = this.pintu(n.di); } }
-  segarkan(jam, hujan) { for (const n of this.orang) this.taruh(n, this.tujuan(n, jam, hujan)); this.jam = jam; }
+  segarkan(jam, hujan) { for (const n of this.orang) if (!n.kencan) this.taruh(n, this.tujuan(n, jam, hujan)); this.jam = jam; }
   /* px null kalau pemain di dalam bangunan */
   maju(dt, jam, hujan, px, pz, bicara) {
     if (abs(jam - this.jam) > .5) this.segarkan(jam, hujan); this.jam = jam; let cari = 0;

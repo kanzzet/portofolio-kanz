@@ -11,7 +11,7 @@ export const GBR = {
 };
 const bar = (id, nama) => `<span class="kb-bar" id="kb-b-${id}" role="img" aria-label="${nama}">${GBR[id]}<i><b></b></i></span>`;
 export const LAYAR = `
-<canvas id="kb-canvas"></canvas>
+<canvas id="kb-canvas"></canvas><div id="kb-senja"></div>
 <div id="kb-hud" hidden>
   <div id="kb-geser"></div><div id="kb-tuas" aria-hidden="true"><i></i></div>
   <div class="kb-kiri">
@@ -30,6 +30,7 @@ export const LAYAR = `
 </div>
 <div id="kb-kabar" role="status"></div>
 <i id="kb-merah" aria-hidden="true"></i><i id="kb-tirai" aria-hidden="true"></i>
+<div id="kb-balon" hidden></div>
 <button id="kb-obrol" type="button" hidden><span class="kb-obrol-atas"><b id="kb-obrol-nama"></b><small id="kb-obrol-hati" hidden></small></span><span id="kb-obrol-teks"></span><i id="kb-obrol-lanjut" aria-hidden="true"></i></button>
 <div id="kb-obrol-aksi" role="group" aria-label="Pilihan"></div>
 <div id="kb-tanya" class="kb-lapis" hidden><div class="kb-kotak"><p id="kb-tanya-teks"></p><div class="kb-pilihan" id="kb-tanya-isi"></div></div></div>

@@ -1,6 +1,6 @@
 /* Isi Kebun Diary: musim, tanaman, barang, alat, resep, toko, dan harga. Tanpa Three.js dan tanpa tampilan.
    Kunci barang: 'padi' hasil panen, 'padi+' kualitas bagus, 'bibit:padi', 'ikan:nila', 'bakar:nila'. */
-import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=9';
+import { PER_ID as IKAN_ID } from './kebun-ikan.js?v=10';
 export const KOLOM = 16, BARIS = 10; /* petak kebun */
 export const PANJANG = 14; /* hari per musim */
 export const MUSIM = [

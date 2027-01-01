@@ -1,7 +1,7 @@
 /* Warga Desa Bakumpai: jadwal, obrolan, kesukaan, ulang tahun, dan misi. {n} diganti nama pemain.
    jadwal: [jam mulai, 'rumah' atau nama bangunan atau [x, z], arah hadap]. o: resep tokoh (sisanya di kebun-karakter.js).
    ultah: [musim, tanggal]. hati: cerita yang kebuka kalau hatinya sudah sekian, sekali saja. */
-import { WARGA_BARU } from './kebun-jodoh.js?v=9';
+import { WARGA_BARU } from './kebun-jodoh.js?v=10';
 const SEMUA = [
   { id: 'kades', nama: 'Pak Wiryo', kerja: 'Kepala desa', suka: ['semangka', 'padi'], ultah: [0, 9], jadwal: [[6, 'rumah'], [8, 'balai'], [12, [36, 5], .4], [14, 'balai'], [17, 'rumah']], o: { baju: '#b5733a', baju2: '#f2c53d', celana: '#3a3f4a', rambut: '#4a4648', kumis: '#4a4648', topi: 'peci', kacamata: 1 },
     kenal: ['Kamu {n}, cucunya Bu Darmi? Selamat datang di Desa Bakumpai.', 'Nenekmu titip kebun ini sama saya. Lama nggak ada yang ngurus, rumputnya udah di mana-mana.', 'Alatnya udah saya taruh di tasmu, sekalian bibit kangkung. Cangkul tanahnya, tanam, terus siram tiap hari.', 'Jaga badan juga. Makan, minum, jangan kerja sampai lewat tengah malam.'],
@@ -148,6 +148,6 @@ export const MISI = [
   { teks: 'Sambut Nenek di rumah', ke: 'nenek', cek: S => S.kenal.nenek, kabar: 'Tidur dulu semalam, rumahnya lagi dikerjain.' },
   { teks: 'Tangkap satu ikan legenda', n: 1, c: 'legenda', kabar: 'Tanya Bang Jono, Nyai Rampi, atau cek buku ikan.', hadiah: { uang: 150000 } },
   { teks: 'Panen semua 14 tanaman', cek: (S, b) => b.jenis >= 14, maju: (S, b) => [b.jenis, 14], hadiah: { uang: 300000 } },
-  { teks: 'Kasih buket ke orang yang kamu suka', cek: S => S.pacar || S.nikah, kabar: 'Buketnya dijual Bu Tini. Cek halaman Jodoh di jurnal, hatinya harus 4 dulu.' },
+  { teks: 'Kasih buket ke orang yang kamu suka', cek: S => S.pacar || S.nikah, kabar: 'Buketnya dijual Bu Tini. Cek halaman Jodoh di jurnal, temenannya harus sampai 400 dulu.' },
   { teks: 'Nikah di alun-alun', cek: S => S.nikah, kabar: 'Langkahnya ada di halaman Jodoh di jurnal.', hadiah: { uang: 200000 } }
 ];

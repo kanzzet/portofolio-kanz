@@ -1,6 +1,6 @@
 /* Peta Desa Bakumpai (Kebun Diary): tinggi tanah, jalan, dan letak semua tempat. Tanpa Three.js.
    x ke timur, z ke selatan, air di tinggi 0. Barat sungai: kebun, sawah, hutan, danau. Timur: kampung. Selatan: pantai. */
-import { KOLOM, BARIS } from './kebun-data.js?v=9';
+import { KOLOM, BARIS } from './kebun-data.js?v=10';
 const { min, max, abs, sin, cos, hypot, floor, PI } = Math;
 export const X0 = -96, Z0 = -84, LX = 192, LZ = 168;
 const cl = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };

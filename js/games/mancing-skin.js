@@ -1,7 +1,7 @@
 /* Skin pancingan: bentuk joran, senar menyala, tanda di air, dan partikelnya. Cuma tampilan, kekuatannya tetap ikut level joran.
    Efek hidup selama skin dipakai; semuanya dibuat dari kode, gambar kecil di toko ada di assets/images/games/skin-*.webp */
 import * as T from '../vendor/three.module.min.js';
-import { satu, bahan } from './mancing-orang.js?v=3';
+import { satu, bahan } from './mancing-orang.js?v=4';
 const { sin, cos, PI, random, min, max, floor } = Math, TAU = PI * 2, acak = k => (random() - .5) * k;
 const G = { sil: new T.CylinderGeometry(1, 1, 1, 10).toNonIndexed(), bola: new T.SphereGeometry(1, 14, 10).toNonIndexed(), kcut: new T.ConeGeometry(1, 1, 6).toNonIndexed(), cin: new T.TorusGeometry(1, .16, 6, 20).toNonIndexed(), kris: new T.OctahedronGeometry(1) };
 const C = (w, y, r, h, x = 0, z = 0, rot) => ({ g: G.sil, w, p: [x, y, z], s: [r, h, r], r: rot }), B = (w, x, y, z, a, b = a, c = a, r) => ({ g: G.bola, w, p: [x, y, z], s: [a, b, c], r }), K = (w, x, y, z, r, h, rot) => ({ g: G.kcut, w, p: [x, y, z], s: [r, h, r], r: rot }), O = (w, x, y, z, r, rot = [PI / 2, 0, 0]) => ({ g: G.cin, w, p: [x, y, z], s: [r, r, r], r: rot }), D = (w, x, y, z, a, b, rot) => ({ g: G.kris, w, p: [x, y, z], s: [a, b, a], r: rot });

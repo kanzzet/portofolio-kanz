@@ -1,7 +1,7 @@
 /* Film nikahan di alun-alun: jalan ke pelaminan, akad, sah, terus pulang ke rumah. Dunianya sama dengan permainannya. */
 import * as T from '../vendor/three.module.min.js';
-import { lantai, tinggi } from './kebun-peta.js?v=12';
-import { riasan, posekan } from './kebun-karakter.js?v=12';
+import { lantai, tinggi } from './kebun-peta.js?v=13';
+import { riasan, posekan } from './kebun-karakter.js?v=13';
 const { min, max, sin, cos, PI, random } = Math, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => max(a, min(b, v)), halus = k => (k = cl(k)) * k * (3 - 2 * k);
 const PX = 26.4, PZ = -4, BUNGA = ['#ff8aa8', '#ffffff', '#ffd54a', '#ffb3c6'];
 export class Nikahan {

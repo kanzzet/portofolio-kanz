@@ -1,10 +1,10 @@
 /* Karakter Kebun Diary: tokoh chibi dari mancing-orang.js ditambah pakaian dan perlengkapan khas tiap orang. */
 import * as T from '../vendor/three.module.min.js';
-import { Orang } from './mancing-orang.js?v=3';
-import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=12';
-import { satu, bahan, rinci } from './mancing-orang.js?v=3';
-import { rapatkan } from './kebun-bentuk.js?v=12';
-import { WARGA, NENEK } from './kebun-warga.js?v=12';
+import { Orang } from './mancing-orang.js?v=4';
+import { O, X, Y, tokoh, pegang, Sapi, Kucing } from './kebun-hewan.js?v=13';
+import { satu, bahan, rinci, pindahkan } from './mancing-orang.js?v=4';
+import { rapatkan } from './kebun-bentuk.js?v=13';
+import { WARGA, NENEK } from './kebun-warga.js?v=13';
 const { PI } = Math;
 const putar = (w, p, y, z = 0, r = [0, 0, 0], s = [1, 1, 1]) => ({ g: new T.LatheGeometry(p.map(q => new T.Vector2(...q)), 28).toNonIndexed(), w, p: [0, y, z], s, r });
 const cincin = (w, R, r, x, y, z, rot, s = [1, 1, 1], busur = PI * 2) => ({ g: new T.TorusGeometry(R, r, 8, 26, busur).toNonIndexed(), w, p: [x, y, z], r: rot, s });
@@ -142,7 +142,7 @@ function gabung(n) {
   const henti = new Set([n.torso, n.kepala, n.ki, n.ka, n.kki, n.kka, n.jr, ...Object.values(n.al || {})]), _m = new T.Matrix4();
   for (const [akar, induk] of [[n.kepala, n.kepala], [n.badan, n.torso], [n.ki, n.ki], [n.ka, n.ka], [n.kki, n.kki], [n.kka, n.kka]]) {
     const isi = new Map(), buang = [], jalan = (o, m) => { if (o.isMesh) { const k = o.material.uuid + o.renderOrder; if (!isi.has(k)) isi.set(k, []); isi.get(k).push([o, m.clone()]); if (o !== induk) buang.push(o); } for (const c of o.children) if (!henti.has(c)) { c.updateMatrix(); jalan(c, m.clone().multiply(c.matrix)); } }; jalan(akar, _m.identity()); if (akar !== induk) jalan(induk, _m.identity());
-    const baru = []; for (const d of isi.values()) { const o = d.find(q => q[0] === induk)?.[0] || d[0][0], g = new T.BufferGeometry(), t = d.map(([q, m]) => q.geometry.clone().applyMatrix4(m)); for (const a of ['position', 'normal', 'color']) { const r = new Float32Array(t.reduce((s, q) => s + q.attributes[a].array.length, 0)); let i = 0; for (const q of t) { r.set(q.attributes[a].array, i); i += q.attributes[a].array.length; } g.setAttribute(a, new T.BufferAttribute(r, 3)); } if (o === induk) o.geometry = g; else { const q = new T.Mesh(g, o.material); q.renderOrder = o.renderOrder; baru.push(q); } }
+    const baru = []; for (const d of isi.values()) { const o = d.find(q => q[0] === induk)?.[0] || d[0][0], g = new T.BufferGeometry(), jml = d.reduce((s, [q]) => s + q.geometry.attributes.position.array.length, 0), P = new Float32Array(jml), N = new Float32Array(jml), C = new Float32Array(jml); let i = 0; for (const [q, m] of d) { const t = q.geometry.attributes; C.set(t.color.array, i); i = pindahkan(m, t.position.array, t.normal.array, P, N, i); } for (const [a, r] of [['position', P], ['normal', N], ['color', C]]) g.setAttribute(a, new T.BufferAttribute(r, 3)); if (o === induk) o.geometry = g; else { const q = new T.Mesh(g, o.material); q.renderOrder = o.renderOrder; baru.push(q); } }
     for (const o of buang) o.removeFromParent(); for (const q of baru) induk.add(q);
   }
 }

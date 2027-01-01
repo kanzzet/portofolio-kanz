@@ -1,8 +1,8 @@
 /* Ruangan batu Kebun Diary: gua tambang (enam lantai, isinya beda tiap hari) dan bagian dalam candi.
    Cara pakainya sama dengan kelas Ruang: scene, bisa(), waktu(), buang(). */
 import * as T from '../vendor/three.module.min.js';
-import { K, C, B } from './mancing-rumah.js?v=4';
-import { satu, bahan } from './mancing-orang.js?v=3';
+import { K, C, B } from './mancing-rumah.js?v=5';
+import { satu, bahan } from './mancing-orang.js?v=4';
 const { PI, sin, cos, abs, hypot, random } = Math, HP = PI / 2;
 const deret = (n, f) => Array.from({ length: n }, (_, i) => f(i)).flat(), benih = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const BIJIH = { batu: '#a9b0b8', bijihtembaga: '#ec8a52', bijihemas: '#ffd23f' };

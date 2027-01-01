@@ -1,9 +1,9 @@
 /* Hias rumah: daftar perabot, aturan naruhnya, halaman hiasnya, dan komentar pasangan.
    S.rumah = { isi: [[jenis, x, z, putar, warna]], gudang: [[jenis, warna]], dinding, lantai, karpet, cat: {}, komen: {}, omong: [] }. putar: 0..3, seperempat putaran */
 import * as T from '../vendor/three.module.min.js';
-import { Ruang, PERABOT, K, C, B, O, LEBAR, DALAM } from './mancing-rumah.js?v=4';
-import { satu, bahan } from './mancing-orang.js?v=3';
-import { RUANG } from './kebun-ruang.js?v=12';
+import { Ruang, PERABOT, K, C, B, O, LEBAR, DALAM } from './mancing-rumah.js?v=5';
+import { satu, bahan } from './mancing-orang.js?v=4';
+import { RUANG } from './kebun-ruang.js?v=13';
 const { abs, min, max, sin, cos, PI, round, hypot } = Math, HP = PI / 2, KY = '#8a5a36', KT = '#6b4429', PTH = '#fff8ec', EMAS = '#f2b93a';
 const daunan = (n, x, y, z, r, h) => Array.from({ length: n }, (_, i) => B(i % 2 ? '#5fae5a' : '#4a9450', x + sin(i * 2.4) * r, y + (i % 3) * h, z + cos(i * 2.4) * r, .06, .15, .04, [cos(i * 2.4) * .6, i * 2.4, -sin(i * 2.4) * .6]));
 const bunga = (x, y, z, w) => [0, 1, 2, 3, 4].flatMap(i => { const a = i * 1.257, q = i ? .1 : 0; return [C('#4f9a5a', x + sin(a) * q * .5, y + .1, z + cos(a) * q * .5, .012, .26, [cos(a) * q * 2, 0, -sin(a) * q * 2]), B(w[i % w.length], x + sin(a) * q * 1.4, y + .24 + (i ? 0 : .06), z + cos(a) * q * 1.4, .065), B('#ffe08a', x + sin(a) * q * 1.4, y + .29 + (i ? 0 : .06), z + cos(a) * q * 1.4, .026)]; });

@@ -1,6 +1,6 @@
 /* Hewan Panen Nusantara: sapi dan Rocky si kucing tuxedo. Ayam memakai bentuk dari mancing-orang.js. */
 import * as T from '../vendor/three.module.min.js';
-import { satu, bahan } from './mancing-orang.js?v=3';
+import { satu, bahan } from './mancing-orang.js?v=4';
 const { sin, abs, min, atan2, random, cos } = Math, lerp = (a, b, k) => a + (b - a) * k;
 let G = {}; const geo = (k, f) => G[k] ||= f().toNonIndexed(), bola = () => geo('b', () => new T.SphereGeometry(1, 14, 10)), kapsul = (r, h) => geo(`c${r},${h}`, () => new T.CapsuleGeometry(r, h, 4, 10)), kotak = () => geo('x', () => new T.BoxGeometry(1, 1, 1)), tabung = (a, b) => geo(`t${a},${b}`, () => new T.CylinderGeometry(a, b, 1, 10)), kerucut = () => geo('k', () => new T.ConeGeometry(1, 1, 9));
 export const O = (w, x, y, z, a, b = a, c = a, r, g = bola()) => ({ g, w, p: [x, y, z], s: [a, b, c], r });

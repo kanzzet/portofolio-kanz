@@ -1,5 +1,5 @@
 /* Mancing di Kebun Diary: aturan yang sama dengan mancing-sim.js, tapi pakai daftar ikan Kebun Diary. */
-import { IKAN, PER_ID } from './kebun-ikan.js?v=6';
+import { IKAN, PER_ID } from './kebun-ikan.js?v=7';
 const { min, max, abs, sin, cos, hypot, atan2, sqrt, PI } = Math;
 export const cl = (v, a, b) => max(a, min(b, v));
 export const bagianHari = j => j >= 5 && j < 10 ? 'p' : j >= 10 && j < 15 ? 's' : j >= 15 && j < 19 ? 'o' : 'm';

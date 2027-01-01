@@ -1,22 +1,22 @@
 /* Semua halaman Kebun Diary: tas, lemari, peti, toko, dapur, papan pesanan, kalender, peta, dan jurnal. */
-import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, CINCIN, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=6';
-import { IKAN, ZONA } from './kebun-ikan.js?v=6';
-import * as Q from './kebun-sim.js?v=6';
-import { KOL, BARIS, URUT } from './kebun-ikon.js?v=6';
-import { GBR } from './kebun-layar.js?v=6';
-import { WARGA, NENEK, MISI } from './kebun-warga.js?v=6';
-import { JODOH, TUGAS, kerjaKini, penjaga } from './kebun-jodoh.js?v=6';
-import { Peta } from './kebun-lukis.js?v=6';
-const $ = id => document.getElementById('kb-' + id), { min, max, round, ceil, sin, cos, PI } = Math;
+import { TANAMAN, PER_ID, BARANG, MUSIM, PANJANG, ALAT, TINGKAT, TAS, TAS_HARGA, BANGUN, HEWAN, RESEP, TOKO, CINCIN, KUNO, namaBahan, barang, nama, harga, rp, HOT } from './kebun-data.js?v=7';
+import { IKAN, ZONA } from './kebun-ikan.js?v=7';
+import * as Q from './kebun-sim.js?v=7';
+import { KOL, BARIS, URUT } from './kebun-ikon.js?v=7';
+import { GBR } from './kebun-layar.js?v=7';
+import { WARGA, NENEK, MISI } from './kebun-warga.js?v=7';
+import { JODOH, TUGAS, kerjaKini, penjaga } from './kebun-jodoh.js?v=7';
+import { Peta } from './kebun-lukis.js?v=7';
+const $ = id => document.getElementById('kb-' + id), { min, max, floor, round, ceil, sin, cos, PI } = Math;
 export const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.textContent = isi; return e; };
 const pakaiTingkat = { cangkul: 1, gembor: 1, arit: 1, kapak: 1, palu: 1, joran: 1 }, SEMUA = [...WARGA, NENEK], ORANG = Object.fromEntries(SEMUA.map(w => [w.id, w]));
 /* gambar barang dari satu lembar ikon */
-export function ikon(k, S, kelas = '') { const b = barang(k), id = b?.ikon || k, n = max(0, URUT.indexOf(pakaiTingkat[id] ? id + (S?.alat[id] || 0) : id)), i = el('i', `kb-ik ${b?.saring || ''} ${k.endsWith('+') ? 'bagus' : ''} ${kelas}`); i.style.backgroundPosition = `${n % KOL / (KOL - 1) * 100}% ${(n / KOL | 0) / (BARIS - 1) * 100}%`; return i; }
+export function ikon(k, S, kelas = '') { const b = barang(k), id = b?.ikon || k, n = max(0, URUT.indexOf(pakaiTingkat[id] ? id + (S?.alat[id] || 0) : id)), i = el('i', `kb-ik ${b?.saring || ''} ${k.endsWith('+') ? 'bagus' : ''} ${kelas}`); i.style.setProperty('--kb-baris', BARIS * 100 + '%'); i.style.backgroundPosition = `${n % KOL / (KOL - 1) * 100}% ${(n / KOL | 0) / (BARIS - 1) * 100}%`; return i; }
 /* kotak barang: gambar, jumlah, dan garis awet atau isi air */
 export function kotak(o, S, tag = 'button') { const b = el(tag, 'kb-slot'); if (tag === 'button') b.type = 'button'; if (!o) { b.setAttribute('aria-label', 'Kosong'); return b; } b.setAttribute('aria-label', nama(o.i) + (o.n > 1 ? `, ${o.n}` : '')); b.append(ikon(o.i, S)); if (o.n > 1) b.append(el('b', '', o.n)); const a = o.a !== undefined ? o.a : o.i === 'gembor' ? S.air / ALAT.gembor.muat[S.alat.gembor] * 100 : -1; if (a >= 0) { const s = el('s', o.i === 'gembor' ? 'air' : a < 25 ? 'tipis' : ''); s.style.setProperty('--a', a); b.append(s); } return b; }
 const lambang = j => { const i = el('i', 'kb-lambang'); i.innerHTML = GBR[j]; return i; };
 const tmb = (t, f, mati, kelas = '') => { const b = el('button', 'kb-beli ' + kelas, t); b.type = 'button'; b.disabled = !!mati; b.onclick = f; return b; };
-export const hatiBaris = n => { const s = el('span', 'kb-hati'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${n} dari 5 hati`); for (let i = 0; i < 5; i++) s.append(el('i', i < n ? 'on' : '')); return s; };
+export const hatiBaris = n => { const s = el('span', 'kb-hati'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${floor(n)} dari 5 hati`); for (let i = 0; i < 5; i++) { const e = el('i'), q = max(0, min(1, n - i)); if (q) e.style.background = `linear-gradient(90deg, #e8503c ${q * 100}%, #3b2f2a2e 0)`; s.append(e); } return s; };
 const isiMakan = m => [m[0] && `Kenyang +${m[0]}`, m[1] && `Minum +${m[1]}`, m[2] && `Nyawa +${m[2]}`].filter(Boolean).join(', ');
 const kgT = k => k < 1 ? round(k * 1000) + ' gram' : k.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' kg';
 
@@ -103,7 +103,7 @@ export class Halaman {
     const S = this.S; this.judul('Jurnal'); this.tabs(['Catatan', 'Jodoh', 'Warga', 'Tanaman', 'Ikan', 'Kuno']); const rak = el('div', 'kb-rak');
     if (this.tab === 0) { this.baris(w, lambang('koin'), 'Total hasil jualan', rp(S.c.jual || 0)); this.baris(w, lambang('piala'), 'Piala Lomba Panen', `${S.piala} piala`); this.baris(w, lambang('orang'), 'Warga yang udah kenal', `${Object.keys(S.kenal).length} dari ${SEMUA.length}`); }
     else if (this.tab === 1) this.jodoh(w);
-    else if (this.tab === 2) { this.ket('Sapa tiap hari dan kasih barang yang mereka suka. Pas ulang tahun, efeknya tiga kali lipat.'); for (const o of [...SEMUA].sort((a, b) => (S.kenal[b.id] ? 1 : 0) - (S.kenal[a.id] ? 1 : 0))) { if (!S.kenal[o.id]) { this.baris(rak, null, 'Belum kenal', o.id === 'nenek' ? 'Katanya bakal pulang' : kerjaKini(S, o)); continue; } const tau = S.tau?.[o.id] || [], b = this.baris(rak, null, o.nama, `${kerjaKini(S, o)}. ${tau.length ? 'Suka ' + tau.map(k => k === 'ikan' ? 'ikan' : nama(k).toLowerCase()).join(', ') : 'Kesukaannya belum tau'}`); b.append(' ', hatiBaris(Q.hati(S, o.id))); } w.append(rak); }
+    else if (this.tab === 2) { this.ket('Sapa tiap hari dan kasih barang yang mereka suka. Pas ulang tahun, efeknya tiga kali lipat.'); for (const o of [...SEMUA].sort((a, b) => (S.kenal[b.id] ? 1 : 0) - (S.kenal[a.id] ? 1 : 0))) { if (!S.kenal[o.id]) { this.baris(rak, null, 'Belum kenal', o.id === 'nenek' ? 'Katanya bakal pulang' : kerjaKini(S, o)); continue; } const tau = S.tau?.[o.id] || [], b = this.baris(rak, null, o.nama, `${kerjaKini(S, o)}. ${tau.length ? 'Suka ' + tau.map(k => k === 'ikan' ? 'ikan' : nama(k).toLowerCase()).join(', ') : 'Kesukaannya belum tau'}`); b.append(' ', hatiBaris((S.hati[o.id] || 0) / 100)); } w.append(rak); }
     else if (this.tab === 3) { for (const c of TANAMAN) this.baris(rak, ikon(c.id, S, S.buku[c.id] ? '' : 'gelap'), c.nama, `${S.buku[c.id] ? `Dipanen ${S.buku[c.id]} kali` : 'Belum pernah panen'}. ${c.musim.map(m => MUSIM[m].pendek).join(', ')}, ${c.hari} hari`); w.append(rak); }
     else if (this.tab === 4) { const JAM = { p: 'pagi', s: 'siang', o: 'sore', m: 'malam' }, UM = ['cacing', 'udang', 'ikan kecil', 'kilau']; for (const i of IKAN) { const b = S.ikan[i.id]; this.baris(rak, ikon('ikan:' + i.id, S, b ? '' : 'gelap'), b || !i.legenda ? i.nama : 'Legenda ' + ZONA[i.zona].nama.toLowerCase(), `${b ? `Rekor ${kgT(b.kg)}. ` : ''}${ZONA[i.zona].nama}, ${[...i.jam].map(j => JAM[j]).join(' ')}, umpan ${i.umpan.map(u => UM[u]).join(' atau ')}`); } w.append(rak); }
     else { for (const [k] of KUNO) this.baris(rak, ikon(k, S, S.kuno[k] ? '' : 'gelap'), nama(k), S.kuno[k] ? 'Udah masuk koleksi Pak Surya' : 'Digali di sekitar candi, terus dijual ke Pak Surya'); w.append(rak); }
@@ -117,8 +117,8 @@ export class Halaman {
       for (const [id, [j, k]] of Object.entries(TUGAS)) this.baris(w, lambang({ semua: 'nyawa', siram: 'minum', panen: 'makan', ternak: 'rumah' }[id]), j, k, S.nikah.tugas === id ? tmb('Dipilih', () => {}, 1) : tmb('Pilih', () => { S.nikah.tugas = id; this.g.suara.dapat(0); this.selesai(`Siap, mulai besok pagi: ${j.toLowerCase()}.`); }, 0, 'utama')); return;
     }
     const P = S.pacar && cari(S.pacar), ada = k => Q.punya(S, k) + Q.lemariPunya(S, k) > 0, L = [['Hatinya sampai 4', P || JODOH[S.badan].some(i => Q.hati(S, i) >= Q.HATI_PACAR)], ['Kasih buket, belinya di Bu Tini', P], ['Renovasi rumah di Pak Marto', S.bangun.rumah], ['Tempa cincin di Pak Marto', S.akad || ada('cincin')], ['Kasih cincin pas hatinya 5', S.akad]], n = L.findIndex(x => !x[1]);
-    this.ket(S.akad ? `${P.nama} bilang iya! Nikahnya ${S.akad - S.hari > 1 ? S.akad - S.hari + ' hari lagi' : 'besok'} di alun-alun.` : P ? `Kamu lagi pacaran sama ${P.nama}.` : 'Ngobrol tiap hari dan kasih yang mereka suka. Hati 3 ada cerita khususnya.');
-    for (const id of JODOH[S.badan]) { const o = cari(id); if (!S.kenal[id]) { this.baris(rak, null, 'Belum kenal', o.kerja); continue; } this.baris(rak, null, o.nama, S.pacar === id ? 'Pacarmu' : o.kerja).append(' ', hatiBaris(Q.hati(S, id))); } w.append(rak);
+    this.ket(S.akad ? `${P.nama} bilang iya! Nikahnya ${S.akad - S.hari > 1 ? S.akad - S.hari + ' hari lagi' : 'besok'} di alun-alun.` : P ? `Kamu lagi pacaran sama ${P.nama}.` : 'Tiap orang: sehari sekali ngobrol, sehari sekali kasih hadiah. Barang kesukaannya nambah paling banyak.');
+    for (const id of JODOH[S.badan]) { const o = cari(id); if (!S.kenal[id]) { this.baris(rak, null, 'Belum kenal', o.kerja); continue; } this.baris(rak, null, o.nama, S.pacar === id ? 'Pacarmu' : o.kerja).append(' ', hatiBaris((S.hati[id] || 0) / 100)); } w.append(rak);
     const d = el('div', 'kb-item kb-langkah'); d.append(el('b', '', 'Langkah sampai nikah')); L.forEach(([t, ok], i) => d.append(el('span', ok ? 'ok' : i === n ? 'kini' : '', `${i + 1}. ${t}`))); w.append(d);
   }
 

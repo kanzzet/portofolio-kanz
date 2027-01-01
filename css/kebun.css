@@ -53,7 +53,7 @@
 .kb-slot > s::after { content: ''; display: block; height: 100%; width: calc(var(--a) * 1%); background: #4f9f45; }
 .kb-slot > s.air::after { background: #3f9fd6; }
 .kb-slot > s.tipis::after { background: #e8503c; }
-.kb-ik { width: 86%; aspect-ratio: 1; background: url(../assets/images/games/kebun-ikon.webp?v=2) 0 0 / 1200% 1000%; display: block; pointer-events: none; }
+.kb-ik { width: 86%; aspect-ratio: 1; background: url(../assets/images/games/kebun-ikon.webp?v=2) 0 0 / 1200% var(--kb-baris, 1100%); display: block; pointer-events: none; }
 .kb-ik.matang { filter: sepia(.9) saturate(1.9) hue-rotate(-14deg) brightness(.82); }
 .kb-ik.gosong { filter: brightness(.32); }
 .kb-ik.gelap { filter: brightness(0) opacity(.28); }
@@ -252,7 +252,7 @@
 .kb-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 7px; }
 .kb-hati { display: inline-flex; gap: 2px; vertical-align: -2px; }
 .kb-hati i { width: 12px; height: 11px; background: #3b2f2a2e; clip-path: polygon(50% 100%, 0 45%, 0 18%, 22% 0, 50% 18%, 78% 0, 100% 18%, 100% 45%); }
-.kb-hati i.on { background: #e8503c; }
+.kb-naik { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 12.5px; font-weight: 800; color: #c23f2e; }
 #kb-panel.peta { padding: 0; gap: 0; background: #cfa76a; }
 #kb-panel.peta .kb-kepala { position: absolute; z-index: 1; left: var(--l); right: var(--r); top: 9px; pointer-events: none; }
 #kb-panel.peta .kb-kepala h3 { padding: 7px 15px; border-radius: 17px; background: var(--kertas); }

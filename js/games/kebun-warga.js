@@ -1,7 +1,7 @@
 /* Warga Desa Bakumpai: jadwal, obrolan, kesukaan, ulang tahun, dan misi. {n} diganti nama pemain.
    jadwal: [jam mulai, 'rumah' atau nama bangunan atau [x, z], arah hadap]. o: resep tokoh (sisanya di kebun-karakter.js).
    ultah: [musim, tanggal]. hati: cerita yang kebuka kalau hatinya sudah sekian, sekali saja. */
-import { WARGA_BARU } from './kebun-jodoh.js?v=6';
+import { WARGA_BARU } from './kebun-jodoh.js?v=7';
 const SEMUA = [
   { id: 'kades', nama: 'Pak Wiryo', kerja: 'Kepala desa', suka: ['semangka', 'padi'], ultah: [0, 9], jadwal: [[6, 'rumah'], [8, 'balai'], [12, [36, 5], .4], [14, 'balai'], [17, 'rumah']], o: { baju: '#b5733a', baju2: '#f2c53d', celana: '#3a3f4a', rambut: '#4a4648', kumis: '#4a4648', topi: 'peci', kacamata: 1 },
     kenal: ['Kamu {n}, cucunya Bu Darmi? Selamat datang di Desa Bakumpai.', 'Nenekmu titip kebun ini sama saya. Lama nggak ada yang ngurus, rumputnya udah di mana-mana.', 'Alatnya udah saya taruh di tasmu, sekalian bibit kangkung. Cangkul tanahnya, tanam, terus siram tiap hari.', 'Jaga badan juga. Makan, minum, jangan kerja sampai lewat tengah malam.'],

@@ -1,10 +1,10 @@
 /* Aturan main Kebun Diary: tas, petak, alat, masak, ternak, pesanan, dan ganti hari. Tanpa Three.js.
    S isi simpanan. S.hot sepuluh kotak bawah, S.tas isi tas, S.lemari simpanan di rumah. Kotak: null atau { i: kunci, n, v?: total nilai ikan, a?: awet 0..100 }
    Petak: { k: 0 kosong, 1 rumput liar, 2 batu, 3 tunggul; c dicangkul; b basah; p pupuk; t tanaman; u umur; m mati; h sudah dipukul } */
-import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=6';
-import { IKAN } from './kebun-ikan.js?v=6';
-import { alamBaru, tumbuh } from './kebun-pancing.js?v=6';
-import { HUTAN, BURUAN } from './kebun-peta.js?v=6';
+import { TANAMAN, PER_ID, BARANG, ALAT, BANGUN, HEWAN, LIAR, MUSIM, PANJANG, KOLOM, BARIS, TAS, TAS_HARGA, HOT, GUA, BUAH, GOLONGAN, RESEP, KUNO, bagus, dasar, harga, tumpuk, barang } from './kebun-data.js?v=7';
+import { IKAN } from './kebun-ikan.js?v=7';
+import { alamBaru, tumbuh } from './kebun-pancing.js?v=7';
+import { HUTAN, BURUAN } from './kebun-peta.js?v=7';
 const { min, max, random, floor, round } = Math; export const acak = d => d[floor(random() * d.length)];
 /* tenaga per aksi: dikurangi dari kenyang, separuhnya lagi dari minum */
 export const BIAYA = { babat: .35, pecah: .6, tebang: .6, cangkul: .55, siram: .25, tanam: .1, pupuk: .1, panen: .1 };
@@ -149,7 +149,7 @@ export function elus(S, h) { if (h.elus) return false; h.elus = 1; h.sayang = mi
 export const hati = (S, id) => min(5, floor((S.hati[id] || 0) / 100));
 export function sayangi(S, id, n) { S.hati[id] = max(0, min(500, (S.hati[id] || 0) + n)); }
 export const bisaKado = k => !['alat', 'bibit', 'umpan', 'cinta'].includes(barang(k).jenis) && k !== 'gosong';
-export function kasihKado(S, w, k, ultah) { if (S.kado[w.id] === S.hari || !ambil(S, k, 1)) return ''; S.kado[w.id] = S.hari; hitung(S, 'kado'); const d = dasar(k).replace(/^ikan:|^bakar:/, ''), r = w.suka.includes(d) || w.suka.includes('ikan') && /^(ikan|bakar):/.test(k) ? 'suka' : harga(k) >= 3000 || barang(k).jenis === 'makan' ? 'biasa' : 'aneh'; sayangi(S, w.id, ({ suka: 60, biasa: 28, aneh: 6 }[r] + (bagus(k) ? 15 : 0)) * (ultah ? 3 : 1)); return r; }
+export function kasihKado(S, w, k, ultah) { if (S.kado[w.id] === S.hari || !ambil(S, k, 1)) return ''; S.kado[w.id] = S.hari; hitung(S, 'kado'); const d = dasar(k).replace(/^ikan:|^bakar:/, ''), r = w.suka.includes(d) || w.suka.includes('ikan') && /^(ikan|bakar):/.test(k) ? 'suka' : harga(k) >= 3000 || barang(k).jenis === 'makan' ? 'biasa' : 'aneh'; sayangi(S, w.id, ({ suka: 80, biasa: 40, aneh: 15 }[r] + (bagus(k) ? 15 : 0)) * (ultah ? 3 : 1)); return r; }
 /* pesanan di papan: yang bisa didapat musim ini */
 export function pesananBaru(S, siapa) {
   const sisa = PANJANG - tanggal(S), m = musim(S), d = TANAMAN.filter(t => cocok(t, m) && (S.buku[t.id] || t.hari < sisa && t.bibit <= 3000)).map(t => t.id); if (S.ayam.length) d.push('telur'); if (S.sapi.length) d.push('susu'); d.push(acak(LIAR[m])); for (const i of IKAN) if (S.ikan[i.id] && !i.legenda && i.kelas < 5) d.push('ikan:' + i.id);

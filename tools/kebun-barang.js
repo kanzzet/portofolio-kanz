@@ -1,7 +1,7 @@
 /* Semua barang Kebun Diary dalam 3D: alat, bibit, hasil panen, hasil hutan, ternak, buruan, bahan, barang kuno, makanan.
    Satu bentuk dipakai buat gambar di tas dan buat ditaruh atau dipegang di dunia. Tegak di y, pusat di tengah. */
 import * as T from '../js/vendor/three.module.min.js';
-import { O, X, Y, tokoh } from '../js/games/kebun-hewan.js?v=6';
+import { O, X, Y, tokoh } from '../js/games/kebun-hewan.js?v=7';
 const { sin, cos, PI, abs } = Math, S1 = [1, 1, 1], M = '#2b2430', KY = '#b98350', KG = '#8a5a36', KT = '#6d4429', HJ = '#5fae48', HT = '#3f8f45', HM = '#8fd05c';
 const dua = f => [-1, 1].flatMap(f), ulang = (n, f) => Array.from({ length: n }, (_, i) => f(i, i / n * PI * 2)).flat();
 const jadi = (g, w, x, y, z, r, s = S1) => ({ g: g.index ? g.toNonIndexed() : g, w, p: [x, y, z], r, s });

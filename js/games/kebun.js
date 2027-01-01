@@ -2,33 +2,33 @@
    Data di kebun-data.js, aturan di kebun-sim.js, peta di kebun-peta.js, dunia 3D di kebun-dunia.js, ruangan di kebun-ruang.js,
    warga di kebun-warga.js dan kebun-jalan.js, mancing di kebun-pancing.js, halaman tas dan toko di kebun-ui.js. */
 import * as T from '../vendor/three.module.min.js';
-import { KOLOM, BARIS, MUSIM, ALAT, BURU, TOKO, HOT, TAS, barang, nama, rp } from './kebun-data.js?v=6';
-import * as Q from './kebun-sim.js?v=6';
-import { X0, Z0, LX, LZ, KX, KZ, tinggi, lantai, papan, bisaInjak, jarakAir, pusatPetak, SUNGAI, DANAU, SUMUR, PETI, PAPAN, BURUAN, HUTAN, HALAMAN, RUMAH, TEMPAT, DERMAGA } from './kebun-peta.js?v=6';
-import { bangunDunia } from './kebun-dunia.js?v=6';
-import { buat, posekan, Sapi, Kucing, pegang } from './kebun-karakter.js?v=6';
-import { lepasHewan } from './kebun-hewan.js?v=6';
+import { KOLOM, BARIS, MUSIM, ALAT, BURU, TOKO, HOT, TAS, barang, nama, rp } from './kebun-data.js?v=7';
+import * as Q from './kebun-sim.js?v=7';
+import { X0, Z0, LX, LZ, KX, KZ, tinggi, lantai, papan, bisaInjak, jarakAir, pusatPetak, SUNGAI, DANAU, SUMUR, PETI, PAPAN, BURUAN, HUTAN, HALAMAN, RUMAH, TEMPAT, DERMAGA } from './kebun-peta.js?v=7';
+import { bangunDunia } from './kebun-dunia.js?v=7';
+import { buat, posekan, Sapi, Kucing, pegang } from './kebun-karakter.js?v=7';
+import { lepasHewan } from './kebun-hewan.js?v=7';
 import { Hewan, lepasBahan, satu, bahan } from './mancing-orang.js?v=2';
-import { SATWA } from './kebun-satwa.js?v=6';
-import { Ladang } from './kebun-tanaman.js?v=6';
-import { Kolam, Tunggu, Lawan, JAUH, tumbuh, harga as hargaIkan, cl } from './kebun-pancing.js?v=6';
-import { PER_ID as IKAN_ID, ZONA } from './kebun-ikan.js?v=6';
+import { SATWA } from './kebun-satwa.js?v=7';
+import { Ladang } from './kebun-tanaman.js?v=7';
+import { Kolam, Tunggu, Lawan, JAUH, tumbuh, harga as hargaIkan, cl } from './kebun-pancing.js?v=7';
+import { PER_ID as IKAN_ID, ZONA } from './kebun-ikan.js?v=7';
 import { lukis } from './mancing-gambar.js?v=2';
-import { suara } from './kebun-suara.js?v=6';
-import { WARGA, NENEK, PEMESAN, SURAT, MISI } from './kebun-warga.js?v=6';
-import { Jalanan, Warga } from './kebun-jalan.js?v=6';
-import { Ruang, RUANG, DALAM } from './kebun-ruang.js?v=6';
-import { LAYAR } from './kebun-layar.js?v=6';
-import { Halaman, ikon, kotak, el } from './kebun-ui.js?v=6';
-import { RuangBatu } from './kebun-gua.js?v=6';
-import { ayunkan, tenteng, arahkanJoran, punyaGaya, PUKUL } from './kebun-gerak.js?v=6';
-import { Intro } from './kebun-intro.js?v=6';
-import { Nikahan } from './kebun-nikah.js?v=6';
-import { CERITA, DIBANTU, JODOH, bolehJodoh, diganti, penjaga } from './kebun-jodoh.js?v=6';
+import { suara } from './kebun-suara.js?v=7';
+import { WARGA, NENEK, PEMESAN, SURAT, MISI } from './kebun-warga.js?v=7';
+import { Jalanan, Warga } from './kebun-jalan.js?v=7';
+import { Ruang, RUANG, DALAM } from './kebun-ruang.js?v=7';
+import { LAYAR } from './kebun-layar.js?v=7';
+import { Halaman, ikon, kotak, el, hatiBaris } from './kebun-ui.js?v=7';
+import { RuangBatu } from './kebun-gua.js?v=7';
+import { ayunkan, tenteng, arahkanJoran, punyaGaya, PUKUL } from './kebun-gerak.js?v=7';
+import { Intro } from './kebun-intro.js?v=7';
+import { Nikahan } from './kebun-nikah.js?v=7';
+import { CERITA, DIBANTU, JODOH, bolehJodoh, diganti, penjaga } from './kebun-jodoh.js?v=7';
 import { goFull } from './stage.js';
 
 const wadah = document.getElementById('kebun-box'); wadah.innerHTML = LAYAR;
-await new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/kebun.css?v=5'; l.onload = l.onerror = r; document.head.append(l); });
+await new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/kebun.css?v=6'; l.onload = l.onerror = r; document.head.append(l); });
 const $ = id => document.getElementById('kb-' + id), { min, max, abs, sin, cos, hypot, atan2, PI, random, round, floor } = Math, lerp = (a, b, k) => a + (b - a) * k;
 const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* mode privat */ } };
 const getar = p => { try { navigator.vibrate?.(p); } catch { /* tidak didukung */ } }, acak = d => d[floor(random() * d.length)], kgT = k => k < 1 ? round(k * 1000) + ' gram' : k.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' kg';
@@ -298,10 +298,11 @@ function ngobrol(n) {
   /* cerita khusus buat yang bisa dinikahi */
   const q = CERITA[n.id], tahap = !q || S.nikah || !bolehJodoh(S, n.id) ? '' : !S.pacar && h >= 3 ? 'dekat' : S.pacar === n.id && h >= 5 ? 'sayang' : ''; if (tahap && !S.cinta[n.id]?.[tahap]) { bicara(n.nama, q[tahap], () => { (S.cinta[n.id] ||= {})[tahap] = 1; Q.sayangi(S, n.id, 30); hatiTerbang(n); suara.dapat(1); if (tahap === 'dekat') kabar('Kayaknya dia suka kamu. Lihat halaman Jodoh di jurnal.'); simpan(); }, n); return; }
   if (n.polos && S.nikah.bekal !== S.hari && Q.muat(S, q.bekal)) { S.nikah.bekal = S.hari; Q.tambah(S, q.bekal, 1); suara.dapat(0); n.sapa = 1.6; balon(n, `Ini ${nama(q.bekal).toLowerCase()} buat kamu. Jangan lupa istirahat, ya.`); segarHot(); simpan(); return; }
-  if (S.sapa[n.id] !== S.hari) { S.sapa[n.id] = S.hari; Q.sayangi(S, n.id, 12); } n.sapa = 1.6; if (!dalam) n.arah = atan2(p.x - n.x, p.z - n.z); balon(n, isiNama(ultah(w) && S.kado[n.id] !== S.hari ? 'Hari ini aku ulang tahun, lho.' : n.id === 'karso' && random() < .5 ? (S.besok ? 'Lututku ngilu. Besok hujan, nih.' : 'Langitnya bersih. Besok cerah.') : acak(n.polos ? q.rumah : diganti(S, n.id) ? w.obrol2 : w.obrol)));
+  let naik = 0; if (S.sapa[n.id] !== S.hari) { S.sapa[n.id] = S.hari; Q.sayangi(S, n.id, naik = 20); simpan(); } n.sapa = 1.6; if (!dalam) n.arah = atan2(p.x - n.x, p.z - n.z); balon(n, isiNama(ultah(w) && S.kado[n.id] !== S.hari ? 'Hari ini aku ulang tahun, lho.' : n.id === 'karso' && random() < .5 ? (S.besok ? 'Lututku ngilu. Besok hujan, nih.' : 'Langitnya bersih. Besok cerah.') : acak(n.polos ? q.rumah : diganti(S, n.id) ? w.obrol2 : w.obrol)), naik);
 }
-function kasih(n, k) { const u = ultah(n.w), r = Q.kasihKado(S, n.w, k, u); if (!r) return; const d = k.replace('+', '').replace(/^(ikan|bakar):.*/, 'ikan'); if (r === 'suka') { const s = n.w.suka.includes(d) ? d : k.replace('+', ''); if (n.w.suka.includes(s) && !(S.tau[n.id] ||= []).includes(s)) S.tau[n.id].push(s); } n.sapa = 1.8; suara.dapat(r === 'suka' ? 1 : 0); const [x, z, s] = dalam ? [n.dx, n.dz, 0] : [n.x, n.z, 1]; if (s) for (let i = 0; i < (r === 'suka' ? 14 : 5); i++) dunia.percik(x, lantai(x, z) + 1.6, z, 1, .8, '#ff7d9a', -.5, .22); balon(n, isiNama(u ? 'Kamu inget ulang tahunku! Makasih banyak, {n}!' : { suka: acak(['Wah, ini kesukaanku! Makasih, {n}!', 'Kok tau sih aku suka ini?']), biasa: acak(['Makasih, ya.', 'Repot-repot segala. Makasih.']), aneh: 'Oh... makasih, ya. Hehe.' }[r])); segarHot(); cekMisi(); simpan(); }
-let balonK = null; function balon(n, t) { balonK = { n, u: 3 + t.length * .045 }; $('balon').textContent = t; $('balon').hidden = false; $('kabar').classList.remove('on'); kabarT = 0; }
+function kasih(n, k) { const u = ultah(n.w), dulu = S.hati[n.id] || 0, r = Q.kasihKado(S, n.w, k, u); if (!r) return; const d = k.replace('+', '').replace(/^(ikan|bakar):.*/, 'ikan'); if (r === 'suka') { const s = n.w.suka.includes(d) ? d : k.replace('+', ''); if (n.w.suka.includes(s) && !(S.tau[n.id] ||= []).includes(s)) S.tau[n.id].push(s); } n.sapa = 1.8; suara.dapat(r === 'suka' ? 1 : 0); const [x, z, s] = dalam ? [n.dx, n.dz, 0] : [n.x, n.z, 1]; if (s) for (let i = 0; i < (r === 'suka' ? 14 : 5); i++) dunia.percik(x, lantai(x, z) + 1.6, z, 1, .8, '#ff7d9a', -.5, .22); balon(n, isiNama(u ? 'Kamu inget ulang tahunku! Makasih banyak, {n}!' : { suka: acak(['Wah, ini kesukaanku! Makasih, {n}!', 'Kok tau sih aku suka ini?']), biasa: acak(['Makasih, ya.', 'Repot-repot segala. Makasih.']), aneh: 'Oh... makasih, ya. Hehe.' }[r]), S.hati[n.id] - dulu); segarHot(); cekMisi(); simpan(); }
+let balonK = null; /* naik: berapa sayangnya nambah barusan. Kalau diisi, hatinya ikut ditampilin */
+function balon(n, t, naik = -1) { balonK = { n, u: (naik < 0 ? 3 : 4) + t.length * .045 }; $('balon').textContent = t; if (naik >= 0) { const s = el('small', 'kb-naik'); s.append(hatiBaris((S.hati[n.id] || 0) / 100), naik ? `+${naik}` : S.hati[n.id] >= 500 ? 'Penuh' : 'Besok nambah lagi'); $('balon').append(s); } $('balon').hidden = false; balonK.w = $('balon').offsetWidth; balonK.h = $('balon').offsetHeight; $('kabar').classList.remove('on'); kabarT = 0; }
 function bicara(nm, kalimat, sesudah, n) { $('merah').style.opacity = 0; merahT = 0; obrol = { kalimat: kalimat.map(isiNama), i: 0, k: 0, sesudah, n }; p.laju = 0; lepasSemua(); $('balon').hidden = true; balonK = null; mode = 'dialog'; $('hud').hidden = true; $('kabar').classList.remove('on'); $('obrol').hidden = false; $('obrol-nama').textContent = nm; $('obrol-nama').hidden = !nm; tulisObrol(); }
 function tulisObrol() { const t = obrol.kalimat[obrol.i], j = min(t.length, obrol.k | 0); $('obrol-teks').textContent = ''; $('obrol-teks').append(t.slice(0, j), el('span', 'kb-sisa', t.slice(j))); $('obrol-lanjut').classList.toggle('on', j >= t.length); }
 function majuObrol(dt) { if (!obrol) return; const t = obrol.kalimat[obrol.i]; if (obrol.k < t.length) { const a = obrol.k | 0; obrol.k += dt * 44; if ((obrol.k | 0) !== a) { tulisObrol(); if ((obrol.k | 0) % 4 === 0) suara.ketik(); } } }
@@ -404,7 +405,7 @@ function bingkai(t) { raf = requestAnimationFrame(bingkai); const ms = t - last;
   if (ms < 200 && time > 4) { hitungB++; if (ms > 22) lambat++; if (hitungB >= 90) { if (lambat > 45 && mutu > MUTU0) { mutu = max(MUTU0, mutu - .2); setel.mutu = mutu; tulis('kebun-setel', setel); ukur(); } hitungB = lambat = 0; } } }
 
 /* ---------- tulisan di layar ---------- */
-const _p = new T.Vector3(), diLayar = (e, x, y, z) => { _p.set(x, y, z).project(camera); e.style.transform = `translate(${((_p.x + 1) / 2 * W).toFixed(1)}px,${((1 - _p.y) / 2 * H).toFixed(1)}px) translate(-50%,-100%)`; };
+const _p = new T.Vector3(), diLayar = (e, x, y, z, w = 0, h = 0) => { _p.set(x, y, z).project(camera); e.style.transform = `translate(${max(w / 2 + 6, min(W - w / 2 - 6, (_p.x + 1) / 2 * W)).toFixed(1)}px,${max(h + 8, (1 - _p.y) / 2 * H).toFixed(1)}px) translate(-50%,-100%)`; };
 let kabarT = 0, petunjukKini = '', jamTulis = '', tombolTulis = '';
 function kabar(t) { const k = $('kabar'); k.textContent = t; k.classList.add('on'); kabarT = 2.6 + t.length * .04; }
 function petunjuk(t) { if (S.c.ikan >= 5 && pc) t = ''; if (t === petunjukKini) return; petunjukKini = t; $('petunjuk').textContent = t; $('petunjuk').hidden = !t; }
@@ -417,7 +418,7 @@ function tulisBar() { for (const [k, v, m] of [['nyawa', S.nyawa, Q.maksNyawa(S)
 function segarHud() { segarHot(); tulisUang(); tulisBar(); jamTulis = dekatKunci = ''; tombolTulis = null; hudT = 0; misiTulis = ''; tulisMisi(); }
 function hud(dt) {
   if (kabarT > 0 && (kabarT -= dt) <= 0) $('kabar').classList.remove('on'); if (kabarT <= 0 && antre.length && !pc) kabar(antre.shift());
-  if (balonK) { balonK.u -= dt; const n = balonK.n; if (balonK.u <= 0 || (dalam ? !dalam.orang.includes(n) : hypot(n.x - p.x, n.z - p.z) > 6)) { balonK = null; $('balon').hidden = true; } else dalam ? diLayar($('balon'), n.dx, 1.95, n.dz) : diLayar($('balon'), n.x, n.g.position.y + 1.95, n.z); } if (pc?.st === 'tunggu' && pc.w.fase === 'gigit') diLayar($('seru'), pc.x, .7, pc.z);
+  if (balonK) { balonK.u -= dt; const n = balonK.n; if (balonK.u <= 0 || (dalam ? !dalam.orang.includes(n) : hypot(n.x - p.x, n.z - p.z) > 6)) { balonK = null; $('balon').hidden = true; } else dalam ? diLayar($('balon'), n.dx, 1.95, n.dz, balonK.w, balonK.h) : diLayar($('balon'), n.x, n.g.position.y + 1.95, n.z, balonK.w, balonK.h); } if (pc?.st === 'tunggu' && pc.w.fase === 'gigit') diLayar($('seru'), pc.x, .7, pc.z);
   const u = utama(), t = u ? u.t + (u.sepi ? '~' : '') : ''; if (t !== tombolTulis) { tombolTulis = t; const b = $('utama'); b.hidden = !u; if (u) { b.firstElementChild.textContent = u.t; b.classList.toggle('sepi', !!u.sepi); } } $('merah').style.opacity = merahT > 0 ? merahT * 1.6 : S.nyawa < 25 ? .35 : 0;
   if ((hudT -= dt) > 0) return; hudT = .12; /* sisanya cukup delapan kali sedetik */
   const j = jamTeks(); if (j !== jamTulis) { jamTulis = j; $('jam').textContent = j; $('tgl').textContent = `Musim ${MUSIM[Q.musim(S)].pendek.toLowerCase()}, hari ${Q.tanggal(S)}`; const h = S.jam % 24; $('cuaca').className = S.hujan ? 'hujan' : h > 18.3 || h < 5.5 ? 'malam' : ''; } tulisBar(); tulisMisi(); if (S.jam % .1 < .02) cekMisi();

@@ -1,7 +1,7 @@
 /* Banner obrolan Kebun Diary: tokoh setengah badan di kiri layar, digambar di atas dunianya. Yang digambar selalu cuma satu tokoh.
    Tokohnya dirakit di Worker (kebun-perakit.js) begitu pemain mendekat. Kalau belum siap waktu diajak ngobrol, kotaknya kebuka dulu dan tokohnya nyusul. */
 import * as T from '../vendor/three.module.min.js';
-import { potret, ekspresi, posekan } from './kebun-karakter.js?v=13';
+import { potret, ekspresi, posekan } from './kebun-karakter.js?v=14';
 import { Orang, bahan } from './mancing-orang.js?v=4';
 const { min, max, PI, sin } = Math, SIMPAN = 8;
 /* isi kalimatnya menentukan mukanya. yang paling khas dicek duluan */
@@ -16,7 +16,7 @@ function susun({ daftar, bentuk, sebut, lain }, kain) {
 export class Potret {
   constructor() {
     this.scene = new T.Scene(); this.scene.add(new T.HemisphereLight('#fffaf0', '#c9a890', 2.1)); const l = new T.DirectionalLight('#fff1da', 2.2); l.position.set(3, 4, 6); this.scene.add(l); this.kain = new T.MeshLambertMaterial({ vertexColors: true }); this.cam = new T.PerspectiveCamera(13, 2, 1, 40); this.isi = new Map(); this.minta = new Set(); this.baru = []; this.n = null; this.mau = ''; this.r = 'biasa'; this.k = 0; this.ada = false; this.lompat = 0; this.atas = this.batas = 0; /* tinggi kotak tulisan dari atas layar, tokohnya berdiri di belakangnya */
-    try { this.kerja = new Worker(new URL('./kebun-perakit.js?v=13', import.meta.url), { type: 'module' }); this.kerja.onmessage = e => { const { k, isi, gagal } = e.data; if (!this.minta.delete(k)) return; if (gagal) this.rakit(k); else this.terima(k, susun(isi, this.kain)); }; this.kerja.onerror = e => { e.preventDefault?.(); this.tanpaKerja(); }; } catch { this.kerja = null; }
+    try { this.kerja = new Worker(new URL('./kebun-perakit.js?v=14', import.meta.url), { type: 'module' }); this.kerja.onmessage = e => { const { k, isi, gagal } = e.data; this.pernah = 1; if (!this.minta.delete(k)) return; if (gagal) this.rakit(k); else this.terima(k, susun(isi, this.kain)); }; this.kerja.onerror = e => { e.preventDefault?.(); this.tanpaKerja(); }; } catch { this.kerja = null; }
   }
   /* browser lama: dirakit di sini aja, tapi cuma yang lagi ditunggu */
   tanpaKerja() { this.kerja?.terminate(); this.kerja = null; this.minta.clear(); if (this.mau && !this.isi.has(this.mau)) this.rakit(this.mau); }
@@ -27,7 +27,7 @@ export class Potret {
   /* yang baru diajak ngobrol disimpan, biar ngobrol lagi nggak perlu dibikin ulang */
   tampil(id, polos) {
     const k = id + (polos ? 1 : 0), n = this.isi.get(k); this.mau = k; this.ada = true; this.r = 'biasa'; if (n) { this.isi.delete(k); this.isi.set(k, n); this.pakai(n); return; }
-    if (this.n) this.n.g.visible = false; this.n = null; this.k = 0; if (this.kerja) this.siapkan(id, polos); else this.rakit(k);
+    if (this.n) this.n.g.visible = false; this.n = null; this.k = 0; if (this.kerja) { this.siapkan(id, polos); /* Worker yang nggak pernah menjawab (WebView tertentu) ditinggal */ if (!this.pernah) setTimeout(() => { if (this.kerja && !this.pernah) this.tanpaKerja(); }, 3500); } else this.rakit(k);
   }
   pakai(n) { if (this.n !== n) { if (this.n) this.n.g.visible = false; this.k = 0; this.batas = this.atas; } this.n = n; n.rasa = this.r; n.g.visible = true; }
   rasa(r) { if (this.r === r && (!this.n || this.n.rasa === r)) return; this.r = r; if (!this.n) return; this.n.rasa = r; if (r === 'senang' || r === 'kaget') this.lompat = 1; }
@@ -44,5 +44,5 @@ export class Potret {
   /* yang baru jadi dikirim ke kartu grafis duluan, satu per bingkai, di satu titik yang langsung ketimpa gambar dunianya */
   hangatkan(r, W, H) { const n = this.baru.shift(); if (!n || n === this.n) return; this.letak(n, W, H, 1, H * .7); const lama = this.n?.g.visible; if (this.n) this.n.g.visible = false; n.g.visible = true; const sembunyi = []; n.g.traverse(o => { if (!o.visible) { o.visible = true; sembunyi.push(o); } }); this.lukis(r, W, H, 0, 1, 1); for (const o of sembunyi) o.visible = false; n.g.visible = false; if (this.n) this.n.g.visible = lama; }
   gambar(r, W, H) { if (!this.k || !this.n) return; this.letak(this.n, W, H, 1 - (1 - this.k) ** 3, this.batas); this.lukis(r, W, H, H - this.batas - 30, W, this.batas + 30); }
-  buang() { this.kerja?.terminate(); this.kerja = null; for (const n of this.isi.values()) this.lepas(n); this.isi.clear(); this.minta.clear(); this.n = null; this.k = 0; this.kain.dispose(); }
+  buang() { this.kerja?.terminate(); this.kerja = null; this.mau = ''; for (const n of this.isi.values()) this.lepas(n); this.isi.clear(); this.minta.clear(); this.n = null; this.k = 0; this.kain.dispose(); }
 }

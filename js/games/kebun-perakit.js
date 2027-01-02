@@ -1,7 +1,7 @@
 /* Perakit potret, jalan di Worker supaya layar nggak pernah berhenti waktu karakter setengah badan disiapkan.
    Tokohnya dirakit dan titik kembarnya disatukan di sini, terus dikirim sebagai larik. Disusun lagi di kebun-potret.js. */
-import { potret } from './kebun-karakter.js?v=13';
-import { rapatkan } from './kebun-bentuk.js?v=13';
+import { potret } from './kebun-karakter.js?v=14';
+import { rapatkan } from './kebun-bentuk.js?v=14';
 /* benda 3D jadi daftar rata: induk, letak, bentuk. sebutan: nama tiap bagian di tokohnya (kepala, mata, mulut, ...) */
 function kemas(n) {
   const daftar = [], nomor = new Map(), bentuk = [], noBentuk = new Map(), kirim = [];
